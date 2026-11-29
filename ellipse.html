@@ -1,1 +1,593 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Ellipse | Conic Quest</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="brand">
+            <span class="brand-symbol">◉</span>
+            <h1>CONIC <span>QUEST</span></h1>
+        </div>
+
+        <p class="header-tagline">
+            WHERE MATHEMATICS MEETS DISCOVERY
+        </p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="index.html">Home</a>
+        <a href="conic-sections.html" class="active">Conic Sections</a>
+        <a href="reflection.html">Reflection Property</a>
+        <a href="challenge-arena.html">Challenge Arena</a>
+        <a href="applications.html">Applications</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="topic-hero ellipse-hero">
+
+            <div class="topic-hero-content">
+
+                <span class="eyebrow">CONIC SECTION 02</span>
+
+                <h2>The Ellipse</h2>
+
+                <p>
+                    A fascinating closed curve with two special
+                    points called foci. Discover its mathematical
+                    properties and the remarkable way it directs
+                    waves from one focus towards the other.
+                </p>
+
+                <a href="#ellipse-theory" class="primary-button">
+                    Discover the Ellipse →
+                </a>
+
+            </div>
+
+            <div class="topic-hero-visual">
+
+                <svg viewBox="0 0 400 300"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <ellipse cx="200" cy="145"
+                             rx="155" ry="95"
+                             fill="#DCE8E8"
+                             fill-opacity="0.5"
+                             stroke="#398C91"
+                             stroke-width="4"/>
+
+                    <line x1="45" y1="145" x2="355" y2="145"
+                          stroke="#E5A64B"
+                          stroke-width="2"
+                          stroke-dasharray="6 5"/>
+
+                    <line x1="200" y1="50" x2="200" y2="240"
+                          stroke="#C97868"
+                          stroke-width="2"
+                          stroke-dasharray="6 5"/>
+
+                    <circle cx="122.5" cy="145" r="5"
+                            fill="#C97868"/>
+
+                    <circle cx="277.5" cy="145" r="5"
+                            fill="#C97868"/>
+
+                    <circle cx="200" cy="145" r="4"
+                            fill="#172C46"/>
+
+                    <text x="110" y="130"
+                          fill="#172C46"
+                          font-size="14">F₁</text>
+
+                    <text x="284" y="130"
+                          fill="#172C46"
+                          font-size="14">F₂</text>
+
+                    <text x="200" y="270"
+                          text-anchor="middle"
+                          fill="#172C46"
+                          font-size="13">
+                        Two foci, one ellipse
+                    </text>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="topic-section" id="ellipse-theory">
+
+            <span class="eyebrow">01 / UNDERSTANDING THE CURVE</span>
+
+            <h2>What is an Ellipse?</h2>
+
+            <p class="topic-intro">
+                An ellipse is the set of all points in a plane
+                for which the sum of the distances from two
+                fixed points, called foci, remains constant.
+            </p>
+
+            <div class="definition-card">
+
+                <span class="definition-symbol">⬭</span>
+
+                <div>
+                    <h3>The Fundamental Idea</h3>
+
+                    <p>
+                        For any point P on an ellipse,
+                        PF₁ + PF₂ is always equal to 2a,
+                        where a is the semi-major axis.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PARTS OF ELLIPSE -->
+
+        <section class="topic-section">
+
+            <span class="eyebrow">02 / ANATOMY OF AN ELLIPSE</span>
+
+            <h2>Parts of an Ellipse</h2>
+
+            <p class="topic-intro">
+                An ellipse has several important elements.
+                Select each term to explore its meaning.
+            </p>
+
+            <div class="ellipse-parts-layout">
+
+                <div class="ellipse-parts-visual">
+
+                    <svg viewBox="0 0 440 330"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <!-- Ellipse -->
+
+                        <ellipse cx="220" cy="155"
+                                 rx="175" ry="105"
+                                 fill="#DCE8E8"
+                                 fill-opacity="0.4"
+                                 stroke="#398C91"
+                                 stroke-width="4"/>
+
+                        <!-- Major axis -->
+
+                        <line x1="45" y1="155" x2="395" y2="155"
+                              stroke="#E5A64B"
+                              stroke-width="3"/>
+
+                        <!-- Minor axis -->
+
+                        <line x1="220" y1="50" x2="220" y2="260"
+                              stroke="#54799F"
+                              stroke-width="3"/>
+
+                        <!-- Focal points -->
+
+                        <circle cx="132.5" cy="155" r="5"
+                                fill="#C97868"/>
+
+                        <circle cx="307.5" cy="155" r="5"
+                                fill="#C97868"/>
+
+                        <!-- Centre -->
+
+                        <circle cx="220" cy="155" r="4"
+                                fill="#172C46"/>
+
+                        <!-- Labels -->
+
+                        <text x="117" y="140"
+                              fill="#172C46"
+                              font-size="13">F₁</text>
+
+                        <text x="314" y="140"
+                              fill="#172C46"
+                              font-size="13">F₂</text>
+
+                        <text x="228" y="175"
+                              fill="#172C46"
+                              font-size="13">O</text>
+
+                        <text x="355" y="145"
+                              fill="#B17B28"
+                              font-size="13">a</text>
+
+                        <text x="230" y="65"
+                              fill="#54799F"
+                              font-size="13">b</text>
+
+                    </svg>
+
+                </div>
+
+
+                <div class="ellipse-parts-list">
+
+                    <button class="ellipse-part-button active"
+                            data-ellipse-part="centre">
+                        Centre
+                    </button>
+
+                    <button class="ellipse-part-button"
+                            data-ellipse-part="foci">
+                        Foci
+                    </button>
+
+                    <button class="ellipse-part-button"
+                            data-ellipse-part="major">
+                        Major Axis
+                    </button>
+
+                    <button class="ellipse-part-button"
+                            data-ellipse-part="minor">
+                        Minor Axis
+                    </button>
+
+                    <button class="ellipse-part-button"
+                            data-ellipse-part="vertices">
+                        Vertices
+                    </button>
+
+                    <button class="ellipse-part-button"
+                            data-ellipse-part="eccentricity">
+                        Eccentricity
+                    </button>
+
+
+                    <div class="ellipse-part-description"
+                         id="ellipse-part-description">
+
+                        <h3>Centre</h3>
+
+                        <p>
+                            The midpoint of the ellipse, located
+                            halfway between its two foci.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EQUATION -->
+
+        <section class="topic-section equation-section">
+
+            <span class="eyebrow">03 / MATHEMATICAL FOUNDATION</span>
+
+            <h2>Equation of an Ellipse</h2>
+
+            <p class="topic-intro">
+                For an ellipse centred at the origin with
+                its major axis along the x-axis, the standard
+                equation is:
+            </p>
+
+            <div class="equation-main">
+                x²/a² + y²/b² = 1
+            </div>
+
+            <div class="equation-explanation">
+
+                <div>
+                    <strong>a</strong>
+                    <span>Semi-major axis</span>
+                </div>
+
+                <div>
+                    <strong>b</strong>
+                    <span>Semi-minor axis</span>
+                </div>
+
+                <div>
+                    <strong>c</strong>
+                    <span>Distance from centre to either focus</span>
+                </div>
+
+            </div>
+
+            <div class="example-card">
+
+                <h3>Relationship Between a, b and c</h3>
+
+                <p>
+                    For an ellipse with a horizontal major axis:
+                </p>
+
+                <div class="equation-example">
+                    c² = a² − b²
+                </div>
+
+                <p>
+                    This relationship helps us calculate the
+                    location of the two foci.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERACTIVE EXPLORER -->
+
+        <section class="topic-section ellipse-explorer">
+
+            <span class="eyebrow">04 / INTERACTIVE MATHEMATICS</span>
+
+            <h2>Build Your Own Ellipse</h2>
+
+            <p class="topic-intro">
+                Adjust the semi-major and semi-minor axes.
+                Observe how the ellipse changes and watch
+                its foci move.
+            </p>
+
+            <div class="ellipse-explorer-layout">
+
+                <div class="ellipse-controls">
+
+                    <label for="ellipse-a">
+                        Semi-major axis (a)
+                    </label>
+
+                    <input type="range"
+                           id="ellipse-a"
+                           min="3"
+                           max="10"
+                           value="8">
+
+                    <span id="ellipse-a-value">8</span>
+
+
+                    <label for="ellipse-b">
+                        Semi-minor axis (b)
+                    </label>
+
+                    <input type="range"
+                           id="ellipse-b"
+                           min="2"
+                           max="8"
+                           value="5">
+
+                    <span id="ellipse-b-value">5</span>
+
+
+                    <div class="ellipse-results">
+
+                        <span>ELLIPSE EQUATION</span>
+
+                        <h3 id="ellipse-equation">
+                            x²/64 + y²/25 = 1
+                        </h3>
+
+                        <p>
+                            Focal distance:
+                            <strong id="ellipse-c">6.24</strong>
+                        </p>
+
+                        <p>
+                            Eccentricity:
+                            <strong id="ellipse-e">0.78</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ellipse-graph">
+
+                    <canvas id="ellipse-canvas"
+                            width="500"
+                            height="400">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REFLECTIVE PROPERTY -->
+
+        <section class="topic-section reflection-feature"
+                 id="reflective-property">
+
+            <div class="reflection-visual">
+
+                <svg viewBox="0 0 420 300"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <ellipse cx="210" cy="145"
+                             rx="180" ry="110"
+                             fill="#DCE8E8"
+                             fill-opacity="0.35"
+                             stroke="#398C91"
+                             stroke-width="4"/>
+
+                    <circle cx="120" cy="145" r="7"
+                            fill="#C97868"/>
+
+                    <circle cx="300" cy="145" r="7"
+                            fill="#C97868"/>
+
+                    <path d="M120 145 L210 35 L300 145"
+                          fill="none"
+                          stroke="#E5A64B"
+                          stroke-width="3"
+                          stroke-dasharray="7 5"/>
+
+                    <text x="105" y="168"
+                          fill="#172C46"
+                          font-size="14">F₁</text>
+
+                    <text x="307" y="168"
+                          fill="#172C46"
+                          font-size="14">F₂</text>
+
+                    <text x="210" y="20"
+                          fill="#172C46"
+                          font-size="12"
+                          text-anchor="middle">
+                        Reflective path
+                    </text>
+
+                </svg>
+
+            </div>
+
+
+            <div class="reflection-copy">
+
+                <span class="eyebrow">
+                    05 / A REMARKABLE PROPERTY
+                </span>
+
+                <h2>The Reflective Property</h2>
+
+                <p>
+                    One of the most fascinating properties
+                    of an ellipse is its ability to direct
+                    waves travelling from one focus towards
+                    the other after reflection from its
+                    inner surface.
+                </p>
+
+                <p>
+                    This principle has an important application
+                    in Extracorporeal Shock Wave Lithotripsy
+                    (ESWL), where focused shock waves are used
+                    to help break kidney stones.
+                </p>
+
+                <a href="reflection.html" class="primary-button">
+                    Explore Reflection →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATIONS -->
+
+        <section class="topic-section">
+
+            <span class="eyebrow">06 / MATHEMATICS IN THE REAL WORLD</span>
+
+            <h2>Where Are Ellipses Used?</h2>
+
+            <div class="ellipse-applications">
+
+                <article>
+                    <div class="application-emoji">🏥</div>
+                    <h3>Medical Technology</h3>
+                    <p>
+                        Ellipsoidal reflectors are used in some
+                        ESWL systems to focus shock-wave energy.
+                    </p>
+                </article>
+
+                <article>
+                    <div class="application-emoji">🪐</div>
+                    <h3>Planetary Orbits</h3>
+                    <p>
+                        Planets travel around the Sun in
+                        approximately elliptical orbits.
+                    </p>
+                </article>
+
+                <article>
+                    <div class="application-emoji">🏛️</div>
+                    <h3>Architecture</h3>
+                    <p>
+                        Elliptical shapes appear in architectural
+                        designs and reflective spaces.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- NAVIGATION -->
+
+        <section class="topic-navigation">
+
+            <a href="circle.html">
+                ← Previous: Circle
+            </a>
+
+            <a href="hyperbola.html">
+                Next Topic: Hyperbola →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-brand">CONIC QUEST</div>
+
+        <p>Where mathematics meets discovery.</p>
+
+        <a href="conic-sections.html">
+            ← All Conic Sections
+        </a>
+
+    </footer>
+
+
+    <script src="ellipse.js"></script>
+
+</body>
+</html>
+
