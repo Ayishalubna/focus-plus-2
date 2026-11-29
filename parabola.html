@@ -1,1 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parabola | CONIC QUEST</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<header class="site-header">
+    <a href="index.html" class="logo">CONIC <span>QUEST</span></a>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="conic-sections.html" class="active">Conic Sections</a>
+        <a href="reflection.html">Reflection Property</a>
+        <a href="challenge-arena.html">Challenge Arena</a>
+        <a href="applications.html">Applications</a>
+    </nav>
+</header>
+
+<main class="parabola-page">
+
+    <!-- HERO -->
+    <section class="topic-hero parabola-hero">
+        <div class="topic-hero-content">
+            <p class="eyebrow">CONIC SECTION · 04</p>
+            <h1>The <span>Parabola</span></h1>
+            <p>
+                One focus. One directrix. An infinite collection of points
+                that form one of the most recognisable curves in mathematics.
+            </p>
+            <a href="#parabola-explorer" class="primary-button">
+                Explore the parabola
+            </a>
+        </div>
+
+        <div class="topic-hero-visual parabola-hero-visual">
+            <svg viewBox="0 0 420 300" role="img"
+                 aria-label="Illustration of a parabola with its focus and directrix">
+                <line x1="65" y1="25" x2="65" y2="270"
+                      stroke="#E5A64B" stroke-width="3"
+                      stroke-dasharray="7 7"/>
+                <line x1="35" y1="150" x2="390" y2="150"
+                      stroke="#172C46" stroke-width="2"/>
+                <path d="M 65 30 Q 355 150 65 270"
+                      fill="none" stroke="#398C91" stroke-width="5"
+                      stroke-linecap="round"/>
+                <circle cx="155" cy="150" r="7" fill="#C97868"/>
+                <circle cx="110" cy="150" r="6" fill="#172C46"/>
+                <text x="165" y="137" fill="#172C46" font-size="13">Focus</text>
+                <text x="18" y="18" fill="#E5A64B" font-size="12">Directrix</text>
+                <text x="118" y="175" fill="#172C46" font-size="12">Vertex</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="topic-section">
+        <div class="topic-intro">
+            <p class="eyebrow">UNDERSTANDING THE CURVE</p>
+            <h2>What is a parabola?</h2>
+            <p>
+                A parabola is the set of all points in a plane that are
+                equally distant from a fixed point called the <strong>focus</strong>
+                and a fixed line called the <strong>directrix</strong>.
+            </p>
+        </div>
+
+        <div class="definition-card parabola-definition">
+            <span class="definition-icon">P</span>
+            <div>
+                <h3>The defining property</h3>
+                <p>
+                    Distance from any point on the parabola to the focus
+                    = perpendicular distance from that point to the directrix.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTS -->
+    <section class="topic-section">
+        <div class="topic-intro">
+            <p class="eyebrow">ANATOMY OF A PARABOLA</p>
+            <h2>Explore its parts</h2>
+            <p>Select each term to understand the role it plays in the curve.</p>
+        </div>
+
+        <div class="parabola-parts-layout">
+            <div class="parabola-parts-visual">
+                <svg viewBox="0 0 440 330" role="img"
+                     aria-label="Parabola diagram showing vertex, focus, directrix and latus rectum">
+                    <line x1="90" y1="20" x2="90" y2="300"
+                          stroke="#E5A64B" stroke-width="3"
+                          stroke-dasharray="7 6"/>
+                    <line x1="35" y1="165" x2="410" y2="165"
+                          stroke="#172C46" stroke-width="2"/>
+                    <path d="M 90 20 Q 390 165 90 310"
+                          fill="none" stroke="#398C91" stroke-width="5"/>
+                    <line x1="90" y1="95" x2="230" y2="95"
+                          stroke="#C97868" stroke-width="3"/>
+                    <circle cx="90" cy="165" r="7" fill="#172C46"/>
+                    <circle cx="160" cy="165" r="7" fill="#C97868"/>
+                    <text x="72" y="185" fill="#172C46" font-size="13">V</text>
+                    <text x="151" y="150" fill="#C97868" font-size="13">F</text>
+                    <text x="20" y="15" fill="#E5A64B" font-size="12">Directrix</text>
+                    <text x="235" y="90" fill="#C97868" font-size="12">Latus rectum</text>
+                    <text x="350" y="185" fill="#172C46" font-size="12">Axis</text>
+                </svg>
+            </div>
+
+            <div class="parabola-parts-list">
+                <button class="parabola-part-button active"
+                        data-parabola-part="vertex">Vertex</button>
+                <button class="parabola-part-button"
+                        data-parabola-part="focus">Focus</button>
+                <button class="parabola-part-button"
+                        data-parabola-part="directrix">Directrix</button>
+                <button class="parabola-part-button"
+                        data-parabola-part="axis">Axis of symmetry</button>
+                <button class="parabola-part-button"
+                        data-parabola-part="latus">Latus rectum</button>
+                <button class="parabola-part-button"
+                        data-parabola-part="eccentricity">Eccentricity</button>
+
+                <div class="parabola-part-description" id="parabola-part-description">
+                    <h3>Vertex</h3>
+                    <p>The vertex is the turning point of the parabola. It lies halfway between the focus and the directrix along the axis of symmetry.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUATIONS -->
+    <section class="topic-section parabola-equations">
+        <div class="topic-intro">
+            <p class="eyebrow">THE MATHEMATICS</p>
+            <h2>Standard equations</h2>
+            <p>The orientation of a parabola determines which standard equation we use.</p>
+        </div>
+
+        <div class="parabola-equation-grid">
+            <div class="equation-main">
+                <h3>Opens right</h3>
+                <p class="equation-formula">y² = 4ax</p>
+                <p>Focus: (a, 0)</p>
+                <p>Directrix: x = −a</p>
+            </div>
+
+            <div class="equation-main">
+                <h3>Opens left</h3>
+                <p class="equation-formula">y² = −4ax</p>
+                <p>Focus: (−a, 0)</p>
+                <p>Directrix: x = a</p>
+            </div>
+
+            <div class="equation-main">
+                <h3>Opens upward</h3>
+                <p class="equation-formula">x² = 4ay</p>
+                <p>Focus: (0, a)</p>
+                <p>Directrix: y = −a</p>
+            </div>
+
+            <div class="equation-main">
+                <h3>Opens downward</h3>
+                <p class="equation-formula">x² = −4ay</p>
+                <p>Focus: (0, −a)</p>
+                <p>Directrix: y = a</p>
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h3>Remember this!</h3>
+            <p>
+                <strong>a</strong> represents the distance from the vertex
+                to the focus. The length of the latus rectum is <strong>4a</strong>,
+                and the eccentricity of every parabola is <strong>1</strong>.
+            </p>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE EXPLORER -->
+    <section class="topic-section parabola-explorer" id="parabola-explorer">
+        <div class="topic-intro">
+            <p class="eyebrow">INTERACTIVE MATHEMATICS</p>
+            <h2>Parabola explorer</h2>
+            <p>Change the value of a and switch the direction to see how the curve transforms.</p>
+        </div>
+
+        <div class="parabola-explorer-layout">
+            <div class="parabola-controls">
+
+                <label for="parabola-a">Value of a</label>
+                <input type="range" id="parabola-a" min="1" max="8"
+                       value="3" step="1">
+                <p>a = <strong id="parabola-a-value">3</strong></p>
+
+                <label for="parabola-direction">Direction</label>
+                <select id="parabola-direction">
+                    <option value="right">Right</option>
+                    <option value="left">Left</option>
+                    <option value="up">Up</option>
+                    <option value="down">Down</option>
+                </select>
+
+                <div class="parabola-results">
+                    <p>Focus: <strong id="parabola-focus">(3, 0)</strong></p>
+                    <p>Directrix: <strong id="parabola-directrix">x = −3</strong></p>
+                    <p>Latus rectum: <strong id="parabola-latus">12</strong></p>
+                    <p>Eccentricity: <strong>1</strong></p>
+                </div>
+
+                <div class="parabola-live-equation">
+                    <p>Current equation</p>
+                    <h3 id="parabola-equation">y² = 12x</h3>
+                </div>
+            </div>
+
+            <div class="parabola-graph">
+                <canvas id="parabola-canvas" width="600" height="450">
+                    Your browser does not support canvas.
+                </canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section class="topic-section">
+        <div class="topic-intro">
+            <p class="eyebrow">BEYOND THE CLASSROOM</p>
+            <h2>Where do we find parabolas?</h2>
+            <p>Parabolic shapes help us direct and collect energy and signals.</p>
+        </div>
+
+        <div class="parabola-applications">
+            <article class="example-card">
+                <div class="application-symbol">📡</div>
+                <h3>Satellite dishes</h3>
+                <p>
+                    Their parabolic shape helps collect incoming signals
+                    and direct them towards a receiver near the focus.
+                </p>
+            </article>
+
+            <article class="example-card">
+                <div class="application-symbol">🔦</div>
+                <h3>Reflectors</h3>
+                <p>
+                    Parabolic reflectors can direct light into a concentrated
+                    beam when a light source is placed at the focus.
+                </p>
+            </article>
+
+            <article class="example-card">
+                <div class="application-symbol">☀️</div>
+                <h3>Solar cookers</h3>
+                <p>
+                    Some solar cookers use a parabolic reflector to concentrate
+                    sunlight onto a cooking area.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <section class="topic-navigation">
+        <a href="hyperbola.html" class="primary-button">← Previous: Hyperbola</a>
+        <a href="conic-sections.html" class="primary-button">All Conic Sections</a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>CONIC QUEST · Discover the mathematics behind the curves.</p>
+</footer>
+
+<script src="parabola.js"></script>
+</body>
+</html>
