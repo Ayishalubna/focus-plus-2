@@ -4,11 +4,51 @@
 
 body {
     background-color: #F4F0E6;
-    background-image:
-        linear-gradient(rgba(57, 140, 145, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(57, 140, 145, 0.06) 1px, transparent 1px);
 
-    background-size: 35px 35px;
+    background-image:
+
+        /* Soft teal colour in the corners */
+        radial-gradient(
+            ellipse at 5% 15%,
+            rgba(57, 140, 145, 0.25),
+            transparent 35%
+        ),
+
+        /* Warm golden glow */
+        radial-gradient(
+            ellipse at 95% 30%,
+            rgba(229, 166, 75, 0.22),
+            transparent 30%
+        ),
+
+        /* Soft blue at the bottom */
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(23, 44, 70, 0.15),
+            transparent 45%
+        ),
+
+        /* Mathematical grid */
+        linear-gradient(
+            rgba(57, 140, 145, 0.09) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(57, 140, 145, 0.09) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        auto,
+        auto,
+        auto,
+        40px 40px,
+        40px 40px;
+
+    background-attachment: fixed;
+
     color: #172C46;
     font-family: 'Nunito', sans-serif;
     margin: 0;
