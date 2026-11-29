@@ -2917,6 +2917,269 @@ footer small {
     }
 
 }
+/* ==================================
+   PARABOLA PAGE
+================================== */
+
+.parabola-page {
+    overflow: hidden;
+}
+
+.parabola-hero {
+    background: linear-gradient(120deg, #dce8e8, #f4f0e6);
+}
+
+.parabola-hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parabola-hero-visual svg {
+    width: 100%;
+    max-width: 420px;
+}
+
+.parabola-definition {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    background: #dce8e8;
+    border-radius: 18px;
+}
+
+.definition-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #398c91;
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.parabola-parts-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.parabola-parts-visual {
+    padding: 25px;
+    background: #f4f0e6;
+    border-radius: 22px;
+}
+
+.parabola-parts-visual svg {
+    width: 100%;
+    height: auto;
+}
+
+.parabola-parts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.parabola-part-button {
+    padding: 14px 18px;
+    border: 1px solid #dce8e8;
+    border-radius: 12px;
+    background: white;
+    color: #172c46;
+    text-align: left;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.parabola-part-button:hover,
+.parabola-part-button.active {
+    background: #398c91;
+    color: white;
+    border-color: #398c91;
+    transform: translateX(4px);
+}
+
+.parabola-part-description {
+    margin-top: 10px;
+    padding: 22px;
+    background: #f4f0e6;
+    border-radius: 14px;
+    min-height: 115px;
+}
+
+.parabola-part-description h3 {
+    margin-top: 0;
+    color: #172c46;
+}
+
+.parabola-part-description p {
+    line-height: 1.7;
+    color: #46576b;
+}
+
+.parabola-equation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.parabola-equation-grid .equation-main {
+    padding: 25px;
+    border-radius: 18px;
+    background: #dce8e8;
+}
+
+.parabola-equation-grid .equation-main h3 {
+    color: #172c46;
+}
+
+.equation-formula {
+    font-size: 27px;
+    font-weight: 800;
+    color: #398c91;
+    margin: 18px 0;
+}
+
+.parabola-explorer-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.parabola-controls {
+    padding: 25px;
+    border-radius: 18px;
+    background: #f4f0e6;
+}
+
+.parabola-controls label {
+    display: block;
+    margin: 18px 0 10px;
+    color: #172c46;
+    font-weight: 700;
+}
+
+.parabola-controls input[type="range"] {
+    width: 100%;
+    accent-color: #398c91;
+    cursor: pointer;
+}
+
+.parabola-controls select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c5d6d6;
+    border-radius: 10px;
+    background: white;
+    color: #172c46;
+    font: inherit;
+}
+
+.parabola-results {
+    margin-top: 25px;
+    padding: 17px;
+    border-radius: 13px;
+    background: #dce8e8;
+}
+
+.parabola-results p {
+    margin: 10px 0;
+    color: #172c46;
+}
+
+.parabola-live-equation {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 13px;
+    background: #172c46;
+    color: white;
+}
+
+.parabola-live-equation p {
+    margin-top: 0;
+    opacity: 0.8;
+}
+
+.parabola-live-equation h3 {
+    color: #e5a64b;
+    font-size: 23px;
+}
+
+.parabola-graph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #dce8e8;
+    border-radius: 18px;
+    background: white;
+}
+
+.parabola-graph canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.parabola-applications {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.parabola-applications .example-card {
+    padding: 25px;
+    border-radius: 18px;
+    background: #f4f0e6;
+}
+
+.application-symbol {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.parabola-applications h3 {
+    color: #172c46;
+}
+
+.parabola-applications p {
+    line-height: 1.7;
+    color: #46576b;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 750px) {
+    .parabola-parts-layout,
+    .parabola-explorer-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .parabola-equation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .parabola-applications {
+        grid-template-columns: 1fr;
+    }
+
+    .parabola-definition {
+        align-items: flex-start;
+    }
+}
 
 
 
