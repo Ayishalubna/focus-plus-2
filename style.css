@@ -1,67 +1,86 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
-/* GENERAL WEBSITE */
+
+/* =================================
+   1. GENERAL WEBSITE
+================================= */
+
+* {
+    box-sizing: border-box;
+}
 
 body {
+    margin: 0;
+    color: #172C46;
+    font-family: 'Nunito', sans-serif;
+
     background-color: #F4F0E6;
 
     background-image:
 
-        /* Soft teal colour in the corners */
+        /* Teal decorative glow */
         radial-gradient(
-            ellipse at 5% 15%,
-            rgba(57, 140, 145, 0.25),
-            transparent 35%
+            ellipse at 5% 20%,
+            rgba(57, 140, 145, 0.30),
+            transparent 32%
         ),
 
-        /* Warm golden glow */
+        /* Golden decorative glow */
         radial-gradient(
-            ellipse at 95% 30%,
-            rgba(229, 166, 75, 0.22),
+            ellipse at 95% 45%,
+            rgba(229, 166, 75, 0.28),
             transparent 30%
         ),
 
-        /* Soft blue at the bottom */
+        /* Blue decorative glow */
         radial-gradient(
             ellipse at 50% 100%,
-            rgba(23, 44, 70, 0.15),
+            rgba(23, 44, 70, 0.18),
             transparent 45%
         ),
 
         /* Mathematical grid */
         linear-gradient(
-            rgba(57, 140, 145, 0.09) 1px,
+            rgba(57, 140, 145, 0.12) 1px,
             transparent 1px
         ),
 
         linear-gradient(
             90deg,
-            rgba(57, 140, 145, 0.09) 1px,
+            rgba(57, 140, 145, 0.12) 1px,
             transparent 1px
         );
 
     background-size:
-        auto,
-        auto,
-        auto,
-        40px 40px,
-        40px 40px;
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        35px 35px,
+        35px 35px;
 
     background-attachment: fixed;
-
-    color: #172C46;
-    font-family: 'Nunito', sans-serif;
-    margin: 0;
 }
 
-/* HEADER */
+
+/* =================================
+   2. HEADER
+================================= */
 
 header {
     text-align: center;
-    padding: 35px;
-    background-color: #172C46;
+    padding: 40px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #172C46,
+        #284B65
+    );
+
     color: #F4F0E6;
-    border-radius: 0 0 25px 25px;
+    border-radius: 0 0 30px 30px;
+
+    box-shadow: 0 8px 25px rgba(23, 44, 70, 0.18);
 }
 
 header h1 {
@@ -71,105 +90,140 @@ header h1 {
     margin-bottom: 8px;
 }
 
-/* NAVIGATION */
+header p {
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   3. NAVIGATION
+================================= */
 
 nav {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 15px;
-    padding: 20px;
+
+    padding: 22px;
     flex-wrap: wrap;
 }
 
 nav button {
     background-color: #172C46;
     color: white;
+
     border: none;
-    padding: 12px 20px;
+    padding: 12px 22px;
+
     border-radius: 25px;
+
     font-family: 'Nunito', sans-serif;
     font-weight: 700;
+
     cursor: pointer;
-    transition: 0.3s;
+
+    transition: all 0.3s ease;
 }
 
 nav button:hover {
     background-color: #398C91;
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+
+    box-shadow: 0 5px 12px rgba(57, 140, 145, 0.25);
 }
 
-/* SECTION HEADINGS */
+
+/* =================================
+   4. HEADINGS
+================================= */
 
 h2, h3 {
     font-family: 'Playfair Display', serif;
 }
 
-/* WELCOME SECTION */
+h2 {
+    color: #172C46;
+    font-size: 30px;
+}
+
+h3 {
+    color: #398C91;
+}
+
+
+/* =================================
+   5. MAIN SECTIONS
+================================= */
+
+main {
+    position: relative;
+    padding: 10px 0;
+}
 
 main section {
-    margin: 30px;
-    padding: 30px;
-    background-color: #FFFFFF;
-    border-radius: 20px;
-}
-
-/* SPEECH BUBBLE */
-
-.speech-bubble {
-    background-color: #DCE8E8;
-    color: #172C46;
-    padding: 18px 22px;
-    border-radius: 20px;
-    max-width: 280px;
-    font-weight: 700;
     position: relative;
+
+    margin: 30px;
+    padding: 35px;
+
+    background-color: rgba(255, 255, 255, 0.90);
+
+    border: 1px solid rgba(57, 140, 145, 0.25);
+    border-radius: 25px;
+
+    box-shadow: 0 10px 30px rgba(23, 44, 70, 0.10);
 }
 
-/* MISSION CARDS */
 
-article {
-    background-color: #F4F0E6;
-    border: 2px solid #DCE8E8;
-    border-radius: 18px;
-    padding: 20px;
-    transition: 0.3s;
-}
-
-article:hover {
-    transform: translateY(-6px);
-    border-color: #398C91;
-}
-
-/* FOOTER */
-
-footer {
-    background-color: #172C46;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
-/* WELCOME SECTION */
+/* =================================
+   6. WELCOME SECTION
+================================= */
 
 .welcome-section {
     text-align: center;
 }
 
-/* CHARACTER AND SPEECH BUBBLE */
+.welcome-section h2 {
+    font-size: 36px;
+}
+
+.welcome-section > p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+
+/* =================================
+   7. CHARACTER
+================================= */
 
 .guide-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 25px;
+
+    gap: 30px;
     flex-wrap: wrap;
+
+    margin: 30px 0;
 }
 
 .guide-character {
     font-size: 100px;
-    background-color: #DCE8E8;
+
+    background: linear-gradient(
+        135deg,
+        #DCE8E8,
+        #F4F0E6
+    );
+
+    border: 3px solid #398C91;
     border-radius: 50%;
-    width: 150px;
-    height: 150px;
+
+    width: 160px;
+    height: 160px;
 
     display: flex;
     justify-content: center;
@@ -178,42 +232,166 @@ footer {
     animation: float 3s ease-in-out infinite;
 }
 
-/* SPEECH BUBBLE */
+
+/* =================================
+   8. SPEECH BUBBLE
+================================= */
 
 .speech-bubble {
     background-color: #DCE8E8;
+
     color: #172C46;
-    padding: 15px 25px;
+
+    padding: 18px 25px;
+
     border: 2px solid #398C91;
     border-radius: 25px;
-    max-width: 300px;
+
+    max-width: 320px;
+
+    font-weight: 700;
     position: relative;
-    box-shadow: 0 5px 12px rgba(23, 44, 70, 0.12);
+
+    box-shadow: 0 6px 15px rgba(23, 44, 70, 0.12);
+}
+
+.speech-bubble p {
+    margin: 8px 0;
 }
 
 .speech-bubble::after {
     content: "";
+
     position: absolute;
     left: -12px;
     top: 35px;
+
     width: 20px;
     height: 20px;
+
     background-color: #DCE8E8;
+
     border-left: 2px solid #398C91;
     border-bottom: 2px solid #398C91;
+
     transform: rotate(45deg);
 }
 
-/* FLOATING ANIMATION */
+
+/* =================================
+   9. START BUTTON
+================================= */
+
+.welcome-section > button {
+    background-color: #398C91;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 15px 30px;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.welcome-section > button:hover {
+    background-color: #172C46;
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(23, 44, 70, 0.2);
+}
+
+
+/* =================================
+   10. MISSION CARDS
+================================= */
+
+article {
+    background-color: #F4F0E6;
+
+    border: 2px solid #DCE8E8;
+    border-radius: 20px;
+
+    padding: 25px;
+    margin: 15px 0;
+
+    transition: all 0.3s ease;
+}
+
+article:hover {
+    transform: translateY(-7px);
+
+    border-color: #398C91;
+
+    box-shadow: 0 10px 20px rgba(23, 44, 70, 0.10);
+}
+
+
+/* =================================
+   11. FOOTER
+================================= */
+
+footer {
+    background-color: #172C46;
+
+    color: white;
+
+    text-align: center;
+    padding: 25px;
+}
+
+
+/* =================================
+   12. FLOATING ANIMATION
+================================= */
 
 @keyframes float {
+
     0%, 100% {
         transform: translateY(0);
     }
 
     50% {
-        transform: translateY(-10px);
+        transform: translateY(-12px);
     }
 }
 
 
+/* =================================
+   13. MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 34px;
+    }
+
+    main section {
+        margin: 15px;
+        padding: 22px;
+    }
+
+    .guide-character {
+        width: 120px;
+        height: 120px;
+        font-size: 75px;
+    }
+
+    .speech-bubble {
+        max-width: 100%;
+    }
+
+    .speech-bubble::after {
+        display: none;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+}
