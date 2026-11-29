@@ -1,1 +1,563 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Hyperbola | Conic Quest</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="brand">
+            <span class="brand-symbol">◉</span>
+            <h1>CONIC <span>QUEST</span></h1>
+        </div>
+
+        <p class="header-tagline">
+            WHERE MATHEMATICS MEETS DISCOVERY
+        </p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="index.html">Home</a>
+        <a href="conic-sections.html" class="active">Conic Sections</a>
+        <a href="reflection.html">Reflection Property</a>
+        <a href="challenge-arena.html">Challenge Arena</a>
+        <a href="applications.html">Applications</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="topic-hero hyperbola-hero">
+
+            <div class="topic-hero-content">
+
+                <span class="eyebrow">CONIC SECTION 03</span>
+
+                <h2>The Hyperbola</h2>
+
+                <p>
+                    Two separate branches, two fascinating foci
+                    and a pair of asymptotes. Discover the
+                    mathematics behind this remarkable curve.
+                </p>
+
+                <a href="#hyperbola-theory" class="primary-button">
+                    Start Exploring →
+                </a>
+
+            </div>
+
+            <div class="topic-hero-visual">
+
+                <svg viewBox="0 0 400 300"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <!-- Left branch -->
+
+                    <path d="M200 150
+                             C160 130 95 55 45 35
+                             M200 150
+                             C160 170 95 245 45 265"
+                          fill="none"
+                          stroke="#C97868"
+                          stroke-width="4"/>
+
+                    <!-- Right branch -->
+
+                    <path d="M200 150
+                             C240 130 305 55 355 35
+                             M200 150
+                             C240 170 305 245 355 265"
+                          fill="none"
+                          stroke="#C97868"
+                          stroke-width="4"/>
+
+                    <!-- Asymptotes -->
+
+                    <line x1="45" y1="35" x2="355" y2="265"
+                          stroke="#E5A64B"
+                          stroke-width="2"
+                          stroke-dasharray="6 5"/>
+
+                    <line x1="45" y1="265" x2="355" y2="35"
+                          stroke="#E5A64B"
+                          stroke-width="2"
+                          stroke-dasharray="6 5"/>
+
+                    <!-- Centre -->
+
+                    <circle cx="200" cy="150" r="5"
+                            fill="#172C46"/>
+
+                    <text x="210" y="168"
+                          fill="#172C46"
+                          font-size="13">O</text>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="topic-section" id="hyperbola-theory">
+
+            <span class="eyebrow">01 / UNDERSTANDING THE CURVE</span>
+
+            <h2>What is a Hyperbola?</h2>
+
+            <p class="topic-intro">
+                A hyperbola is the set of all points in a plane
+                for which the absolute difference of the
+                distances from two fixed points, called foci,
+                remains constant.
+            </p>
+
+            <div class="definition-card">
+
+                <span class="definition-symbol">∞</span>
+
+                <div>
+                    <h3>The Fundamental Idea</h3>
+
+                    <p>
+                        For any point P on a hyperbola,
+                        the absolute difference between
+                        PF₁ and PF₂ is constant and equal to 2a.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PARTS -->
+
+        <section class="topic-section">
+
+            <span class="eyebrow">02 / ANATOMY OF A HYPERBOLA</span>
+
+            <h2>Parts of a Hyperbola</h2>
+
+            <p class="topic-intro">
+                Explore the important elements that define
+                the shape of a hyperbola. Select a term
+                to learn more.
+            </p>
+
+            <div class="hyperbola-parts-layout">
+
+                <div class="hyperbola-parts-visual">
+
+                    <svg viewBox="0 0 440 340"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <!-- Asymptotes -->
+
+                        <line x1="35" y1="25" x2="405" y2="315"
+                              stroke="#E5A64B"
+                              stroke-width="2"
+                              stroke-dasharray="6 5"/>
+
+                        <line x1="35" y1="315" x2="405" y2="25"
+                              stroke="#E5A64B"
+                              stroke-width="2"
+                              stroke-dasharray="6 5"/>
+
+                        <!-- Hyperbola branches -->
+
+                        <path d="M130 170
+                                 C145 140 165 110 220 170
+                                 M130 170
+                                 C145 200 165 230 220 170"
+                              fill="none"
+                              stroke="none"/>
+
+                        <path d="M220 170
+                                 C245 145 290 85 400 45
+                                 M220 170
+                                 C245 195 290 255 400 295"
+                              fill="none"
+                              stroke="#C97868"
+                              stroke-width="4"/>
+
+                        <path d="M220 170
+                                 C195 145 150 85 40 45
+                                 M220 170
+                                 C195 195 150 255 40 295"
+                              fill="none"
+                              stroke="#C97868"
+                              stroke-width="4"/>
+
+                        <!-- Axes -->
+
+                        <line x1="25" y1="170" x2="415" y2="170"
+                              stroke="#172C46"
+                              stroke-width="2"/>
+
+                        <line x1="220" y1="15" x2="220" y2="325"
+                              stroke="#172C46"
+                              stroke-width="2"/>
+
+                        <!-- Centre -->
+
+                        <circle cx="220" cy="170" r="5"
+                                fill="#172C46"/>
+
+                        <!-- Vertices -->
+
+                        <circle cx="145" cy="170" r="5"
+                                fill="#398C91"/>
+
+                        <circle cx="295" cy="170" r="5"
+                                fill="#398C91"/>
+
+                        <!-- Foci -->
+
+                        <circle cx="100" cy="170" r="5"
+                                fill="#C97868"/>
+
+                        <circle cx="340" cy="170" r="5"
+                                fill="#C97868"/>
+
+                        <!-- Labels -->
+
+                        <text x="210" y="190"
+                              font-size="13"
+                              fill="#172C46">O</text>
+
+                        <text x="135" y="155"
+                              font-size="13"
+                              fill="#398C91">V₁</text>
+
+                        <text x="295" y="155"
+                              font-size="13"
+                              fill="#398C91">V₂</text>
+
+                        <text x="88" y="155"
+                              font-size="13"
+                              fill="#C97868">F₁</text>
+
+                        <text x="345" y="155"
+                              font-size="13"
+                              fill="#C97868">F₂</text>
+
+                    </svg>
+
+                </div>
+
+
+                <div class="hyperbola-parts-list">
+
+                    <button class="hyperbola-part-button active"
+                            data-hyperbola-part="centre">
+                        Centre
+                    </button>
+
+                    <button class="hyperbola-part-button"
+                            data-hyperbola-part="foci">
+                        Foci
+                    </button>
+
+                    <button class="hyperbola-part-button"
+                            data-hyperbola-part="transverse">
+                        Transverse Axis
+                    </button>
+
+                    <button class="hyperbola-part-button"
+                            data-hyperbola-part="conjugate">
+                        Conjugate Axis
+                    </button>
+
+                    <button class="hyperbola-part-button"
+                            data-hyperbola-part="vertices">
+                        Vertices
+                    </button>
+
+                    <button class="hyperbola-part-button"
+                            data-hyperbola-part="asymptotes">
+                        Asymptotes
+                    </button>
+
+                    <div class="hyperbola-part-description"
+                         id="hyperbola-part-description">
+
+                        <h3>Centre</h3>
+
+                        <p>
+                            The midpoint between the two foci
+                            and the point where the asymptotes
+                            intersect.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EQUATION -->
+
+        <section class="topic-section equation-section">
+
+            <span class="eyebrow">03 / MATHEMATICAL FOUNDATION</span>
+
+            <h2>Equation of a Hyperbola</h2>
+
+            <p class="topic-intro">
+                A hyperbola centred at the origin with its
+                transverse axis along the x-axis has the
+                following standard equation:
+            </p>
+
+            <div class="equation-main">
+                x²/a² − y²/b² = 1
+            </div>
+
+            <div class="equation-explanation">
+
+                <div>
+                    <strong>a</strong>
+                    <span>Semi-transverse axis</span>
+                </div>
+
+                <div>
+                    <strong>b</strong>
+                    <span>Semi-conjugate axis</span>
+                </div>
+
+                <div>
+                    <strong>c</strong>
+                    <span>Distance from centre to either focus</span>
+                </div>
+
+            </div>
+
+            <div class="example-card">
+
+                <h3>Relationship Between a, b and c</h3>
+
+                <p>
+                    For a hyperbola:
+                </p>
+
+                <div class="equation-example">
+                    c² = a² + b²
+                </div>
+
+                <p>
+                    Notice how this relationship differs
+                    from the ellipse!
+                </p>
+
+            </div>
+
+            <div class="example-card">
+
+                <h3>Vertical Hyperbola</h3>
+
+                <p>
+                    When the transverse axis is along the
+                    y-axis, the standard equation becomes:
+                </p>
+
+                <div class="equation-example">
+                    y²/a² − x²/b² = 1
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERACTIVE EXPLORER -->
+
+        <section class="topic-section hyperbola-explorer">
+
+            <span class="eyebrow">04 / INTERACTIVE MATHEMATICS</span>
+
+            <h2>Build Your Own Hyperbola</h2>
+
+            <p class="topic-intro">
+                Change a and b to observe how the branches,
+                foci and asymptotes change.
+            </p>
+
+            <div class="hyperbola-explorer-layout">
+
+                <div class="hyperbola-controls">
+
+                    <label for="hyperbola-a">
+                        Semi-transverse axis (a)
+                    </label>
+
+                    <input type="range"
+                           id="hyperbola-a"
+                           min="1"
+                           max="6"
+                           value="3">
+
+                    <span id="hyperbola-a-value">3</span>
+
+
+                    <label for="hyperbola-b">
+                        Semi-conjugate axis (b)
+                    </label>
+
+                    <input type="range"
+                           id="hyperbola-b"
+                           min="1"
+                           max="6"
+                           value="2">
+
+                    <span id="hyperbola-b-value">2</span>
+
+
+                    <div class="hyperbola-results">
+
+                        <span>HYPERBOLA EQUATION</span>
+
+                        <h3 id="hyperbola-equation">
+                            x²/9 − y²/4 = 1
+                        </h3>
+
+                        <p>
+                            Focal distance:
+                            <strong id="hyperbola-c">3.61</strong>
+                        </p>
+
+                        <p>
+                            Eccentricity:
+                            <strong id="hyperbola-e">1.20</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hyperbola-graph">
+
+                    <canvas id="hyperbola-canvas"
+                            width="500"
+                            height="400">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATIONS -->
+
+        <section class="topic-section">
+
+            <span class="eyebrow">05 / MATHEMATICS IN THE REAL WORLD</span>
+
+            <h2>Where Are Hyperbolas Used?</h2>
+
+            <div class="hyperbola-applications">
+
+                <article>
+                    <div class="application-emoji">🔭</div>
+                    <h3>Astronomy</h3>
+                    <p>
+                        Some objects travelling through the
+                        Solar System follow hyperbolic paths.
+                    </p>
+                </article>
+
+                <article>
+                    <div class="application-emoji">📡</div>
+                    <h3>Navigation</h3>
+                    <p>
+                        Differences in signal arrival times
+                        can define hyperbolic position lines
+                        in navigation systems.
+                    </p>
+                </article>
+
+                <article>
+                    <div class="application-emoji">🏗️</div>
+                    <h3>Engineering</h3>
+                    <p>
+                        Hyperbolic curves are used in the
+                        design of certain structures and
+                        engineering components.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- NAVIGATION -->
+
+        <section class="topic-navigation">
+
+            <a href="ellipse.html">
+                ← Previous: Ellipse
+            </a>
+
+            <a href="parabola.html">
+                Next Topic: Parabola →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-brand">CONIC QUEST</div>
+
+        <p>Where mathematics meets discovery.</p>
+
+        <a href="conic-sections.html">
+            ← All Conic Sections
+        </a>
+
+    </footer>
+
+
+    <script src="hyperbola.js"></script>
+
+</body>
+</html>
+
