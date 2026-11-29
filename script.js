@@ -89,6 +89,8 @@ function updateProgressDisplay() {
 /* 2. NAVIGATION HELPERS */
 
 // Navigate to another HTML page
+/* PAGE NAVIGATION */
+
 function openPage(pageName) {
     window.location.href = pageName;
 }
