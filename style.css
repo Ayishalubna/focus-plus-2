@@ -938,3 +938,407 @@ li {
         padding: 21px;
     }
 }
+
+/* ==========================================
+   CONIC QUEST — RESTORED HOMEPAGE DESIGN
+========================================== */
+
+.cq-home {
+    background: #F4F0E6;
+}
+
+/* HEADER */
+
+.cq-home .cq-header {
+    background: #F4F0E6;
+    color: #172C46;
+    min-height: 90px;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #E5E0D5;
+}
+
+.cq-home .cq-logo {
+    color: #172C46;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.cq-home .cq-logo span {
+    color: #398C91;
+}
+
+.cq-home .cq-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.cq-home .cq-nav a {
+    color: #26364A;
+    padding: 9px 13px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.cq-home .cq-nav a:hover,
+.cq-home .cq-nav a.selected {
+    background: #DCE8E8;
+    color: #398C91;
+}
+
+.cq-home .cq-nav-cta {
+    background: #172C46;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: 0.25s ease;
+    white-space: nowrap;
+}
+
+.cq-home .cq-nav-cta:hover {
+    background: #398C91;
+    transform: translateY(-2px);
+}
+
+/* HOMEPAGE LAYOUT */
+
+.cq-home main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 28px 5% 0;
+}
+
+.cq-home section {
+    margin-bottom: 0;
+}
+
+/* HERO */
+
+.cq-home .cq-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+    gap: 35px;
+    min-height: 610px;
+    padding: 65px 6%;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(57, 140, 145, 0.25),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(229, 166, 75, 0.12),
+            transparent 30%
+        ),
+        #172C46;
+    border-radius: 28px;
+    overflow: hidden;
+    color: white;
+    box-shadow: 0 20px 55px rgba(23, 44, 70, 0.16);
+    animation: cqAppear 0.8s ease both;
+}
+
+.cq-home .cq-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.cq-home .cq-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #D6C49F;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 27px;
+}
+
+.cq-home .cq-eyebrow-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #E5A64B;
+    box-shadow: 0 0 15px rgba(229, 166, 75, 0.8);
+}
+
+.cq-home .cq-hero h1 {
+    color: #F4F0E6;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 78px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.cq-home .cq-hero h1 span {
+    color: #E5A64B;
+    font-style: italic;
+}
+
+.cq-home .cq-hero-description {
+    color: #D2DCE5;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 470px;
+    margin-bottom: 32px;
+}
+
+.cq-home .cq-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.cq-home .cq-button-primary,
+.cq-home .cq-button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.25s ease;
+}
+
+.cq-home .cq-button-primary {
+    background: #E5A64B;
+    color: #172C46;
+}
+
+.cq-home .cq-button-primary:hover {
+    background: #F4D49C;
+    transform: translateY(-3px);
+}
+
+.cq-home .cq-button-secondary {
+    color: #F4F0E6;
+    border: 1px solid rgba(255,255,255,0.35);
+}
+
+.cq-home .cq-button-secondary:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: #E5A64B;
+    transform: translateY(-3px);
+}
+
+.cq-home .cq-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #AEBCCB;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-top: 55px;
+}
+
+.cq-home .cq-hero-note span {
+    color: #E5A64B;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+/* MATHEMATICAL ARTWORK */
+
+.cq-home .cq-hero-art {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 15px;
+}
+
+.cq-home .cq-main-graphic {
+    width: 100%;
+    max-width: 610px;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 12px 20px rgba(0,0,0,0.12));
+    animation: cqFloat 6s ease-in-out infinite;
+}
+
+.cq-home .cq-art-label {
+    display: flex;
+    justify-content: space-between;
+    color: #AEBCCB;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cq-home .cq-label-top {
+    margin: 0 0 8px;
+}
+
+.cq-home .cq-label-bottom {
+    margin-top: 8px;
+}
+
+/* FOOTER */
+
+.cq-home .cq-footer {
+    margin-top: 35px;
+    padding: 32px 5%;
+    background: transparent;
+    color: #718092;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.cq-home .cq-footer .cq-logo {
+    font-size: 20px;
+}
+
+.cq-home .cq-footer p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.cq-home .cq-footer > span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+
+@keyframes cqAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cqFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .cq-home .cq-header {
+        justify-content: center;
+    }
+
+    .cq-home .cq-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .cq-home .cq-eyebrow,
+    .cq-home .cq-hero-actions,
+    .cq-home .cq-hero-note {
+        justify-content: center;
+    }
+
+    .cq-home .cq-hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cq-home .cq-hero-art {
+        max-width: 620px;
+        width: 100%;
+        margin: auto;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .cq-home main {
+        padding: 15px 3% 0;
+    }
+
+    .cq-home .cq-header {
+        padding: 18px 4%;
+        gap: 15px;
+    }
+
+    .cq-home .cq-nav {
+        gap: 3px;
+    }
+
+    .cq-home .cq-nav a {
+        font-size: 11px;
+        padding: 7px 9px;
+    }
+
+    .cq-home .cq-nav-cta {
+        display: none;
+    }
+
+    .cq-home .cq-hero {
+        padding: 42px 20px;
+        border-radius: 20px;
+        gap: 25px;
+    }
+
+    .cq-home .cq-hero h1 {
+        font-size: 46px;
+    }
+
+    .cq-home .cq-hero-description {
+        font-size: 14px;
+    }
+
+    .cq-home .cq-hero-actions {
+        flex-direction: column;
+    }
+
+    .cq-home .cq-button-primary,
+    .cq-home .cq-button-secondary {
+        width: 100%;
+    }
+
+    .cq-home .cq-hero-note {
+        margin-top: 30px;
+        font-size: 9px;
+    }
+
+    .cq-home .cq-hero-art {
+        padding: 0;
+    }
+
+    .cq-home .cq-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
