@@ -1,1 +1,536 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Circle | Conic Quest</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="brand">
+            <span class="brand-symbol">◉</span>
+            <h1>CONIC <span>QUEST</span></h1>
+        </div>
+
+        <p class="header-tagline">
+            WHERE MATHEMATICS MEETS DISCOVERY
+        </p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="index.html">Home</a>
+        <a href="conic-sections.html" class="active">Conic Sections</a>
+        <a href="reflection.html">Reflection Property</a>
+        <a href="challenge-arena.html">Challenge Arena</a>
+        <a href="applications.html">Applications</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="topic-hero circle-hero">
+
+            <div class="topic-hero-content">
+
+                <span class="eyebrow">CONIC SECTION 01</span>
+
+                <h2>The Circle</h2>
+
+                <p>
+                    A perfect curve where every point is equally
+                    distant from a fixed centre. Explore the
+                    mathematics behind one of geometry's most
+                    familiar shapes.
+                </p>
+
+                <a href="#circle-theory" class="primary-button">
+                    Start Exploring →
+                </a>
+
+            </div>
+
+            <div class="topic-hero-visual">
+
+                <svg viewBox="0 0 350 300"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <circle cx="175" cy="145" r="100"
+                            fill="none"
+                            stroke="#398C91"
+                            stroke-width="4"/>
+
+                    <line x1="175" y1="145" x2="275" y2="145"
+                          stroke="#E5A64B"
+                          stroke-width="3"/>
+
+                    <line x1="175" y1="145" x2="175" y2="45"
+                          stroke="#C97868"
+                          stroke-width="2"
+                          stroke-dasharray="5 5"/>
+
+                    <circle cx="175" cy="145" r="5"
+                            fill="#172C46"/>
+
+                    <circle cx="275" cy="145" r="5"
+                            fill="#C97868"/>
+
+                    <text x="185" y="163" fill="#172C46"
+                          font-size="13">Centre</text>
+
+                    <text x="220" y="132" fill="#B17B28"
+                          font-size="14">r</text>
+
+                    <text x="175" y="28" fill="#C97868"
+                          font-size="12" text-anchor="middle">
+                        Circumference
+                    </text>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="topic-section" id="circle-theory">
+
+            <span class="eyebrow">01 / UNDERSTANDING THE CURVE</span>
+
+            <h2>What is a Circle?</h2>
+
+            <p class="topic-intro">
+
+                A circle is the set of all points in a plane that
+                are at a constant distance from a fixed point
+                called the centre.
+
+                This constant distance is called the radius.
+
+            </p>
+
+            <div class="definition-card">
+
+                <span class="definition-symbol">◯</span>
+
+                <div>
+                    <h3>The Fundamental Idea</h3>
+
+                    <p>
+                        Every point on the circumference is exactly
+                        the same distance from the centre.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PARTS OF A CIRCLE -->
+
+        <section class="topic-section">
+
+            <span class="eyebrow">02 / ANATOMY OF A CIRCLE</span>
+
+            <h2>Parts of a Circle</h2>
+
+            <p class="topic-intro">
+                A circle has several important elements.
+                Select each term to understand its meaning.
+            </p>
+
+            <div class="circle-parts-layout">
+
+                <div class="circle-parts-visual">
+
+                    <svg viewBox="0 0 400 350"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <circle cx="190" cy="170" r="120"
+                                fill="#DCE8E8"
+                                fill-opacity="0.35"
+                                stroke="#398C91"
+                                stroke-width="4"/>
+
+                        <!-- Radius -->
+
+                        <line x1="190" y1="170" x2="310" y2="170"
+                              stroke="#E5A64B"
+                              stroke-width="4"/>
+
+                        <!-- Diameter -->
+
+                        <line x1="70" y1="170" x2="310" y2="170"
+                              stroke="#C97868"
+                              stroke-width="2"
+                              stroke-dasharray="6 4"/>
+
+                        <!-- Chord -->
+
+                        <line x1="110" y1="85" x2="270" y2="85"
+                              stroke="#54799F"
+                              stroke-width="3"/>
+
+                        <!-- Centre -->
+
+                        <circle cx="190" cy="170" r="5"
+                                fill="#172C46"/>
+
+                        <text x="199" y="188"
+                              font-size="13"
+                              fill="#172C46">O</text>
+
+                        <text x="240" y="158"
+                              font-size="14"
+                              fill="#B17B28">Radius</text>
+
+                        <text x="170" y="190"
+                              font-size="12"
+                              fill="#C97868">Diameter</text>
+
+                        <text x="175" y="72"
+                              font-size="13"
+                              fill="#54799F">Chord</text>
+
+                    </svg>
+
+                </div>
+
+
+                <div class="circle-parts-list">
+
+                    <button class="circle-part-button active"
+                            data-circle-part="centre">
+                        Centre
+                    </button>
+
+                    <button class="circle-part-button"
+                            data-circle-part="radius">
+                        Radius
+                    </button>
+
+                    <button class="circle-part-button"
+                            data-circle-part="diameter">
+                        Diameter
+                    </button>
+
+                    <button class="circle-part-button"
+                            data-circle-part="chord">
+                        Chord
+                    </button>
+
+                    <button class="circle-part-button"
+                            data-circle-part="circumference">
+                        Circumference
+                    </button>
+
+                    <div class="circle-part-description"
+                         id="circle-part-description">
+
+                        <h3>Centre</h3>
+
+                        <p>
+                            The fixed point inside a circle from
+                            which every point on the circumference
+                            is equally distant.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EQUATION -->
+
+        <section class="topic-section equation-section">
+
+            <span class="eyebrow">03 / MATHEMATICAL FOUNDATION</span>
+
+            <h2>Equation of a Circle</h2>
+
+            <p class="topic-intro">
+                The standard equation describes a circle
+                using its centre and radius.
+            </p>
+
+            <div class="equation-main">
+                (x − h)² + (y − k)² = r²
+            </div>
+
+            <div class="equation-explanation">
+
+                <div>
+                    <strong>(h, k)</strong>
+                    <span>Centre of the circle</span>
+                </div>
+
+                <div>
+                    <strong>r</strong>
+                    <span>Radius of the circle</span>
+                </div>
+
+                <div>
+                    <strong>(x, y)</strong>
+                    <span>Any point on the circle</span>
+                </div>
+
+            </div>
+
+            <div class="example-card">
+
+                <h3>Example</h3>
+
+                <p>
+                    A circle has centre (2, 3) and radius 4.
+                    Its equation is:
+                </p>
+
+                <div class="equation-example">
+                    (x − 2)² + (y − 3)² = 16
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERACTIVE EXPLORER -->
+
+        <section class="topic-section circle-explorer">
+
+            <span class="eyebrow">04 / INTERACTIVE MATHEMATICS</span>
+
+            <h2>Circle Equation Explorer</h2>
+
+            <p class="topic-intro">
+                Change the centre and radius to see how
+                the equation of a circle changes.
+            </p>
+
+            <div class="explorer-layout">
+
+                <div class="explorer-controls">
+
+                    <label for="circle-h">
+                        Centre X-coordinate
+                    </label>
+
+                    <input type="range"
+                           id="circle-h"
+                           min="-5"
+                           max="5"
+                           value="0">
+
+                    <span id="circle-h-value">0</span>
+
+
+                    <label for="circle-k">
+                        Centre Y-coordinate
+                    </label>
+
+                    <input type="range"
+                           id="circle-k"
+                           min="-5"
+                           max="5"
+                           value="0">
+
+                    <span id="circle-k-value">0</span>
+
+
+                    <label for="circle-r">
+                        Radius
+                    </label>
+
+                    <input type="range"
+                           id="circle-r"
+                           min="1"
+                           max="8"
+                           value="4">
+
+                    <span id="circle-r-value">4</span>
+
+
+                    <div class="equation-result">
+
+                        <span>YOUR EQUATION</span>
+
+                        <h3 id="circle-live-equation">
+                            x² + y² = 16
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="explorer-graph">
+
+                    <canvas id="circle-canvas"
+                            width="500"
+                            height="400">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROPERTIES -->
+
+        <section class="topic-section">
+
+            <span class="eyebrow">05 / IMPORTANT PROPERTIES</span>
+
+            <h2>Properties of a Circle</h2>
+
+            <div class="circle-properties-grid">
+
+                <article>
+                    <h3>Equal Radii</h3>
+                    <p>
+                        All radii of the same circle have equal length.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Diameter</h3>
+                    <p>
+                        The diameter is twice the radius and is the
+                        longest chord of a circle.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Symmetry</h3>
+                    <p>
+                        Every diameter divides a circle into two
+                        equal semicircles.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Constant Distance</h3>
+                    <p>
+                        Every point on the circumference is at
+                        the same distance from the centre.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATIONS -->
+
+        <section class="topic-section">
+
+            <span class="eyebrow">06 / MATHEMATICS IN THE REAL WORLD</span>
+
+            <h2>Circles Around Us</h2>
+
+            <p class="topic-intro">
+                Circular geometry appears in engineering,
+                architecture, transport and everyday objects.
+            </p>
+
+            <div class="circle-applications">
+
+                <article>
+                    <div class="application-emoji">⚙️</div>
+                    <h3>Gears</h3>
+                    <p>
+                        Circular gears transfer rotational motion
+                        in machines.
+                    </p>
+                </article>
+
+                <article>
+                    <div class="application-emoji">🛞</div>
+                    <h3>Wheels</h3>
+                    <p>
+                        The circular shape of wheels allows smooth
+                        rolling motion.
+                    </p>
+                </article>
+
+                <article>
+                    <div class="application-emoji">🏛️</div>
+                    <h3>Architecture</h3>
+                    <p>
+                        Circular designs are used in domes,
+                        arches and architectural layouts.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- NAVIGATION TO OTHER TOPICS -->
+
+        <section class="topic-navigation">
+
+            <a href="conic-sections.html">
+                ← All Conic Sections
+            </a>
+
+            <a href="ellipse.html">
+                Next Topic: Ellipse →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-brand">CONIC QUEST</div>
+
+        <p>Where mathematics meets discovery.</p>
+
+        <a href="index.html">Back to Home</a>
+
+    </footer>
+
+
+    <script src="circle.js"></script>
+
+</body>
+</html>
+
