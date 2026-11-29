@@ -1,354 +1,757 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
 
-/* =================================
-   1. GENERAL WEBSITE
-================================= */
+/* ==============================
+   1. GENERAL SETTINGS
+================================ */
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    color: #172C46;
-    font-family: 'Nunito', sans-serif;
-
     background-color: #F4F0E6;
+    color: #172C46;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
 
     background-image:
-
-        /* Teal decorative glow */
         radial-gradient(
-            ellipse at 5% 20%,
-            rgba(57, 140, 145, 0.30),
-            transparent 32%
+            circle at 8% 20%,
+            rgba(57, 140, 145, 0.13),
+            transparent 25%
         ),
-
-        /* Golden decorative glow */
         radial-gradient(
-            ellipse at 95% 45%,
-            rgba(229, 166, 75, 0.28),
-            transparent 30%
-        ),
-
-        /* Blue decorative glow */
-        radial-gradient(
-            ellipse at 50% 100%,
-            rgba(23, 44, 70, 0.18),
-            transparent 45%
-        ),
-
-        /* Mathematical grid */
-        linear-gradient(
-            rgba(57, 140, 145, 0.12) 1px,
-            transparent 1px
-        ),
-
-        linear-gradient(
-            90deg,
-            rgba(57, 140, 145, 0.12) 1px,
-            transparent 1px
+            circle at 92% 60%,
+            rgba(229, 166, 75, 0.13),
+            transparent 25%
         );
 
-    background-size:
-        100% 100%,
-        100% 100%,
-        100% 100%,
-        35px 35px,
-        35px 35px;
+}
 
-    background-attachment: fixed;
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
 
-/* =================================
+/* ==============================
    2. HEADER
-================================= */
+================================ */
 
-header {
-    text-align: center;
-    padding: 40px 20px;
-
-    background: linear-gradient(
-        135deg,
-        #172C46,
-        #284B65
-    );
-
+.site-header {
+    background: #172C46;
     color: #F4F0E6;
-    border-radius: 0 0 30px 30px;
-
-    box-shadow: 0 8px 25px rgba(23, 44, 70, 0.18);
+    text-align: center;
+    padding: 30px 20px 25px;
+    position: relative;
+    overflow: hidden;
 }
 
-header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 46px;
-    color: #E5A64B;
-    margin-bottom: 8px;
+/* Decorative circles */
+
+.site-header::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(229, 166, 75, 0.25);
+    border-radius: 50%;
+    left: -80px;
+    top: -130px;
 }
 
-header p {
-    font-size: 17px;
-    letter-spacing: 1px;
+.site-header::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(229, 166, 75, 0.2);
+    border-radius: 50%;
+    right: -100px;
+    bottom: -200px;
 }
 
-
-/* =================================
-   3. NAVIGATION
-================================= */
-
-nav {
+.brand {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 15px;
-
-    padding: 22px;
-    flex-wrap: wrap;
+    gap: 12px;
 }
 
-nav button {
+.brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    letter-spacing: 3px;
+    color: #F4F0E6;
+}
+
+.brand h1 span {
+    color: #E5A64B;
+}
+
+.brand-symbol {
+    color: #E5A64B;
+    font-size: 38px;
+}
+
+.header-tagline {
+    margin-top: 8px;
+    color: #DCE8E8;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   3. NAVIGATION
+================================ */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 17px 20px;
+
+    background-color: #E7E5DA;
+    border-bottom: 1px solid #D5D5C9;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar a {
+    padding: 11px 20px;
+    border-radius: 30px;
+
+    color: #172C46;
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: all 0.25s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    background-color: #172C46;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   4. HERO SECTION
+================================ */
+
+.hero-section {
+    margin: 35px auto;
+    max-width: 1250px;
+    width: calc(100% - 60px);
+
+    padding: 55px 55px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            115deg,
+            #FFFFFF 0%,
+            #F0F5F1 60%,
+            #DCE8E8 100%
+        );
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+
+    box-shadow: 0 15px 40px rgba(23, 44, 70, 0.09);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative circle */
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 2px solid rgba(57, 140, 145, 0.1);
+    border-radius: 50%;
+    right: -150px;
+    top: -150px;
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: #398C91;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    display: inline-block;
+    margin-bottom: 17px;
+}
+
+.hero-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 1.15;
+    color: #172C46;
+    max-width: 540px;
+}
+
+.hero-content h2 span {
+    color: #398C91;
+    display: block;
+}
+
+.hero-description {
+    max-width: 480px;
+    margin-top: 22px;
+    line-height: 1.8;
+    color: #586779;
+    font-size: 15px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+
+    margin-top: 28px;
+    padding: 15px 23px;
+
     background-color: #172C46;
     color: white;
 
-    border: none;
-    padding: 12px 22px;
+    border-radius: 12px;
 
-    border-radius: 25px;
-
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-
-    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
 
     transition: all 0.3s ease;
 }
 
-nav button:hover {
+.primary-button:hover {
     background-color: #398C91;
     transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(57, 140, 145, 0.25);
+}
 
-    box-shadow: 0 5px 12px rgba(57, 140, 145, 0.25);
+.primary-button span {
+    font-size: 20px;
 }
 
 
-/* =================================
-   4. HEADINGS
-================================= */
+/* Hero facts */
 
-h2, h3 {
+.hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 38px;
+}
+
+.hero-facts div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hero-facts strong {
     font-family: 'Playfair Display', serif;
-}
-
-h2 {
-    color: #172C46;
-    font-size: 30px;
-}
-
-h3 {
+    font-size: 25px;
     color: #398C91;
 }
 
-
-/* =================================
-   5. MAIN SECTIONS
-================================= */
-
-main {
-    position: relative;
-    padding: 10px 0;
+.hero-facts span {
+    font-size: 10px;
+    color: #687586;
+    font-weight: 700;
 }
 
-main section {
-    position: relative;
 
-    margin: 30px;
-    padding: 35px;
+/* ==============================
+   5. HERO ELLIPSE ART
+================================ */
 
-    background-color: rgba(255, 255, 255, 0.90);
-
-    border: 1px solid rgba(57, 140, 145, 0.25);
+.hero-art {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE8E8;
     border-radius: 25px;
+    padding: 22px;
 
-    box-shadow: 0 10px 30px rgba(23, 44, 70, 0.10);
+    position: relative;
+
+    box-shadow: 0 12px 30px rgba(23, 44, 70, 0.08);
 }
 
-
-/* =================================
-   6. WELCOME SECTION
-================================= */
-
-.welcome-section {
-    text-align: center;
+.ellipse-illustration {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
-.welcome-section h2 {
-    font-size: 36px;
-}
-
-.welcome-section > p {
-    font-size: 18px;
-    line-height: 1.8;
-}
-
-
-/* =================================
-   7. CHARACTER
-================================= */
-
-.guide-container {
+.art-label {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    gap: 12px;
 
+    color: #398C91;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.label-top {
+    margin-bottom: 10px;
+}
+
+.label-bottom {
+    margin-top: 10px;
+}
+
+.label-bottom span:first-child,
+.label-bottom span:last-child {
+    color: #C97868;
+    font-size: 14px;
+}
+
+.floating-formula {
+    position: absolute;
+    right: -15px;
+    bottom: 35px;
+
+    background-color: #E5A64B;
+    color: #172C46;
+
+    padding: 13px 15px;
+    border-radius: 12px;
+
+    font-weight: 800;
+    font-size: 13px;
+
+    transform: rotate(5deg);
+    box-shadow: 0 5px 15px rgba(23, 44, 70, 0.12);
+}
+
+
+/* ==============================
+   6. GUIDE SECTION
+================================ */
+
+.guide-section {
+    max-width: 1000px;
+    width: calc(100% - 60px);
+    margin: 50px auto;
+
+    display: flex;
+    align-items: center;
     gap: 30px;
-    flex-wrap: wrap;
 
-    margin: 30px 0;
+    background-color: #172C46;
+    color: white;
+
+    padding: 25px 40px;
+    border-radius: 22px;
+
+    position: relative;
+    overflow: hidden;
 }
 
 .guide-character {
-    font-size: 100px;
-
-    background: linear-gradient(
-        135deg,
-        #DCE8E8,
-        #F4F0E6
-    );
-
-    border: 3px solid #398C91;
-    border-radius: 50%;
-
-    width: 160px;
-    height: 160px;
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
 
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
+    background-color: #DCE8E8;
+    border: 4px solid #398C91;
+    border-radius: 50%;
+
+    position: relative;
     animation: float 3s ease-in-out infinite;
 }
 
-
-/* =================================
-   8. SPEECH BUBBLE
-================================= */
-
-.speech-bubble {
-    background-color: #DCE8E8;
-
-    color: #172C46;
-
-    padding: 18px 25px;
-
-    border: 2px solid #398C91;
-    border-radius: 25px;
-
-    max-width: 320px;
-
-    font-weight: 700;
-    position: relative;
-
-    box-shadow: 0 6px 15px rgba(23, 44, 70, 0.12);
+.guide-character span {
+    font-size: 62px;
 }
 
-.speech-bubble p {
-    margin: 8px 0;
-}
-
-.speech-bubble::after {
-    content: "";
-
+.character-sparkle {
     position: absolute;
-    left: -12px;
-    top: 35px;
+    right: -5px;
+    top: -8px;
+    color: #E5A64B;
+    font-size: 25px;
+}
 
-    width: 20px;
-    height: 20px;
+.guide-message {
+    position: relative;
+    z-index: 2;
+}
 
-    background-color: #DCE8E8;
+.guide-label {
+    color: #E5A64B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
 
-    border-left: 2px solid #398C91;
-    border-bottom: 2px solid #398C91;
+.guide-message h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 7px 0;
+    color: white;
+}
 
+.guide-message p {
+    color: #DCE8E8;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.guide-decoration {
+    position: absolute;
+    right: 25px;
+    bottom: -60px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    font-weight: 800;
+
+    color: rgba(255, 255, 255, 0.05);
+}
+
+
+/* ==============================
+   7. MISSION SECTION
+================================ */
+
+.missions-section {
+    max-width: 1250px;
+    width: calc(100% - 60px);
+    margin: 90px auto;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #172C46;
+}
+
+.section-heading p {
+    color: #687586;
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+.mission-count {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #398C91;
+}
+
+.mission-count strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+}
+
+.mission-count span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* ==============================
+   8. MISSION CARDS
+================================ */
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.mission-card {
+    padding: 28px;
+    border-radius: 23px;
+
+    min-height: 310px;
+
+    position: relative;
+    overflow: hidden;
+
+    transition: all 0.3s ease;
+}
+
+.mission-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(23, 44, 70, 0.12);
+}
+
+
+/* Individual card colours */
+
+.card-teal {
+    background-color: #DCECE8;
+    border: 1px solid #B8D9D1;
+}
+
+.card-gold {
+    background-color: #F6E8CD;
+    border: 1px solid #E9D2A8;
+}
+
+.card-coral {
+    background-color: #F3DFD8;
+    border: 1px solid #E8C5B9;
+}
+
+.card-blue {
+    background-color: #DFE7F1;
+    border: 1px solid #C2D0E1;
+}
+
+
+/* Card top row */
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mission-number {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #526474;
+}
+
+.mission-icon {
+    font-size: 25px;
+}
+
+
+/* Card illustrations */
+
+.card-illustration {
+    height: 110px;
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-illustration svg {
+    width: 200px;
+    max-width: 100%;
+    height: 110px;
+    transition: transform 0.3s ease;
+}
+
+.mission-card:hover .card-illustration svg {
+    transform: scale(1.08);
+}
+
+
+/* Card text */
+
+.mission-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #172C46;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.mission-card p {
+    color: #526474;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 450px;
+}
+
+
+/* Card bottom */
+
+.card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 22px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(23, 44, 70, 0.15);
+
+    color: #526474;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.card-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    background-color: #172C46;
+    color: white;
+
+    border-radius: 50%;
+    font-size: 17px;
+
+    transition: transform 0.3s ease;
+}
+
+.mission-card:hover .card-arrow {
     transform: rotate(45deg);
 }
 
 
-/* =================================
-   9. START BUTTON
-================================= */
+/* ==============================
+   9. APPLICATION SECTION
+================================ */
 
-.welcome-section > button {
-    background-color: #398C91;
-    color: white;
+.application-section {
+    max-width: 1250px;
+    width: calc(100% - 60px);
+    margin: 80px auto;
 
-    border: none;
-    border-radius: 30px;
+    padding: 45px 55px;
 
-    padding: 15px 30px;
+    border-radius: 25px;
+    background-color: #E8E5D9;
 
-    font-family: 'Nunito', sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-
-    cursor: pointer;
-
-    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
 }
 
-.welcome-section > button:hover {
-    background-color: #172C46;
-    transform: scale(1.05);
-    box-shadow: 0 6px 15px rgba(23, 44, 70, 0.2);
+.application-text {
+    max-width: 700px;
 }
 
+.application-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
 
-/* =================================
-   10. MISSION CARDS
-================================= */
+.application-text p {
+    color: #586779;
+    font-size: 14px;
+    line-height: 1.8;
+}
 
-article {
+.application-symbol {
+    width: 145px;
+    height: 145px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    border: 3px solid #398C91;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: #398C91;
+
     background-color: #F4F0E6;
-
-    border: 2px solid #DCE8E8;
-    border-radius: 20px;
-
-    padding: 25px;
-    margin: 15px 0;
-
-    transition: all 0.3s ease;
 }
 
-article:hover {
-    transform: translateY(-7px);
+.application-symbol span {
+    font-family: 'Playfair Display', serif;
+    font-size: 70px;
+    font-style: italic;
+}
 
-    border-color: #398C91;
-
-    box-shadow: 0 10px 20px rgba(23, 44, 70, 0.10);
+.application-symbol small {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
 
-/* =================================
-   11. FOOTER
-================================= */
+/* ==============================
+   10. FOOTER
+================================ */
 
 footer {
     background-color: #172C46;
-
-    color: white;
+    color: #DCE8E8;
 
     text-align: center;
-    padding: 25px;
+    padding: 35px 20px;
+}
+
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.footer-brand span {
+    color: #E5A64B;
+}
+
+footer p {
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+footer small {
+    color: #9EADBC;
+    font-size: 11px;
 }
 
 
-/* =================================
-   12. FLOATING ANIMATION
-================================= */
+/* ==============================
+   11. ANIMATIONS
+================================ */
 
 @keyframes float {
 
@@ -357,40 +760,167 @@ footer {
     }
 
     50% {
-        transform: translateY(-12px);
+        transform: translateY(-9px);
     }
+
 }
 
 
-/* =================================
+/* ==============================
+   12. TABLET RESPONSIVENESS
+================================ */
+
+@media (max-width: 850px) {
+
+    .hero-section {
+        grid-template-columns: 1fr;
+        padding: 40px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content h2,
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-facts {
+        justify-content: center;
+    }
+
+    .hero-art {
+        max-width: 550px;
+        width: 100%;
+        margin: auto;
+    }
+
+}
+
+
+/* ==============================
    13. MOBILE RESPONSIVENESS
-================================= */
+================================ */
 
 @media (max-width: 600px) {
 
-    header h1 {
-        font-size: 34px;
+    .brand h1 {
+        font-size: 30px;
     }
 
-    main section {
-        margin: 15px;
-        padding: 22px;
+    .brand-symbol {
+        font-size: 28px;
+    }
+
+    .header-tagline {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .navbar {
+        gap: 5px;
+        padding: 12px 8px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+        padding: 9px 12px;
+    }
+
+    .hero-section,
+    .guide-section,
+    .missions-section,
+    .application-section {
+        width: calc(100% - 28px);
+    }
+
+    .hero-section {
+        margin: 20px auto;
+        padding: 30px 20px;
+        gap: 25px;
+        border-radius: 20px;
+    }
+
+    .hero-content h2 {
+        font-size: 38px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-facts {
+        gap: 20px;
+    }
+
+    .hero-facts span {
+        font-size: 9px;
+    }
+
+    .floating-formula {
+        right: -5px;
+        font-size: 10px;
+    }
+
+    .guide-section {
+        padding: 25px 20px;
+        gap: 18px;
+        flex-direction: column;
+        text-align: center;
     }
 
     .guide-character {
-        width: 120px;
-        height: 120px;
-        font-size: 75px;
+        width: 90px;
+        height: 90px;
     }
 
-    .speech-bubble {
-        max-width: 100%;
+    .guide-character span {
+        font-size: 50px;
     }
 
-    .speech-bubble::after {
-        display: none;
+    .section-heading {
+        align-items: start;
     }
 
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .mission-count {
+        gap: 5px;
+    }
+
+    .mission-count strong {
+        font-size: 35px;
+    }
+
+    .mission-count span {
+        font-size: 8px;
+    }
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .mission-card {
+        min-height: 290px;
+        padding: 23px;
+    }
+
+    .application-section {
+        padding: 30px 22px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .application-text h2 {
+        font-size: 29px;
+    }
+
+}
     h2 {
         font-size: 25px;
     }
