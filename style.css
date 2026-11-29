@@ -474,6 +474,532 @@ a {
 .section-heading p {
     color: #687586;
     margin-top: 8px;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+
+/* =====================================
+   1. GENERAL SETTINGS
+===================================== */
+
+:root {
+    --navy: #172C46;
+    --teal: #398C91;
+    --gold: #E5A64B;
+    --cream: #F4F0E6;
+    --pale-blue: #DCE8E8;
+    --coral: #C97868;
+    --white: #FFFFFF;
+    --muted: #687586;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+
+    background-image:
+        radial-gradient(
+            circle at 8% 20%,
+            rgba(57, 140, 145, 0.13),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 92% 60%,
+            rgba(229, 166, 75, 0.13),
+            transparent 25%
+        );
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =====================================
+   2. HEADER
+===================================== */
+
+.site-header {
+    background: var(--navy);
+    color: var(--cream);
+    text-align: center;
+    padding: 30px 20px 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.site-header::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(229, 166, 75, 0.25);
+    border-radius: 50%;
+    left: -80px;
+    top: -130px;
+}
+
+.site-header::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(229, 166, 75, 0.2);
+    border-radius: 50%;
+    right: -100px;
+    bottom: -200px;
+}
+
+.brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    letter-spacing: 3px;
+    color: var(--cream);
+}
+
+.brand h1 span {
+    color: var(--gold);
+}
+
+.brand-symbol {
+    color: var(--gold);
+    font-size: 38px;
+}
+
+.header-tagline {
+    margin-top: 8px;
+    color: var(--pale-blue);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =====================================
+   3. NAVIGATION BAR
+===================================== */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 17px 20px;
+    background-color: #E7E5DA;
+    border-bottom: 1px solid #D5D5C9;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar > a,
+.nav-dropdown > a {
+    display: block;
+    padding: 11px 20px;
+    border-radius: 30px;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.navbar > a:hover,
+.navbar > a.active,
+.nav-dropdown > a:hover {
+    background-color: var(--navy);
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+/* Dropdown menu */
+
+.nav-dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 225px;
+    padding: 10px;
+    margin-top: 8px;
+    background: white;
+    border: 1px solid var(--pale-blue);
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(23, 44, 70, 0.15);
+    z-index: 200;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+    display: block;
+    animation: dropdownAppear 0.25s ease;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 9px;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+    background: var(--pale-blue);
+    color: var(--teal);
+    padding-left: 20px;
+}
+
+@keyframes dropdownAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   4. COMMON TEXT STYLES
+===================================== */
+
+.eyebrow {
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    display: inline-block;
+    margin-bottom: 17px;
+}
+
+h2,
+h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+
+/* =====================================
+   5. HOMEPAGE HERO SECTION
+===================================== */
+
+.hero-section {
+    margin: 35px auto;
+    max-width: 1250px;
+    width: calc(100% - 60px);
+    padding: 55px;
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            115deg,
+            #FFFFFF 0%,
+            #F0F5F1 60%,
+            #DCE8E8 100%
+        );
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+
+    box-shadow: 0 15px 40px rgba(23, 44, 70, 0.09);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 2px solid rgba(57, 140, 145, 0.1);
+    border-radius: 50%;
+    right: -150px;
+    top: -150px;
+    pointer-events: none;
+}
+
+.hero-content h2 {
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 1.15;
+    color: var(--navy);
+    max-width: 540px;
+}
+
+.hero-content h2 span {
+    color: var(--teal);
+    display: block;
+}
+
+.hero-description {
+    max-width: 480px;
+    margin-top: 22px;
+    line-height: 1.8;
+    color: #586779;
+    font-size: 15px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 28px;
+    padding: 15px 23px;
+    background-color: var(--navy);
+    color: white;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.primary-button:hover {
+    background-color: var(--teal);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(57, 140, 145, 0.25);
+}
+
+.primary-button span {
+    font-size: 20px;
+}
+
+
+/* Hero facts */
+
+.hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 38px;
+}
+
+.hero-facts div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hero-facts strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--teal);
+}
+
+.hero-facts span {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+
+/* =====================================
+   6. ELLIPSE ILLUSTRATION
+===================================== */
+
+.hero-art {
+    background-color: white;
+    border: 1px solid var(--pale-blue);
+    border-radius: 25px;
+    padding: 22px;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(23, 44, 70, 0.08);
+}
+
+.ellipse-illustration {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.art-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--teal);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.label-top {
+    margin-bottom: 10px;
+}
+
+.label-bottom {
+    margin-top: 10px;
+}
+
+.label-bottom span:first-child,
+.label-bottom span:last-child {
+    color: var(--coral);
+    font-size: 14px;
+}
+
+.floating-formula {
+    position: absolute;
+    right: -15px;
+    bottom: 35px;
+    background-color: var(--gold);
+    color: var(--navy);
+    padding: 13px 15px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 13px;
+    transform: rotate(5deg);
+    box-shadow: 0 5px 15px rgba(23, 44, 70, 0.12);
+}
+
+
+/* =====================================
+   7. GUIDE SECTION
+===================================== */
+
+.guide-section {
+    max-width: 1000px;
+    width: calc(100% - 60px);
+    margin: 50px auto;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background-color: var(--navy);
+    color: white;
+    padding: 25px 40px;
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.guide-character {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--pale-blue);
+    border: 4px solid var(--teal);
+    border-radius: 50%;
+    position: relative;
+    animation: float 3s ease-in-out infinite;
+}
+
+.guide-character span {
+    font-size: 62px;
+}
+
+.character-sparkle {
+    position: absolute;
+    right: -5px;
+    top: -8px;
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.guide-message {
+    position: relative;
+    z-index: 2;
+}
+
+.guide-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.guide-message h3 {
+    font-size: 25px;
+    margin: 7px 0;
+    color: white;
+}
+
+.guide-message p {
+    color: var(--pale-blue);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.guide-decoration {
+    position: absolute;
+    right: 25px;
+    bottom: -60px;
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.05);
+}
+
+
+/* =====================================
+   8. MISSION SECTION
+===================================== */
+
+.missions-section {
+    max-width: 1250px;
+    width: calc(100% - 60px);
+    margin: 90px auto;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 42px;
+    color: var(--navy);
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 8px;
     font-size: 15px;
 }
 
@@ -481,7 +1007,7 @@ a {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #398C91;
+    color: var(--teal);
 }
 
 .mission-count strong {
@@ -496,9 +1022,7 @@ a {
 }
 
 
-/* ==============================
-   8. MISSION CARDS
-================================ */
+/* Mission grid */
 
 .mission-grid {
     display: grid;
@@ -509,12 +1033,9 @@ a {
 .mission-card {
     padding: 28px;
     border-radius: 23px;
-
     min-height: 310px;
-
     position: relative;
     overflow: hidden;
-
     transition: all 0.3s ease;
 }
 
@@ -522,9 +1043,6 @@ a {
     transform: translateY(-8px);
     box-shadow: 0 15px 30px rgba(23, 44, 70, 0.12);
 }
-
-
-/* Individual card colours */
 
 .card-teal {
     background-color: #DCECE8;
@@ -546,9 +1064,6 @@ a {
     border: 1px solid #C2D0E1;
 }
 
-
-/* Card top row */
-
 .card-top {
     display: flex;
     justify-content: space-between;
@@ -565,9 +1080,6 @@ a {
 .mission-icon {
     font-size: 25px;
 }
-
-
-/* Card illustrations */
 
 .card-illustration {
     height: 110px;
@@ -588,12 +1100,8 @@ a {
     transform: scale(1.08);
 }
 
-
-/* Card text */
-
 .mission-card h3 {
-    font-family: 'Playfair Display', serif;
-    color: #172C46;
+    color: var(--navy);
     font-size: 25px;
     margin-bottom: 10px;
 }
@@ -605,19 +1113,13 @@ a {
     max-width: 450px;
 }
 
-
-/* Card bottom */
-
 .card-bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     margin-top: 22px;
     padding-top: 15px;
-
     border-top: 1px solid rgba(23, 44, 70, 0.15);
-
     color: #526474;
     font-size: 10px;
     font-weight: 800;
@@ -628,16 +1130,12 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 32px;
     height: 32px;
-
-    background-color: #172C46;
+    background-color: var(--navy);
     color: white;
-
     border-radius: 50%;
     font-size: 17px;
-
     transition: transform 0.3s ease;
 }
 
@@ -646,20 +1144,17 @@ a {
 }
 
 
-/* ==============================
+/* =====================================
    9. APPLICATION SECTION
-================================ */
+===================================== */
 
 .application-section {
     max-width: 1250px;
     width: calc(100% - 60px);
     margin: 80px auto;
-
     padding: 45px 55px;
-
     border-radius: 25px;
     background-color: #E8E5D9;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -671,7 +1166,6 @@ a {
 }
 
 .application-text h2 {
-    font-family: 'Playfair Display', serif;
     font-size: 35px;
     line-height: 1.2;
     margin-bottom: 15px;
@@ -687,18 +1181,14 @@ a {
     width: 145px;
     height: 145px;
     flex-shrink: 0;
-
     border-radius: 50%;
-    border: 3px solid #398C91;
-
+    border: 3px solid var(--teal);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    color: #398C91;
-
-    background-color: #F4F0E6;
+    color: var(--teal);
+    background-color: var(--cream);
 }
 
 .application-symbol span {
@@ -714,14 +1204,555 @@ a {
 }
 
 
-/* ==============================
-   10. FOOTER
-================================ */
+/* =====================================
+   10. CONIC SECTIONS LANDING PAGE
+===================================== */
+
+.conics-page {
+    max-width: 1250px;
+    width: calc(100% - 60px);
+    margin: 45px auto 90px;
+}
+
+.page-hero {
+    padding: 55px 45px;
+    border-radius: 28px;
+    background: linear-gradient(120deg, #172C46, #28566A);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 45px;
+}
+
+.page-hero::before,
+.page-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(229, 166, 75, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.page-hero::before {
+    width: 300px;
+    height: 300px;
+    right: -80px;
+    top: -150px;
+}
+
+.page-hero::after {
+    width: 200px;
+    height: 200px;
+    right: 120px;
+    bottom: -150px;
+}
+
+.page-hero h2 {
+    font-size: clamp(35px, 5vw, 52px);
+    max-width: 700px;
+    line-height: 1.15;
+    position: relative;
+    z-index: 1;
+}
+
+.page-hero h2 span {
+    color: var(--gold);
+}
+
+.page-hero p {
+    max-width: 650px;
+    margin-top: 18px;
+    color: var(--pale-blue);
+    font-size: 15px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+}
+
+.page-hero .eyebrow {
+    color: var(--gold);
+}
+
+
+/* Topic section heading */
+
+.topic-heading {
+    text-align: center;
+    margin: 50px 0 30px;
+}
+
+.topic-heading h2 {
+    font-size: 36px;
+    color: var(--navy);
+}
+
+.topic-heading p {
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+
+/* Five topic cards */
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.topic-card {
+    display: block;
+    padding: 28px;
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+    min-height: 235px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.topic-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 30px rgba(23, 44, 70, 0.12);
+}
+
+.topic-card h3 {
+    font-size: 27px;
+    margin: 15px 0 9px;
+    color: var(--navy);
+}
+
+.topic-card p {
+    color: #526474;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 420px;
+}
+
+.topic-card .topic-number {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #526474;
+}
+
+.topic-card .topic-symbol {
+    position: absolute;
+    right: 25px;
+    top: 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: 75px;
+    font-style: italic;
+    opacity: 0.35;
+}
+
+.topic-card .topic-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.topic-circle {
+    background: #F6E8CD;
+    border-color: #E9D2A8;
+}
+
+.topic-ellipse {
+    background: #DCECE8;
+    border-color: #B8D9D1;
+}
+
+.topic-parabola {
+    background: #DFE7F1;
+    border-color: #C2D0E1;
+}
+
+.topic-hyperbola {
+    background: #F3DFD8;
+    border-color: #E8C5B9;
+}
+
+.topic-reflection {
+    background: #E8E5F1;
+    border-color: #D0C8E4;
+    grid-column: 1 / -1;
+}
+
+.topic-circle .topic-symbol {
+    color: #B77C25;
+}
+
+.topic-ellipse .topic-symbol {
+    color: var(--teal);
+}
+
+.topic-parabola .topic-symbol {
+    color: #5379A5;
+}
+
+.topic-hyperbola .topic-symbol {
+    color: var(--coral);
+}
+
+.topic-reflection .topic-symbol {
+    color: #8170A8;
+}
+
+
+/* =====================================
+   11. INDIVIDUAL LESSON PAGES
+===================================== */
+
+.lesson-page {
+    max-width: 1150px;
+    width: calc(100% - 60px);
+    margin: 45px auto 90px;
+}
+
+.lesson-hero {
+    padding: 45px;
+    border-radius: 28px;
+    background: linear-gradient(120deg, #172C46, #28566A);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.lesson-hero::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 2px solid rgba(229, 166, 75, 0.25);
+    border-radius: 50%;
+    right: -70px;
+    bottom: -130px;
+}
+
+.lesson-hero .eyebrow {
+    color: var(--gold);
+}
+
+.lesson-hero h2 {
+    font-size: clamp(35px, 5vw, 50px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.lesson-hero p {
+    color: var(--pale-blue);
+    max-width: 700px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+
+/* Lesson content */
+
+.lesson-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.lesson-card {
+    background: white;
+    border: 1px solid #DCE8E8;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 22px rgba(23, 44, 70, 0.05);
+}
+
+.lesson-card h3 {
+    color: var(--teal);
+    font-size: 23px;
+    margin-bottom: 14px;
+}
+
+.lesson-card p,
+.lesson-card li {
+    color: #586779;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.lesson-card ul,
+.lesson-card ol {
+    padding-left: 20px;
+    margin-top: 12px;
+}
+
+.lesson-card li {
+    margin-bottom: 8px;
+}
+
+
+/* Formula boxes */
+
+.math-box {
+    background: #F6E8CD;
+    border: 1px solid #E9D2A8;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 22px 0;
+    text-align: center;
+}
+
+.math-box .formula-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #9B702F;
+    margin-bottom: 15px;
+}
+
+.math-box .formula {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 34px);
+    color: var(--navy);
+}
+
+.math-box p {
+    color: #687586;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+
+/* Diagram panels */
+
+.diagram-panel {
+    background: linear-gradient(135deg, #FFFFFF, #EAF2EF);
+    border: 1px solid #DCE8E8;
+    border-radius: 22px;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 250px;
+    overflow: hidden;
+}
+
+.diagram-panel svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.diagram-caption {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+
+/* Full-width content blocks */
+
+.lesson-wide {
+    background: white;
+    border: 1px solid #DCE8E8;
+    border-radius: 22px;
+    padding: 30px;
+    margin: 25px 0;
+}
+
+.lesson-wide h3 {
+    font-size: 25px;
+    color: var(--teal);
+    margin-bottom: 12px;
+}
+
+.lesson-wide p {
+    color: #586779;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* Highlighted property */
+
+.property-banner {
+    background: linear-gradient(110deg, #DCECE8, #F6E8CD);
+    border-radius: 22px;
+    padding: 30px;
+    margin: 30px 0;
+    border-left: 5px solid var(--teal);
+}
+
+.property-banner h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.property-banner p {
+    color: #526474;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+
+/* Previous and next lesson links */
+
+.lesson-navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.lesson-navigation a,
+.back-link {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.lesson-navigation a:hover,
+.back-link:hover {
+    background: var(--teal);
+    transform: translateY(-3px);
+}
+
+
+/* =====================================
+   12. CHALLENGE ARENA PAGE
+===================================== */
+
+.challenge-page {
+    max-width: 1250px;
+    width: calc(100% - 60px);
+    margin: 45px auto 90px;
+}
+
+.challenge-intro {
+    background: linear-gradient(120deg, #172C46, #28566A);
+    color: white;
+    border-radius: 28px;
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.challenge-intro h2 {
+    font-size: clamp(35px, 5vw, 50px);
+    margin-bottom: 15px;
+}
+
+.challenge-intro p {
+    color: var(--pale-blue);
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.challenge-card {
+    padding: 30px;
+    border-radius: 22px;
+    background: white;
+    border: 1px solid #DCE8E8;
+    box-shadow: 0 8px 25px rgba(23, 44, 70, 0.06);
+    transition: all 0.3s ease;
+}
+
+.challenge-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(23, 44, 70, 0.12);
+}
+
+.challenge-card h3 {
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.challenge-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.challenge-card .xp-label {
+    display: inline-block;
+    background: #F6E8CD;
+    color: #93651F;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   13. APPLICATIONS PAGE
+===================================== */
+
+.applications-page {
+    max-width: 1200px;
+    width: calc(100% - 60px);
+    margin: 45px auto 90px;
+}
+
+.application-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.application-card {
+    background: white;
+    border: 1px solid #DCE8E8;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(23, 44, 70, 0.06);
+    transition: all 0.3s ease;
+}
+
+.application-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(23, 44, 70, 0.12);
+}
+
+.application-card-content {
+    padding: 25px;
+}
+
+.application-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.application-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   14. FOOTER
+===================================== */
 
 footer {
-    background-color: #172C46;
-    color: #DCE8E8;
-
+    background-color: var(--navy);
+    color: var(--pale-blue);
     text-align: center;
     padding: 35px 20px;
 }
@@ -735,7 +1766,7 @@ footer {
 }
 
 .footer-brand span {
-    color: #E5A64B;
+    color: var(--gold);
 }
 
 footer p {
@@ -749,12 +1780,11 @@ footer small {
 }
 
 
-/* ==============================
-   11. ANIMATIONS
-================================ */
+/* =====================================
+   15. ANIMATIONS
+===================================== */
 
 @keyframes float {
-
     0%, 100% {
         transform: translateY(0);
     }
@@ -762,13 +1792,12 @@ footer small {
     50% {
         transform: translateY(-9px);
     }
-
 }
 
 
-/* ==============================
-   12. TABLET RESPONSIVENESS
-================================ */
+/* =====================================
+   16. TABLET RESPONSIVENESS
+===================================== */
 
 @media (max-width: 850px) {
 
@@ -797,12 +1826,15 @@ footer small {
         margin: auto;
     }
 
+    .lesson-content {
+        grid-template-columns: 1fr;
+    }
 }
 
 
-/* ==============================
-   13. MOBILE RESPONSIVENESS
-================================ */
+/* =====================================
+   17. MOBILE RESPONSIVENESS
+===================================== */
 
 @media (max-width: 600px) {
 
@@ -824,15 +1856,25 @@ footer small {
         padding: 12px 8px;
     }
 
-    .navbar a {
+    .navbar > a,
+    .nav-dropdown > a {
         font-size: 11px;
         padding: 9px 12px;
+    }
+
+    .dropdown-menu {
+        left: 50%;
+        transform: translateX(-50%);
     }
 
     .hero-section,
     .guide-section,
     .missions-section,
-    .application-section {
+    .application-section,
+    .conics-page,
+    .lesson-page,
+    .challenge-page,
+    .applications-page {
         width: calc(100% - 28px);
     }
 
@@ -900,9 +1942,15 @@ footer small {
         font-size: 8px;
     }
 
-    .mission-grid {
+    .mission-grid,
+    .topic-grid,
+    .challenge-grid,
+    .application-card-grid {
         grid-template-columns: 1fr;
-        gap: 17px;
+    }
+
+    .topic-reflection {
+        grid-column: auto;
     }
 
     .mission-card {
@@ -920,8 +1968,27 @@ footer small {
         font-size: 29px;
     }
 
-}
-    h2 {
-        font-size: 25px;
+    .page-hero,
+    .lesson-hero,
+    .challenge-intro {
+        padding: 32px 23px;
+    }
+
+    .topic-card {
+        min-height: 220px;
+        padding: 23px;
+    }
+
+    .lesson-card,
+    .lesson-wide {
+        padding: 22px;
+    }
+
+    .lesson-navigation {
+        flex-direction: column;
+    }
+
+    .lesson-navigation a {
+        text-align: center;
     }
 }
