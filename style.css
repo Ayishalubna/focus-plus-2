@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* GENERAL WEBSITE */
+
+body {
+    background-color: #F4F0E6;
+    background-image:
+        linear-gradient(rgba(57, 140, 145, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 140, 145, 0.06) 1px, transparent 1px);
+
+    background-size: 35px 35px;
+    color: #172C46;
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 35px;
+    background-color: #172C46;
+    color: #F4F0E6;
+    border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    color: #E5A64B;
+    margin-bottom: 8px;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background-color: #172C46;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background-color: #398C91;
+    transform: translateY(-3px);
+}
+
+/* SECTION HEADINGS */
+
+h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* WELCOME SECTION */
+
+main section {
+    margin: 30px;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border-radius: 20px;
+}
+
+/* SPEECH BUBBLE */
+
+.speech-bubble {
+    background-color: #DCE8E8;
+    color: #172C46;
+    padding: 18px 22px;
+    border-radius: 20px;
+    max-width: 280px;
+    font-weight: 700;
+    position: relative;
+}
+
+/* MISSION CARDS */
+
+article {
+    background-color: #F4F0E6;
+    border: 2px solid #DCE8E8;
+    border-radius: 18px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+article:hover {
+    transform: translateY(-6px);
+    border-color: #398C91;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #172C46;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
