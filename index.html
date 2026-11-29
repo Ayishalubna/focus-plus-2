@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,87 +5,516 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CONIC QUEST</title>
+    <title>CONIC QUEST | Explore the Mathematics of Ellipses</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>🪐 CONIC QUEST</h1>
-        <p>The Ultimate Mathematical Adventure!</p>
+    <!-- HEADER -->
+    <header class="site-header" id="home">
+
+        <div class="brand">
+            <span class="brand-symbol">◉</span>
+            <h1>CONIC <span>QUEST</span></h1>
+        </div>
+
+        <p class="header-tagline">
+            WHERE MATHEMATICS MEETS DISCOVERY
+        </p>
+
     </header>
 
-    <nav>
-        <button>Home</button>
-        <button>Understanding Conics</button>
-        <button>Straight Lines</button>
-        <button>Reflective Property</button>
-        <button>Real-Life Applications</button>
-        <button>Challenge Arena</button>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="#home" class="active">Home</a>
+        <a href="#welcome">Explore</a>
+        <a href="#missions">Challenge Arena</a>
+        <a href="#applications">Applications</a>
+
     </nav>
+
 
     <main>
 
-        <section class="welcome-section">
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="welcome">
 
-    <h2>Welcome, Explorer!</h2>
+            <div class="hero-content">
 
-    <div class="guide-container">
+                <span class="eyebrow">
+                    ✦ YOUR MATHEMATICAL ADVENTURE BEGINS HERE
+                </span>
 
-        <div class="guide-character">
-            👩‍🔬
-        </div>
+                <h2>
+                    Discover the
+                    <span>Beautiful World</span>
+                    of Ellipses.
+                </h2>
 
-        <div class="speech-bubble">
-            <p>Hey, Explorer!</p>
-            <p>Ready to discover the secrets of ellipses?</p>
-            <p>Let's begin our mathematical adventure!</p>
-        </div>
+                <p class="hero-description">
+                    What do planets, sound waves and modern medical
+                    technology have in common? The answer lies in
+                    the fascinating mathematics of conic sections!
+                </p>
 
-    </div>
+                <a href="#missions" class="primary-button">
+                    EXPLORE THE MISSIONS
+                    <span>→</span>
+                </a>
 
-    <p>
-        Explore the fascinating world of conic sections
-        and discover how mathematics is used in medicine!
-    </p>
+                <div class="hero-facts">
 
-    <button>START YOUR ADVENTURE 🚀</button>
+                    <div>
+                        <strong>04</strong>
+                        <span>Interactive missions</span>
+                    </div>
 
-</section>
-        
-        <section>
-            <h2>Your Missions</h2>
+                    <div>
+                        <strong>01</strong>
+                        <span>Mathematical journey</span>
+                    </div>
 
-            <article>
-                <h3>Mission 1: Ellipse Architect</h3>
-                <p>Learn how to construct an ellipse and understand its properties.</p>
-            </article>
+                    <div>
+                        <strong>∞</strong>
+                        <span>Things to discover</span>
+                    </div>
 
-            <article>
-                <h3>Mission 2: Focus Finder</h3>
-                <p>Find the equation of an ellipse and calculate its foci.</p>
-            </article>
+                </div>
 
-            <article>
-                <h3>Mission 3: Reflection Mission</h3>
-                <p>Explore the reflective property of an ellipse.</p>
-            </article>
+            </div>
 
-            <article>
-                <h3>Mission 4: ESWL Mission</h3>
-                <p>Discover how ellipses are used in kidney stone treatment.</p>
-            </article>
+
+            <!-- ELLIPSE ILLUSTRATION -->
+            <div class="hero-art">
+
+                <div class="art-label label-top">
+                    THE ELLIPSE
+                </div>
+
+                <svg viewBox="0 0 500 390"
+                     class="ellipse-illustration"
+                     role="img"
+                     aria-label="An ellipse with two marked foci">
+
+                    <defs>
+                        <pattern id="grid"
+                                 width="25"
+                                 height="25"
+                                 patternUnits="userSpaceOnUse">
+
+                            <path d="M 25 0 L 0 0 0 25"
+                                  fill="none"
+                                  stroke="#398C91"
+                                  stroke-width="0.8"
+                                  opacity="0.3"/>
+
+                        </pattern>
+                    </defs>
+
+                    <rect width="500"
+                          height="390"
+                          fill="url(#grid)"/>
+
+                    <!-- Coordinate axes -->
+                    <line x1="40" y1="195"
+                          x2="460" y2="195"
+                          stroke="#172C46"
+                          stroke-width="2"/>
+
+                    <line x1="250" y1="30"
+                          x2="250" y2="360"
+                          stroke="#172C46"
+                          stroke-width="2"/>
+
+                    <!-- Ellipse -->
+                    <ellipse cx="250" cy="195"
+                             rx="175" ry="105"
+                             fill="#398C91"
+                             fill-opacity="0.12"
+                             stroke="#398C91"
+                             stroke-width="5"/>
+
+                    <!-- Major axis -->
+                    <line x1="75" y1="195"
+                          x2="425" y2="195"
+                          stroke="#E5A64B"
+                          stroke-width="3"
+                          stroke-dasharray="8 7"/>
+
+                    <!-- Foci -->
+                    <circle cx="170" cy="195" r="8"
+                            fill="#C97868"
+                            stroke="#FFFFFF"
+                            stroke-width="3"/>
+
+                    <circle cx="330" cy="195" r="8"
+                            fill="#C97868"
+                            stroke="#FFFFFF"
+                            stroke-width="3"/>
+
+                    <!-- Centre -->
+                    <circle cx="250" cy="195" r="6"
+                            fill="#172C46"/>
+
+                    <!-- Labels -->
+                    <text x="155" y="225"
+                          font-size="18"
+                          fill="#172C46"
+                          font-weight="bold">F₁</text>
+
+                    <text x="325" y="225"
+                          font-size="18"
+                          fill="#172C46"
+                          font-weight="bold">F₂</text>
+
+                    <text x="260" y="180"
+                          font-size="15"
+                          fill="#172C46">O</text>
+
+                    <text x="430" y="185"
+                          font-size="15"
+                          fill="#172C46">x</text>
+
+                    <text x="262" y="35"
+                          font-size="15"
+                          fill="#172C46">y</text>
+
+                </svg>
+
+                <div class="art-label label-bottom">
+                    <span>F₁</span>
+                    <span>THE TWO FOCI</span>
+                    <span>F₂</span>
+                </div>
+
+                <div class="floating-formula">
+                    <span>x²</span>
+                    <span>──── + </span>
+                    <span>y²</span>
+                    <span>──── = 1</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GUIDE SECTION -->
+        <section class="guide-section">
+
+            <div class="guide-character">
+                <span>👩‍🔬</span>
+                <div class="character-sparkle">✦</div>
+            </div>
+
+            <div class="guide-message">
+
+                <span class="guide-label">YOUR PERSONAL GUIDE</span>
+
+                <h3>Hey, Explorer!</h3>
+
+                <p>
+                    Ready to uncover the secrets of ellipses?
+                    I'll guide you through mathematical concepts,
+                    exciting challenges and a surprising medical application!
+                </p>
+
+            </div>
+
+            <div class="guide-decoration">?</div>
+
+        </section>
+
+
+        <!-- MISSION SECTION -->
+        <section class="missions-section" id="missions">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">CHOOSE YOUR NEXT CHALLENGE</span>
+                    <h2>Your Missions</h2>
+                    <p>
+                        Four missions. Four discoveries.
+                        How far can you go?
+                    </p>
+                </div>
+
+                <div class="mission-count">
+                    <strong>04</strong>
+                    <span>MISSIONS</span>
+                </div>
+
+            </div>
+
+
+            <div class="mission-grid">
+
+
+                <!-- MISSION 1 -->
+                <article class="mission-card card-teal">
+
+                    <div class="card-top">
+                        <span class="mission-number">MISSION 01</span>
+                        <span class="mission-icon">✏️</span>
+                    </div>
+
+                    <div class="card-illustration">
+
+                        <svg viewBox="0 0 200 110"
+                             role="img"
+                             aria-label="Ellipse construction illustration">
+
+                            <ellipse cx="100" cy="55"
+                                     rx="75" ry="38"
+                                     fill="none"
+                                     stroke="#398C91"
+                                     stroke-width="4"/>
+
+                            <line x1="25" y1="55"
+                                  x2="175" y2="55"
+                                  stroke="#E5A64B"
+                                  stroke-width="2"
+                                  stroke-dasharray="5 5"/>
+
+                            <circle cx="65" cy="55" r="5"
+                                    fill="#C97868"/>
+
+                            <circle cx="135" cy="55" r="5"
+                                    fill="#C97868"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Ellipse Architect</h3>
+
+                    <p>
+                        Build your own ellipse and discover
+                        its important parts and properties.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>CONSTRUCT & EXPLORE</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                </article>
+
+
+                <!-- MISSION 2 -->
+                <article class="mission-card card-gold">
+
+                    <div class="card-top">
+                        <span class="mission-number">MISSION 02</span>
+                        <span class="mission-icon">📐</span>
+                    </div>
+
+                    <div class="card-illustration">
+
+                        <svg viewBox="0 0 200 110"
+                             role="img"
+                             aria-label="Finding the two foci of an ellipse">
+
+                            <ellipse cx="100" cy="55"
+                                     rx="78" ry="38"
+                                     fill="none"
+                                     stroke="#C18A39"
+                                     stroke-width="4"/>
+
+                            <line x1="22" y1="55"
+                                  x2="178" y2="55"
+                                  stroke="#C18A39"
+                                  stroke-width="2"
+                                  stroke-dasharray="5 5"/>
+
+                            <circle cx="65" cy="55" r="7"
+                                    fill="#C97868"/>
+
+                            <circle cx="135" cy="55" r="7"
+                                    fill="#C97868"/>
+
+                            <text x="55" y="83"
+                                  fill="#172C46"
+                                  font-size="13">F₁</text>
+
+                            <text x="130" y="83"
+                                  fill="#172C46"
+                                  font-size="13">F₂</text>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Focus Finder</h3>
+
+                    <p>
+                        Find the equation of an ellipse
+                        and calculate the coordinates of its foci.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>CALCULATE & DISCOVER</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                </article>
+
+
+                <!-- MISSION 3 -->
+                <article class="mission-card card-coral">
+
+                    <div class="card-top">
+                        <span class="mission-number">MISSION 03</span>
+                        <span class="mission-icon">↗</span>
+                    </div>
+
+                    <div class="card-illustration">
+
+                        <svg viewBox="0 0 200 110"
+                             role="img"
+                             aria-label="Reflection property of an ellipse">
+
+                            <ellipse cx="100" cy="55"
+                                     rx="78" ry="38"
+                                     fill="none"
+                                     stroke="#C97868"
+                                     stroke-width="4"/>
+
+                            <path d="M 35 55 L 100 20 L 165 55"
+                                  fill="none"
+                                  stroke="#E5A64B"
+                                  stroke-width="3"
+                                  stroke-linecap="round"/>
+
+                            <circle cx="35" cy="55" r="5"
+                                    fill="#172C46"/>
+
+                            <circle cx="165" cy="55" r="5"
+                                    fill="#172C46"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Reflection Mission</h3>
+
+                    <p>
+                        Discover how the special reflective
+                        property of an ellipse works.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>REFLECT & UNDERSTAND</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                </article>
+
+
+                <!-- MISSION 4 -->
+                <article class="mission-card card-blue">
+
+                    <div class="card-top">
+                        <span class="mission-number">MISSION 04</span>
+                        <span class="mission-icon">⚕️</span>
+                    </div>
+
+                    <div class="card-illustration">
+
+                        <svg viewBox="0 0 200 110"
+                             role="img"
+                             aria-label="Ellipsoidal reflector concentrating waves">
+
+                            <path d="M 25 15 Q 100 110 175 15"
+                                  fill="none"
+                                  stroke="#5379A5"
+                                  stroke-width="5"/>
+
+                            <path d="M 35 20 Q 100 80 165 20"
+                                  fill="none"
+                                  stroke="#E5A64B"
+                                  stroke-width="2"
+                                  stroke-dasharray="5 4"/>
+
+                            <path d="M 65 15 L 100 78 L 135 15"
+                                  fill="none"
+                                  stroke="#398C91"
+                                  stroke-width="2"/>
+
+                            <circle cx="100" cy="78" r="7"
+                                    fill="#C97868"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>ESWL Mission</h3>
+
+                    <p>
+                        Explore how the geometry of an ellipse
+                        helps concentrate shock-wave energy in ESWL.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>MATHEMATICS MEETS MEDICINE</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATIONS SECTION -->
+        <section class="application-section" id="applications">
+
+            <div class="application-text">
+
+                <span class="eyebrow">MATHS IN THE REAL WORLD</span>
+
+                <h2>
+                    An ellipse is more than just a shape.
+                </h2>
+
+                <p>
+                    Its unique reflective property has fascinating
+                    applications in science and medicine. One example
+                    is Extracorporeal Shock Wave Lithotripsy (ESWL).
+                </p>
+
+            </div>
+
+            <div class="application-symbol">
+                <span>e</span>
+                <small>ELLIPSE</small>
+            </div>
 
         </section>
 
     </main>
 
+
+    <!-- FOOTER -->
     <footer>
-        <p>CONIC QUEST | Learn • Explore • Play</p>
+
+        <div class="footer-brand">
+            CONIC <span>QUEST</span>
+        </div>
+
+        <p>Learn • Explore • Discover</p>
+
+        <small>
+            A mathematical journey into the world of conic sections.
+        </small>
+
     </footer>
 
 </body>
 </html>
-
-
