@@ -210,7 +210,8 @@ check: () => {
                 </div>
 
                 <div class="equation-display" id="designerFormula">
-                    c = √(36 − 16) = √20
+                    Calculate the focal distance using:
+                             c² = a² − b²
                 </div>
 
                 <label for="designerAnswer">Calculate c (round to 2 decimal places)</label>
