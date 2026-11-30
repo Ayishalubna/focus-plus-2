@@ -1,103 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Conic Quest — Challenge Arena</title>
-
-    <link rel="stylesheet" href="challenge-arena.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge Arena | CONIC QUEST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="challenge-arena.css">
 </head>
-
 <body>
-
-<header class="arena-header">
-    <div>
-        <p class="eyebrow">CONIC QUEST</p>
-        <h1>Challenge Arena</h1>
-        <p>Master the mathematics behind elliptical focusing and ESWL.</p>
-    </div>
-
-    <div class="xp-card">
-        <span id="xpDisplay">0 XP</span>
-    </div>
-</header>
-
-
-<main class="arena-container">
-
-    <!-- PROGRESS -->
-
-    <section class="progress-card">
-
-        <div class="progress-top">
-            <div>
-                <strong>Campaign Progress</strong>
-                <span id="progressText">0 / 5</span>
-            </div>
-
-            <button class="reset-button" onclick="resetCampaign()">
-                Reset Campaign
-            </button>
-        </div>
-
-        <div class="progress-track">
-            <div id="progressFill"></div>
-        </div>
-
-        <p id="progressMessage">
-            Your adventure is waiting!
-        </p>
-
-    </section>
-
-
-    <!-- MISSION GRID -->
-
-    <section class="mission-grid-section">
-
-        <h2>ESWL Training Missions</h2>
-
-        <div id="missionGrid" class="mission-grid"></div>
-
-    </section>
-
-
-    <!-- GAME PANEL -->
-
-    <section id="gamePanel" class="game-panel">
-
-        <div class="mission-heading">
-
-            <div>
-                <span id="missionLabel" class="mission-label">
-                    MISSION 01
-                </span>
-
-                <h2 id="gameTitle">
-                    Focus Finder
-                </h2>
-
-                <p id="gameSubtitle">
-                    Find the foci and construct the ellipse equation.
-                </p>
-            </div>
-
-            <div id="missionReward" class="mission-reward">
-                +120 XP
-            </div>
-
-        </div>
-
-
-        <div id="gameContent"></div>
-
-    </section>
-
+<nav>
+  <b>CONICQUEST.</b>
+  <a href="index.html">Home</a>
+  <a href="conic-sections.html">Conic Sections</a>
+  <a href="challenge-arena.html" class="on">Challenge Arena</a>
+  <a href="applications.html">Real-Life Applications</a>
+</nav>
+<main>
+  <h1>Run an ESWL treatment</h1>
+  <p class="lede">A lithotripter breaks kidney stones with sound, and an ellipse is what aims it. Clear five levels, each harder than the last, to learn how.</p>
+  <div id="tabs"></div>
+  <section class="card">
+    <h2 id="t"></h2>
+    <p id="brief"></p>
+    <canvas id="cv" width="760" height="420" aria-label="Elliptical reflector simulation"></canvas>
+    <div id="ctl"></div>
+    <p id="fb" role="status"></p>
+    <p id="learn" hidden></p>
+    <button id="next" hidden>Next level</button>
+  </section>
 </main>
-
-
 <script src="challenge-arena.js"></script>
-
 </body>
 </html>
