@@ -1,44 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Challenge Arena | CONIC QUEST</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="challenge-arena.css">
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Challenge Arena | CONIC QUEST</title>
+
+
+    <!-- SAME FONTS AS THE REST OF THE APP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <!-- MAIN APP STYLE -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ARENA-SPECIFIC STYLE -->
+    <link rel="stylesheet" href="challenge-arena.css">
+
 </head>
+
+
 <body>
-<nav>
-  <b>CONICQUEST.</b>
-  <a href="index.html">Home</a>
-  <a href="conic-sections.html">Conic Sections</a>
-  <a href="challenge-arena.html" class="on">Challenge Arena</a>
-  <a href="applications.html">Real-Life Applications</a>
-</nav>
-<main>
-  <h1>Run an ESWL treatment</h1>
-  <p class="lede">A lithotripter breaks kidney stones with sound, and an ellipse is what aims it. Clear five levels, each harder than the last, to learn how. Every level starts with instructions and a worked hint, so read those first.</p>
-  <div id="tabs"></div>
-  <section class="card">
-    <h2 id="t"></h2>
-    <div id="how">
-      <h3>How to play</h3>
-      <ol id="steps"></ol>
-      <details>
-        <summary>How to find the answer</summary>
-        <div id="find"></div>
-      </details>
+
+
+<!-- =====================================================
+     SAME HEADER AS THE CONIC PAGES
+===================================================== -->
+
+<header class="site-header">
+
+    <div class="brand">
+
+        <span class="brand-symbol">◉</span>
+
+        <h1>
+            CONIC <span>QUEST</span>
+        </h1>
+
     </div>
-    <p id="brief"></p>
-    <canvas id="cv" width="760" height="420" aria-label="Elliptical reflector simulation"></canvas>
-    <p class="legend"><span class="k r"></span>Shockwave source (F₁) <span class="k d"></span>Second focus (F₂) <span class="k s"></span>Kidney stone. Each grid square is 1 cm.</p>
-    <div id="ctl"></div>
-    <p id="fb" role="status"></p>
-    <p id="learn" hidden></p>
-    <button id="next" hidden>Next level</button>
-  </section>
+
+    <p class="header-tagline">
+        WHERE MATHEMATICS MEETS DISCOVERY
+    </p>
+
+</header>
+
+
+<!-- =====================================================
+     SAME NAVIGATION AS THE REST OF THE APP
+===================================================== -->
+
+<nav class="navbar">
+
+    <a href="index.html">
+        Home
+    </a>
+
+    <a href="conic-sections.html">
+        Conic Sections
+    </a>
+
+    <a href="reflection.html">
+        Reflection Property
+    </a>
+
+    <a href="challenge-arena.html" class="active">
+        Challenge Arena
+    </a>
+
+    <a href="applications.html">
+        Applications
+    </a>
+
+</nav>
+
+
+<!-- =====================================================
+     ARENA
+===================================================== -->
+
+<main class="challenge-arena-page">
+
+
+    <!-- HERO -->
+
+    <section class="arena-hero">
+
+        <span class="eyebrow">
+            CONIC QUEST · INTERACTIVE MISSION
+        </span>
+
+        <h1>
+            Run an <span>ESWL</span> Treatment
+        </h1>
+
+        <p class="lede">
+
+            A lithotripter breaks kidney stones with sound,
+            and an ellipse is what aims the waves. Clear five
+            levels, each harder than the last, to learn how.
+
+            Every level starts with instructions and a worked
+            hint, so read those first.
+
+        </p>
+
+    </section>
+
+
+    <!-- =================================================
+         LEVEL TABS
+    ================================================= -->
+
+    <div id="tabs"></div>
+
+
+    <!-- =================================================
+         GAME
+    ================================================= -->
+
+    <section class="challenge-card">
+
+        <h2 id="t"></h2>
+
+
+        <div id="how">
+
+            <h3>
+                How to play
+            </h3>
+
+            <ol id="steps"></ol>
+
+
+            <details>
+
+                <summary>
+                    How to find the answer
+                </summary>
+
+                <div id="find"></div>
+
+            </details>
+
+        </div>
+
+
+        <p id="brief"></p>
+
+
+        <!-- IMPORTANT:
+             Keep this canvas ID exactly the same.
+             challenge-arena.js uses it.
+        -->
+
+        <canvas
+            id="cv"
+            width="760"
+            height="420"
+            aria-label="Elliptical reflector simulation">
+        </canvas>
+
+
+        <p class="legend">
+
+            <span class="k r"></span>
+            Shockwave source (F₁)
+
+            <span class="k d"></span>
+            Second focus (F₂)
+
+            <span class="k s"></span>
+            Kidney stone.
+
+            Each grid square is 1 cm.
+
+        </p>
+
+
+        <!-- GAME CONTROLS -->
+
+        <div id="ctl"></div>
+
+
+        <!-- FEEDBACK -->
+
+        <p
+            id="fb"
+            role="status">
+        </p>
+
+
+        <p
+            id="learn"
+            hidden>
+        </p>
+
+
+        <!-- NEXT LEVEL -->
+
+        <button
+            id="next"
+            hidden>
+            Next level
+        </button>
+
+    </section>
+
+
 </main>
+
+
+<!-- =====================================================
+     SAME STYLE OF FOOTER
+===================================================== -->
+
+<footer class="arena-footer">
+
+    <div class="footer-brand">
+        CONIC QUEST
+    </div>
+
+    <p>
+        Where mathematics meets discovery.
+    </p>
+
+</footer>
+
+
+<!-- =====================================================
+     EXISTING GAME JAVASCRIPT
+     DO NOT CHANGE THIS
+===================================================== -->
+
 <script src="challenge-arena.js"></script>
+
+
 </body>
+
 </html>
