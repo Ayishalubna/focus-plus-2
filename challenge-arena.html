@@ -59,11 +59,25 @@
 ===================================================== -->
 
 <nav class="navbar">
-    <a href="index.html">Home</a>
-    <a href="conic-sections.html">Conic Sections</a>
-    <a href="challenge-arena.html">Challenge Arena</a>
-    <a href="applications.html">Applications</a>
+
+    <a href="index.html">
+        Home
+    </a>
+
+    <a href="conic-sections.html">
+        Conic Sections
+    </a>
+
+    <a href="challenge-arena.html">
+        Challenge Arena
+    </a>
+
+    <a href="applications.html">
+        Applications
+    </a>
+
 </nav>
+
 
 <!-- =====================================================
      ARENA
@@ -72,7 +86,9 @@
 <main class="challenge-arena-page">
 
 
-    <!-- HERO -->
+    <!-- =================================================
+         HERO
+    ================================================== -->
 
     <section class="arena-hero">
 
@@ -98,21 +114,141 @@
     </section>
 
 
+
     <!-- =================================================
-         LEVEL TABS
-    ================================================= -->
+         PLAYER PROGRESS
+         
+         This is new.
+         It does NOT replace or interfere with the game.
+    ================================================== -->
+
+    <section class="arena-progress">
+
+        <div class="progress-header">
+
+            <div>
+
+                <span class="progress-label">
+                    CURRENT PROGRESS
+                </span>
+
+                <h2 id="player-level">
+                    Level 1
+                </h2>
+
+            </div>
+
+
+            <div class="xp-display">
+
+                <span class="progress-label">
+                    EXPERIENCE
+                </span>
+
+                <strong id="player-xp">
+                    0 XP
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- XP BAR -->
+
+        <div class="xp-bar">
+
+            <div
+                id="xp-fill"
+                class="xp-fill">
+            </div>
+
+        </div>
+
+
+        <div class="progress-stats">
+
+            <div class="progress-stat">
+
+                <span>
+                    XP
+                </span>
+
+                <strong id="xp-total">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="progress-stat">
+
+                <span>
+                    Missions Completed
+                </span>
+
+                <strong id="missions-completed">
+                    0 / 5
+                </strong>
+
+            </div>
+
+
+            <div class="progress-stat">
+
+                <span>
+                    Next Reward
+                </span>
+
+                <strong id="next-reward">
+                    100 XP
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESET PROGRESS -->
+
+        <button
+            id="reset-progress"
+            class="reset-progress-button"
+            type="button">
+
+            Reset Progress
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =================================================
+         LEVEL / MISSION TABS
+         
+         Existing #tabs ID is preserved because
+         challenge-arena.js uses it.
+    ================================================== -->
 
     <div id="tabs"></div>
 
 
+
     <!-- =================================================
          GAME
-    ================================================= -->
+         
+         NOTHING INSIDE THE GAME HAS BEEN REMOVED.
+    ================================================== -->
 
     <section class="challenge-card">
 
         <h2 id="t"></h2>
 
+
+        <!-- =============================================
+             INSTRUCTIONS
+        ============================================== -->
 
         <div id="how">
 
@@ -136,13 +272,20 @@
         </div>
 
 
+        <!-- =============================================
+             GAME BRIEF
+        ============================================== -->
+
         <p id="brief"></p>
 
 
-        <!-- IMPORTANT:
+
+        <!-- =============================================
+             GAME CANVAS
+             
+             IMPORTANT:
              Keep this canvas ID exactly the same.
-             challenge-arena.js uses it.
-        -->
+        ============================================== -->
 
         <canvas
             id="cv"
@@ -151,6 +294,11 @@
             aria-label="Elliptical reflector simulation">
         </canvas>
 
+
+
+        <!-- =============================================
+             LEGEND
+        ============================================== -->
 
         <p class="legend">
 
@@ -168,12 +316,18 @@
         </p>
 
 
-        <!-- GAME CONTROLS -->
+
+        <!-- =============================================
+             GAME CONTROLS
+        ============================================== -->
 
         <div id="ctl"></div>
 
 
-        <!-- FEEDBACK -->
+
+        <!-- =============================================
+             FEEDBACK
+        ============================================== -->
 
         <p
             id="fb"
@@ -187,12 +341,20 @@
         </p>
 
 
-        <!-- NEXT LEVEL -->
+
+        <!-- =============================================
+             NEXT LEVEL
+             
+             Existing ID preserved.
+             JavaScript will control when it appears.
+        ============================================== -->
 
         <button
             id="next"
             hidden>
+
             Next level
+
         </button>
 
     </section>
@@ -201,8 +363,9 @@
 </main>
 
 
+
 <!-- =====================================================
-     SAME STYLE OF FOOTER
+     FOOTER
 ===================================================== -->
 
 <footer class="arena-footer">
@@ -218,9 +381,9 @@
 </footer>
 
 
+
 <!-- =====================================================
      EXISTING GAME JAVASCRIPT
-     DO NOT CHANGE THIS
 ===================================================== -->
 
 <script src="challenge-arena.js"></script>
