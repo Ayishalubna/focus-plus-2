@@ -1,10 +1,12 @@
 /* =========================================================
-   CONIC QUEST — ESWL CHALLENGE ARENA
+   CONIC QUEST — CHALLENGE ARENA
+   Interactive ESWL Simulation
 ========================================================= */
 
 
 /* =========================================================
-   RANDOM FOCUS CHALLENGE
+   MISSION 1 — FOCUS FINDER
+   THIS GAME REMAINS THE ORIGINAL STYLE
 ========================================================= */
 
 function generateFocusChallenge() {
@@ -18,9 +20,7 @@ function generateFocusChallenge() {
     ];
 
     const selected =
-        combinations[
-            Math.floor(Math.random() * combinations.length)
-        ];
+        combinations[Math.floor(Math.random() * combinations.length)];
 
     const orientation =
         Math.random() < 0.5
@@ -30,1312 +30,1014 @@ function generateFocusChallenge() {
     return {
         a: selected.a,
         b: selected.b,
-
         c: Math.sqrt(
-            selected.a ** 2 -
-            selected.b ** 2
+            selected.a ** 2 - selected.b ** 2
         ),
-
         orientation
     };
 }
 
-
-let focusChallenge =
-    generateFocusChallenge();
+let focusChallenge = generateFocusChallenge();
 
 
 /* =========================================================
-   MISSION DATA
+   MISSIONS
 ========================================================= */
 
 const missions = [
 
-    /* =====================================================
-       MISSION 1
-    ===================================================== */
+/* =========================================================
+   MISSION 1
+========================================================= */
+
+{
+    title: "Focus Finder",
+    subtitle: "Find the foci and construct the ellipse equation.",
+    icon: "🎯",
+    xp: 120,
+
+    briefing:
+        "A new ellipse has appeared! Its semi-major and semi-minor axes are shown below. Study its orientation, then use the information to find its foci and construct its equation.",
+
+    instructions: [
+        "Look at the diagram and identify whether the major axis is horizontal or vertical.",
+        "Calculate c using c² = a² − b².",
+        "Enter the coordinates of both foci.",
+        "Construct the standard equation."
+    ],
 
-    {
-        title: "Focus Finder",
+    hint:
+        `First calculate c = √(${focusChallenge.a}² − ${focusChallenge.b}²). The foci lie on the major axis.`,
 
-        subtitle:
-            "Find the foci and construct the ellipse equation.",
+    render: () => {
 
-        icon: "🎯",
+        const a = focusChallenge.a;
+        const b = focusChallenge.b;
+
+        const horizontal =
+            focusChallenge.orientation === "horizontal";
 
-        xp: 120,
+        const rx = horizontal ? 165 : 105;
+        const ry = horizontal ? 105 : 165;
+
+        const axisLabel =
+            horizontal
+                ? "HORIZONTAL MAJOR AXIS"
+                : "VERTICAL MAJOR AXIS";
 
-        briefing:
-            "The treatment system uses an idealised ellipsoidal reflector. Before you can direct the shock wave, you must identify its focal geometry.",
+        return `
 
-        instructions: [
-            "Identify whether the major axis is horizontal or vertical.",
-            "Calculate c using c² = a² − b².",
-            "Enter the coordinates of both foci.",
-            "Complete the standard equation of the ellipse."
-        ],
+        <div class="game-workspace">
 
-        hint: `
-            First calculate c = √(a² − b²).
-            The foci lie along the major axis.
-        `,
+            <h3>Decode the ellipse</h3>
 
-        render: () => {
-
-            const a =
-                focusChallenge.a;
-
-            const b =
-                focusChallenge.b;
-
-            const horizontal =
-                focusChallenge.orientation === "horizontal";
-
-            const rx =
-                horizontal ? 165 : 105;
-
-            const ry =
-                horizontal ? 105 : 165;
-
-            const axisLabel =
-                horizontal
-                    ? "HORIZONTAL MAJOR AXIS"
-                    : "VERTICAL MAJOR AXIS";
-
-            return `
-
-                <div class="game-workspace">
-
-                    <h3>
-                        Stage 1 — Map the treatment ellipse
-                    </h3>
-
-                    <p>
-                        The ellipse is centred at the origin.
-                        Determine its focal geometry before moving
-                        to the ESWL targeting stages.
-                    </p>
-
-                    <div class="equation-display">
-
-                        a = ${a}
-                        &nbsp;&nbsp;&nbsp;
-                        b = ${b}
-
-                        <br>
-
-                        <span style="
-                            font-size:11px;
-                            color:#E5A64B;
-                        ">
-                            ${axisLabel}
-                        </span>
-
-                    </div>
-
-
-                    <div class="game-visual">
-
-                        <svg
-                            viewBox="0 0 500 270">
-
-                            <line
-                                x1="35"
-                                y1="135"
-                                x2="465"
-                                y2="135"
-                                stroke="#AAB6C2"/>
-
-                            <line
-                                x1="250"
-                                y1="20"
-                                x2="250"
-                                y2="250"
-                                stroke="#AAB6C2"/>
-
-                            <ellipse
-                                cx="250"
-                                cy="135"
-                                rx="${rx}"
-                                ry="${ry}"
-                                fill="#DCE8E8"
-                                fill-opacity=".55"
-                                stroke="#398C91"
-                                stroke-width="3"/>
-
-                            <circle
-                                cx="250"
-                                cy="135"
-                                r="5"
-                                fill="#172C46"/>
-
-                            <text
-                                x="263"
-                                y="151"
-                                fill="#172C46"
-                                font-size="12">
-                                O
-                            </text>
-
-                            <text
-                                x="470"
-                                y="130"
-                                fill="#718092"
-                                font-size="11">
-                                X
-                            </text>
-
-                            <text
-                                x="262"
-                                y="18"
-                                fill="#718092"
-                                font-size="11">
-                                Y
-                            </text>
-
-                            <text
-                                x="250"
-                                y="263"
-                                fill="#718092"
-                                font-size="11"
-                                text-anchor="middle">
-                                Ellipsoidal reflector model
-                            </text>
-
-                        </svg>
-
-                    </div>
-
-
-                    <label>
-                        1. Calculate c
-                    </label>
-
-                    <input
-                        type="number"
-                        id="focusC"
-                        placeholder="Enter c"
-                        step="0.01">
-
-
-                    <p>
-                        <strong>
-                            2. Enter both focal coordinates.
-                        </strong>
-                    </p>
-
-
-                    <div class="focus-input-grid">
-
-                        <input
-                            type="number"
-                            id="focusF1X"
-                            placeholder="F₁ x">
-
-                        <input
-                            type="number"
-                            id="focusF1Y"
-                            placeholder="F₁ y">
-
-                        <input
-                            type="number"
-                            id="focusF2X"
-                            placeholder="F₂ x">
-
-                        <input
-                            type="number"
-                            id="focusF2Y"
-                            placeholder="F₂ y">
-
-                    </div>
-
-
-                    <p>
-                        <strong>
-                            3. Complete the ellipse equation.
-                        </strong>
-                    </p>
-
-
-                    <div class="equation-display">
+            <p>
+                The ellipse is centred at the origin.
+                Determine where its foci must be located.
+            </p>
 
-                        x² /
+            <div class="equation-display">
 
-                        <input
-                            type="number"
-                            id="focusXDenom"
-                            class="equation-input"
-                            placeholder="?">
+                a = ${a}
+                &nbsp;&nbsp;&nbsp;
+                b = ${b}
 
-                        +
+                <br>
 
-                        y² /
+                <span class="gold-text">
+                    ${axisLabel}
+                </span>
 
-                        <input
-                            type="number"
-                            id="focusYDenom"
-                            class="equation-input"
-                            placeholder="?">
+            </div>
 
-                        = 1
 
-                    </div>
+            <div class="game-visual">
 
-                </div>
-            `;
-        },
+                <svg viewBox="0 0 500 270">
 
-        check: () => {
+                    <line
+                        x1="35"
+                        y1="135"
+                        x2="465"
+                        y2="135"
+                        stroke="#AAB6C2"
+                        stroke-width="1.5"
+                    />
 
-            const c =
-                Number(
-                    document.getElementById(
-                        "focusC"
-                    ).value
-                );
+                    <line
+                        x1="250"
+                        y1="20"
+                        x2="250"
+                        y2="250"
+                        stroke="#AAB6C2"
+                        stroke-width="1.5"
+                    />
 
-            const f1x =
-                Number(
-                    document.getElementById(
-                        "focusF1X"
-                    ).value
-                );
+                    <ellipse
+                        cx="250"
+                        cy="135"
+                        rx="${rx}"
+                        ry="${ry}"
+                        fill="#DCE8E8"
+                        fill-opacity=".55"
+                        stroke="#398C91"
+                        stroke-width="3"
+                    />
 
-            const f1y =
-                Number(
-                    document.getElementById(
-                        "focusF1Y"
-                    ).value
-                );
+                    <circle
+                        cx="250"
+                        cy="135"
+                        r="5"
+                        fill="#172C46"
+                    />
 
-            const f2x =
-                Number(
-                    document.getElementById(
-                        "focusF2X"
-                    ).value
-                );
+                    <text
+                        x="263"
+                        y="151"
+                        fill="#172C46"
+                        font-size="12">
+                        O
+                    </text>
 
-            const f2y =
-                Number(
-                    document.getElementById(
-                        "focusF2Y"
-                    ).value
-                );
+                </svg>
 
-            const xDenom =
-                Number(
-                    document.getElementById(
-                        "focusXDenom"
-                    ).value
-                );
+            </div>
 
-            const yDenom =
-                Number(
-                    document.getElementById(
-                        "focusYDenom"
-                    ).value
-                );
 
+            <label>
+                1. Calculate c
+            </label>
 
-            const expectedC =
-                focusChallenge.c;
+            <input
+                type="number"
+                id="focusC"
+                placeholder="Enter c"
+                step="0.01"
+            >
 
 
-            const f1 =
-                focusChallenge.orientation === "horizontal"
+            <p class="section-label">
+                2. Enter the two focus coordinates
+            </p>
 
-                    ? [-expectedC, 0]
+            <div class="focus-coordinate-inputs">
 
-                    : [0, -expectedC];
-
-
-            const f2 =
-                focusChallenge.orientation === "horizontal"
-
-                    ? [expectedC, 0]
-
-                    : [0, expectedC];
-
-
-            const fociCorrect =
-
-                (
-                    f1x === f1[0] &&
-                    f1y === f1[1] &&
-                    f2x === f2[0] &&
-                    f2y === f2[1]
-                )
-
-                ||
-
-                (
-                    f1x === f2[0] &&
-                    f1y === f2[1] &&
-                    f2x === f1[0] &&
-                    f2y === f1[1]
-                );
-
-
-            const expectedX =
-                focusChallenge.orientation === "horizontal"
-
-                    ? focusChallenge.a ** 2
-
-                    : focusChallenge.b ** 2;
-
-
-            const expectedY =
-                focusChallenge.orientation === "horizontal"
-
-                    ? focusChallenge.b ** 2
-
-                    : focusChallenge.a ** 2;
-
-
-            return (
-
-                Math.abs(c - expectedC) < 0.01 &&
-
-                fociCorrect &&
-
-                xDenom === expectedX &&
-
-                yDenom === expectedY
-            );
-        },
-
-        success:
-            "Excellent. You have mapped the ellipse and located its two focal regions.",
-
-        error:
-            "Recheck c² = a² − b² and remember that the foci lie along the major axis."
-    },
-
-
-    /* =====================================================
-       MISSION 2 — SHOCK WAVE PATH
-    ===================================================== */
-
-    {
-        title: "Shock-Wave Path",
-
-        subtitle:
-            "Trace the ideal path from source to treatment focus.",
-
-        icon: "〰️",
-
-        xp: 140,
-
-        briefing:
-            "The reflector is now mapped. In this idealised model, the acoustic source is positioned near one focus. Your job is to identify where the reflected energy should be directed.",
-
-        instructions: [
-            "Study the source, reflector and two focal regions.",
-            "Identify the direction of the reflected wave.",
-            "Use the ellipse's reflective property.",
-            "Select the correct treatment path."
-        ],
-
-        hint:
-            "For the ideal ellipse model, a ray starting at one focus reflects towards the other focus.",
-
-        render: () => `
-
-            <div class="game-workspace">
-
-                <h3>
-                    Stage 2 — Trace the shock wave
-                </h3>
-
-                <p>
-                    The source is near F₁.
-                    The reflector redirects the idealised wave
-                    toward the treatment region.
-                </p>
-
-
-                <div class="game-visual">
-
-                    <svg
-                        viewBox="0 0 600 280">
-
-                        <!-- reflector -->
-                        <ellipse
-                            cx="300"
-                            cy="140"
-                            rx="235"
-                            ry="105"
-                            fill="#EAF1F8"
-                            stroke="#398C91"
-                            stroke-width="4"/>
-
-
-                        <!-- first focus -->
-                        <circle
-                            cx="190"
-                            cy="140"
-                            r="9"
-                            fill="#E5A64B"/>
-
-                        <text
-                            x="173"
-                            y="118"
-                            fill="#172C46"
-                            font-size="14"
-                            font-weight="700">
-                            F₁
-                        </text>
-
-
-                        <!-- second focus -->
-                        <circle
-                            cx="410"
-                            cy="140"
-                            r="9"
-                            fill="#398C91"/>
-
-                        <text
-                            x="420"
-                            y="118"
-                            fill="#172C46"
-                            font-size="14"
-                            font-weight="700">
-                            F₂
-                        </text>
-
-
-                        <!-- incoming wave -->
-                        <path
-                            d="M190 140
-                               Q245 60 315 70"
-                            fill="none"
-                            stroke="#E5A64B"
-                            stroke-width="4"
-                            stroke-dasharray="8 6"/>
-
-
-                        <!-- reflected path -->
-                        <path
-                            d="M315 70
-                               Q350 100 410 140"
-                            fill="none"
-                            stroke="#398C91"
-                            stroke-width="5"
-                            stroke-dasharray="8 6"/>
-
-
-                        <!-- arrow -->
-                        <path
-                            d="M398 132
-                               L410 140
-                               L398 148"
-                            fill="none"
-                            stroke="#398C91"
-                            stroke-width="4"/>
-
-
-                        <text
-                            x="300"
-                            y="255"
-                            text-anchor="middle"
-                            fill="#718092"
-                            font-size="12">
-                            Idealised source → reflector → treatment focus
-                        </text>
-
-                    </svg>
-
+                <div>
+                    <label>F₁ x</label>
+                    <input id="focusF1X" type="number">
                 </div>
 
+                <div>
+                    <label>F₁ y</label>
+                    <input id="focusF1Y" type="number">
+                </div>
 
-                <div class="choice-list">
+                <div>
+                    <label>F₂ x</label>
+                    <input id="focusF2X" type="number">
+                </div>
 
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="shockPath"
-                            value="focus2">
-
-                        <span>
-                            Reflect the wave toward F₂, the second focal region.
-                        </span>
-
-                    </label>
-
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="shockPath"
-                            value="random">
-
-                        <span>
-                            The wave should scatter randomly after reflection.
-                        </span>
-
-                    </label>
-
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="shockPath"
-                            value="parallel">
-
-                        <span>
-                            The reflected wave must always become parallel to the major axis.
-                        </span>
-
-                    </label>
-
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="shockPath"
-                            value="origin">
-
-                        <span>
-                            The reflected wave should return to the centre of the ellipse.
-                        </span>
-
-                    </label>
-
+                <div>
+                    <label>F₂ y</label>
+                    <input id="focusF2Y" type="number">
                 </div>
 
             </div>
-        `,
-
-        check: () =>
-            document.querySelector(
-                'input[name="shockPath"]:checked'
-            )?.value === "focus2",
-
-        success:
-            "Correct. In the ideal ellipse model, the reflected path from one focus is directed toward the other focal region.",
-
-        error:
-            "Think about the defining reflective property of the ellipse: one focal region is linked to the other."
-    },
 
 
-    /* =====================================================
-       MISSION 3 — COUPLING CHECK
-    ===================================================== */
+            <p class="section-label">
+                3. Complete the equation
+            </p>
 
-    {
-        title: "Coupling Check",
+            <div class="equation-entry">
 
-        subtitle:
-            "Diagnose the acoustic transmission problem.",
+                <span>x² /</span>
 
-        icon: "💧",
+                <input
+                    id="focusXDenom"
+                    type="number"
+                >
 
-        xp: 150,
+                <span>+</span>
 
-        briefing:
-            "The geometry is correct, but the treatment system is losing acoustic energy at the interface. Before continuing, you must diagnose the coupling problem.",
+                <span>y² /</span>
 
-        instructions: [
-            "Inspect the simplified treatment setup.",
-            "Identify the problem between the treatment head and the body.",
-            "Choose the setup that provides a suitable acoustic connection.",
-            "Explain why your selected setup is preferable."
-        ],
+                <input
+                    id="focusYDenom"
+                    type="number"
+                >
 
-        hint:
-            "A trapped air gap can interfere strongly with acoustic transmission. A suitable water-based coupling medium helps maintain contact.",
-
-        render: () => `
-
-            <div class="game-workspace">
-
-                <h3>
-                    Stage 3 — Fix the coupling layer
-                </h3>
-
-                <p>
-                    The reflector is aligned, but the acoustic path
-                    contains an interface problem.
-                </p>
-
-
-                <div class="game-visual">
-
-                    <svg viewBox="0 0 600 220">
-
-                        <!-- treatment head -->
-                        <rect
-                            x="40"
-                            y="55"
-                            width="130"
-                            height="110"
-                            rx="16"
-                            fill="#DCE8E8"
-                            stroke="#398C91"
-                            stroke-width="3"/>
-
-                        <text
-                            x="105"
-                            y="112"
-                            text-anchor="middle"
-                            fill="#172C46"
-                            font-size="13"
-                            font-weight="700">
-                            Treatment
-                            head
-                        </text>
-
-
-                        <!-- bad interface -->
-                        <rect
-                            x="190"
-                            y="55"
-                            width="75"
-                            height="110"
-                            rx="12"
-                            fill="#FFF0E9"
-                            stroke="#D98E72"
-                            stroke-width="3"/>
-
-                        <text
-                            x="227"
-                            y="102"
-                            text-anchor="middle"
-                            fill="#914B35"
-                            font-size="12">
-                            AIR
-                        </text>
-
-                        <text
-                            x="227"
-                            y="125"
-                            text-anchor="middle"
-                            fill="#914B35"
-                            font-size="10">
-                            GAP
-                        </text>
-
-
-                        <!-- body -->
-                        <rect
-                            x="285"
-                            y="55"
-                            width="270"
-                            height="110"
-                            rx="16"
-                            fill="#F5E7CF"
-                            stroke="#E5A64B"
-                            stroke-width="3"/>
-
-                        <text
-                            x="420"
-                            y="112"
-                            text-anchor="middle"
-                            fill="#172C46"
-                            font-size="13"
-                            font-weight="700">
-                            Target region
-                        </text>
-
-
-                        <!-- wave arrows -->
-                        <path
-                            d="M170 110
-                               L190 110"
-                            stroke="#E5A64B"
-                            stroke-width="4"/>
-
-                        <path
-                            d="M265 110
-                               L285 110"
-                            stroke="#E5A64B"
-                            stroke-width="4"/>
-
-                    </svg>
-
-                </div>
-
-
-                <p>
-                    <strong>
-                        Which setup is the most suitable for this simplified model?
-                    </strong>
-                </p>
-
-
-                <div class="choice-list">
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="couplingChoice"
-                            value="air">
-
-                        <span>
-                            Keep the trapped air gap.
-                        </span>
-
-                    </label>
-
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="couplingChoice"
-                            value="water">
-
-                        <span>
-                            Replace the air gap with a suitable water-based coupling medium.
-                        </span>
-
-                    </label>
-
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="couplingChoice"
-                            value="foam">
-
-                        <span>
-                            Insert a thick layer of foam.
-                        </span>
-
-                    </label>
-
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="couplingChoice"
-                            value="vacuum">
-
-                        <span>
-                            Create a vacuum gap between the surfaces.
-                        </span>
-
-                    </label>
-
-                </div>
+                <span>= 1</span>
 
             </div>
-        `,
 
-        check: () =>
-            document.querySelector(
-                'input[name="couplingChoice"]:checked'
-            )?.value === "water",
-
-        success:
-            "Correct. A suitable water-based coupling medium helps avoid an air gap and supports acoustic transmission in this simplified model.",
-
-        error:
-            "Look at the interface. The problem is the trapped air gap between the treatment head and the target region."
+        </div>
+        `;
     },
 
+    check: () => {
 
-    /* =====================================================
-       MISSION 4 — FOCAL ALIGNMENT
-    ===================================================== */
+        const c =
+            Number(document.getElementById("focusC").value);
 
-    {
-        title: "Focal Alignment",
+        const f1x =
+            Number(document.getElementById("focusF1X").value);
 
-        subtitle:
-            "Position the treatment target at F₂.",
+        const f1y =
+            Number(document.getElementById("focusF1Y").value);
 
-        icon: "🧭",
+        const f2x =
+            Number(document.getElementById("focusF2X").value);
 
-        xp: 170,
+        const f2y =
+            Number(document.getElementById("focusF2Y").value);
 
-        briefing:
-            "The reflector and coupling system are ready. Now the target must be positioned at the second focal region in the idealised model.",
+        const xDenom =
+            Number(document.getElementById("focusXDenom").value);
 
-        instructions: [
-            "Use the x-slider to move the target horizontally.",
-            "Use the y-slider to move it vertically.",
-            "Watch the target marker move on the coordinate plane.",
-            "Place the target within 0.5 units of F₂ = (4, 0)."
-        ],
+        const yDenom =
+            Number(document.getElementById("focusYDenom").value);
 
-        hint:
-            "The target needs to approach x = 4 and y = 0.",
+        const expectedC =
+            focusChallenge.c;
 
-        render: () => `
+        const expectedF1 =
+            focusChallenge.orientation === "horizontal"
+                ? [-expectedC, 0]
+                : [0, -expectedC];
 
-            <div class="game-workspace">
+        const expectedF2 =
+            focusChallenge.orientation === "horizontal"
+                ? [expectedC, 0]
+                : [0, expectedC];
 
-                <h3>
-                    Stage 4 — Align the treatment target
-                </h3>
+        const correctOrder =
+            Math.abs(f1x - expectedF1[0]) < 0.01 &&
+            Math.abs(f1y - expectedF1[1]) < 0.01 &&
+            Math.abs(f2x - expectedF2[0]) < 0.01 &&
+            Math.abs(f2y - expectedF2[1]) < 0.01;
 
-                <p>
-                    In this idealised model, the second focal region
-                    is at <strong>F₂ = (4, 0)</strong>.
-                </p>
+        const reversedOrder =
+            Math.abs(f1x - expectedF2[0]) < 0.01 &&
+            Math.abs(f1y - expectedF2[1]) < 0.01 &&
+            Math.abs(f2x - expectedF1[0]) < 0.01 &&
+            Math.abs(f2y - expectedF1[1]) < 0.01;
 
+        const fociCorrect =
+            correctOrder || reversedOrder;
 
-                <div class="game-visual">
+        const expectedXDenom =
+            focusChallenge.orientation === "horizontal"
+                ? focusChallenge.a ** 2
+                : focusChallenge.b ** 2;
 
-                    <svg
-                        id="alignmentGraph"
-                        viewBox="0 0 500 260">
+        const expectedYDenom =
+            focusChallenge.orientation === "horizontal"
+                ? focusChallenge.b ** 2
+                : focusChallenge.a ** 2;
 
-                        <!-- grid -->
-                        <g
-                            stroke="#E3E8EC"
-                            stroke-width="1">
+        return (
+            Math.abs(c - expectedC) < 0.01 &&
+            fociCorrect &&
+            xDenom === expectedXDenom &&
+            yDenom === expectedYDenom
+        );
+    },
 
-                            ${Array.from(
-                                {length: 11},
-                                (_, i) => `
-                                    <line
-                                        x1="${50 + i * 40}"
-                                        y1="20"
-                                        x2="${50 + i * 40}"
-                                        y2="220"/>
-                                `
-                            ).join("")}
+    success:
+        "Brilliant! You located the foci and constructed the correct ellipse model.",
 
-                            ${Array.from(
-                                {length: 6},
-                                (_, i) => `
-                                    <line
-                                        x1="50"
-                                        y1="${20 + i * 40}"
-                                        x2="450"
-                                        y2="${20 + i * 40}"/>
-                                `
-                            ).join("")}
-
-                        </g>
-
-
-                        <!-- axes -->
-
-                        <line
-                            x1="50"
-                            y1="120"
-                            x2="450"
-                            y2="120"
-                            stroke="#718092"
-                            stroke-width="2"/>
-
-                        <line
-                            x1="250"
-                            y1="20"
-                            x2="250"
-                            y2="220"
-                            stroke="#718092"
-                            stroke-width="2"/>
+    error:
+        "Check c² = a² − b² and remember that the foci lie along the major axis."
+},
 
 
-                        <!-- F2 -->
+/* =========================================================
+   MISSION 2 — SHOCK WAVE LAUNCHER
+========================================================= */
 
-                        <circle
-                            cx="330"
-                            cy="120"
-                            r="9"
-                            fill="#398C91"/>
+{
+    title: "Shock Wave Launcher",
+    subtitle: "Aim an acoustic pulse toward the focal region.",
+    icon: "⚡",
+    xp: 160,
 
-                        <text
-                            x="341"
-                            y="107"
-                            fill="#172C46"
-                            font-size="12"
-                            font-weight="700">
-                            F₂
-                        </text>
+    briefing:
+        "In an idealised ESWL model, the reflector concentrates acoustic energy toward a focal region. Your task is to operate the launcher and find the correct focal alignment.",
 
+    instructions: [
+        "Move the launcher angle.",
+        "Watch where the simulated shock-wave pulse travels.",
+        "Fire when the pulse is aligned with the target focus.",
+        "A successful pulse must pass through the target zone."
+    ],
 
-                        <!-- target -->
+    hint:
+        "The target is located at the second focus. Adjust the launcher until the pulse line passes through the target.",
 
-                        <circle
-                            id="alignmentTarget"
-                            cx="250"
-                            cy="120"
-                            r="8"
-                            fill="#E5A64B"
-                            stroke="#172C46"
-                            stroke-width="2"/>
+    render: () => `
 
-                    </svg>
+    <div class="game-workspace launcher-game">
 
-                </div>
+        <h3>Acoustic pulse control</h3>
 
-
-                <label>
-                    Target x-coordinate:
-
-                    <span
-                        class="slider-readout"
-                        id="alignXReadout">
-                        0.0
-                    </span>
-                </label>
-
-                <input
-                    type="range"
-                    id="alignX"
-                    min="-5"
-                    max="5"
-                    value="0"
-                    step="0.1"
-                    oninput="updateAlignment()">
+        <p>
+            The launcher is positioned at the left.
+            Adjust the angle and fire the pulse.
+        </p>
 
 
-                <label>
-                    Target y-coordinate:
+        <div class="simulation">
 
-                    <span
-                        class="slider-readout"
-                        id="alignYReadout">
-                        0.0
-                    </span>
-                </label>
+            <svg
+                id="launcherSVG"
+                viewBox="0 0 600 300">
 
-                <input
-                    type="range"
-                    id="alignY"
-                    min="-3"
-                    max="3"
-                    value="0"
-                    step="0.1"
-                    oninput="updateAlignment()">
+                <defs>
 
+                    <radialGradient id="pulseGlow">
+
+                        <stop
+                            offset="0%"
+                            stop-color="#E5A64B"
+                            stop-opacity=".9"
+                        />
+
+                        <stop
+                            offset="100%"
+                            stop-color="#E5A64B"
+                            stop-opacity="0"
+                        />
+
+                    </radialGradient>
+
+                </defs>
+
+
+                <!-- target field -->
+
+                <ellipse
+                    cx="430"
+                    cy="150"
+                    rx="120"
+                    ry="90"
+                    fill="#DCE8E8"
+                    fill-opacity=".5"
+                    stroke="#398C91"
+                    stroke-width="3"
+                />
+
+
+                <!-- target focus -->
+
+                <circle
+                    id="launcherTarget"
+                    cx="430"
+                    cy="150"
+                    r="12"
+                    fill="#E5A64B"
+                />
+
+                <text
+                    x="444"
+                    y="145">
+                    F₂
+                </text>
+
+
+                <!-- launcher -->
+
+                <g id="launcher">
+
+                    <circle
+                        cx="90"
+                        cy="150"
+                        r="28"
+                        fill="#172C46"
+                    />
+
+                    <line
+                        id="launcherBarrel"
+                        x1="90"
+                        y1="150"
+                        x2="155"
+                        y2="150"
+                        stroke="#E5A64B"
+                        stroke-width="12"
+                        stroke-linecap="round"
+                    />
+
+                </g>
+
+
+                <!-- pulse -->
+
+                <circle
+                    id="pulse"
+                    cx="155"
+                    cy="150"
+                    r="9"
+                    fill="url(#pulseGlow)"
+                    opacity="0"
+                />
+
+            </svg>
+
+        </div>
+
+
+        <div class="control-panel">
+
+            <label>
+                Launcher angle
+
+                <span
+                    id="launcherAngleReadout"
+                    class="slider-readout">
+                    0°
+                </span>
+
+            </label>
+
+            <input
+                type="range"
+                id="launcherAngle"
+                min="-35"
+                max="35"
+                value="0"
+                step="1"
+            >
+
+
+            <button
+                class="arena-button fire-button"
+                onclick="firePulse()">
+
+                ⚡ FIRE SHOCK WAVE
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="launcherStatus"
+            class="simulation-status">
+
+            System ready. Aim toward F₂.
+
+        </div>
+
+    </div>
+    `,
+
+    check: () => {
+
+        return launcherSuccess;
+
+    },
+
+    success:
+        "Excellent! The pulse reached the focal region. You successfully aligned the idealised acoustic path.",
+
+    error:
+        "The pulse missed the focal region. Adjust the launcher angle and try again."
+},
+
+
+/* =========================================================
+   MISSION 3 — STONE FRAGMENTATION LAB
+========================================================= */
+
+{
+    title: "Stone Fragmentation Lab",
+    subtitle: "Control repeated shock-wave pulses.",
+    icon: "🪨",
+    xp: 180,
+
+    briefing:
+        "An idealised ESWL treatment delivers repeated acoustic pulses to a stone. In this educational simulation, each correctly aligned pulse reduces the stone's size.",
+
+    instructions: [
+        "Adjust the pulse intensity.",
+        "Fire a shock wave.",
+        "Observe the effect on the stone.",
+        "Use repeated controlled pulses to reduce the stone below the treatment threshold."
+    ],
+
+    hint:
+        "Very weak pulses have little effect. Extremely strong pulses waste energy in this simplified model. Find an effective treatment setting.",
+
+    render: () => `
+
+    <div class="game-workspace">
+
+        <h3>Fragmentation chamber</h3>
+
+        <p>
+            The stone begins intact.
+            Use controlled pulses to reduce its size.
+        </p>
+
+
+        <div class="fragmentation-simulation">
+
+            <div class="stone-area">
 
                 <div
-                    class="target-readout"
-                    id="alignmentPosition">
+                    id="stone"
+                    class="stone">
+                </div>
 
-                    Target position:
-                    (0.0, 0.0)
+                <div class="target-ring"></div>
 
+            </div>
+
+
+            <div class="wave-display">
+
+                <div
+                    id="wave1"
+                    class="shock-wave">
+                </div>
+
+                <div
+                    id="wave2"
+                    class="shock-wave">
+                </div>
+
+                <div
+                    id="wave3"
+                    class="shock-wave">
                 </div>
 
             </div>
-        `,
 
-        check: () => {
+        </div>
 
-            const x =
-                Number(
-                    document.getElementById(
-                        "alignX"
-                    ).value
-                );
 
-            const y =
-                Number(
-                    document.getElementById(
-                        "alignY"
-                    ).value
-                );
+        <div class="treatment-console">
 
-            return (
-                Math.sqrt(
-                    (x - 4) ** 2 +
-                    y ** 2
-                ) <= 0.5
-            );
-        },
+            <div>
 
-        success:
-            "Target locked. The treatment marker is within the required distance of F₂.",
+                <label>
+                    Pulse intensity
 
-        error:
-            "The target is still too far from F₂. Move it toward x = 4 and y = 0."
+                    <span
+                        id="intensityReadout"
+                        class="slider-readout">
+                        50
+                    </span>
+                </label>
+
+                <input
+                    id="pulseIntensity"
+                    type="range"
+                    min="10"
+                    max="90"
+                    value="50"
+                    step="5"
+                >
+
+            </div>
+
+
+            <div class="treatment-stats">
+
+                <div>
+                    <span>Fragments</span>
+                    <strong id="fragmentCount">
+                        0
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Stone size</span>
+                    <strong id="stoneSize">
+                        100%
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Pulse count</span>
+                    <strong id="pulseCount">
+                        0
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <button
+                class="arena-button"
+                onclick="fireTreatmentPulse()">
+
+                ⚡ Deliver Pulse
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="fragmentStatus"
+            class="simulation-status">
+
+            Treatment system ready.
+
+        </div>
+
+    </div>
+    `,
+
+    check: () => {
+
+        return stoneSizeValue <= 25;
+
     },
 
+    success:
+        "Treatment successful! The simulated stone has been reduced below the treatment threshold through controlled pulse delivery.",
 
-    /* =====================================================
-       MISSION 5 — FINAL CONTROL ROOM
-    ===================================================== */
-
-    {
-        title: "ESWL Control Room",
-
-        subtitle:
-            "Complete the full idealised treatment sequence.",
-
-        icon: "🏆",
-
-        xp: 250,
-
-        briefing:
-            "Final stage. The treatment system is assembled. Use your knowledge of ellipse geometry, focal reflection, coupling and alignment to complete the simplified ESWL sequence.",
-
-        instructions: [
-            "Calculate the focal distance of the reflector.",
-            "Enter the two focal x-coordinates.",
-            "Identify the correct acoustic path.",
-            "Confirm the coupling medium.",
-            "Complete the final system check."
-        ],
-
-        hint:
-            "For a = 5 and b = 3, c² = 25 − 9. The ideal foci are at x = ±c.",
-
-        render: () => `
-
-            <div class="game-workspace">
-
-                <h3>
-                    Final Stage — Control Room
-                </h3>
-
-                <p>
-                    Complete every checkpoint before the idealised
-                    treatment system can be activated.
-                </p>
+    error:
+        "The stone is still too large. Continue adjusting the pulse intensity and delivering controlled pulses."
+},
 
 
-                <div class="procedure-board">
+/* =========================================================
+   MISSION 4 — COUPLING CHAMBER
+========================================================= */
 
-                    <div
-                        class="procedure-step active">
-                        1<br>
-                        Geometry
-                    </div>
+{
+    title: "Coupling Chamber",
+    subtitle: "Repair the acoustic pathway.",
+    icon: "💧",
+    xp: 180,
 
-                    <div
-                        class="procedure-step">
-                        2<br>
-                        Reflection
-                    </div>
+    briefing:
+        "A shock wave must cross the interface between the treatment head and the body. Air gaps can strongly interfere with acoustic transmission. Your job is to repair the simplified coupling system.",
 
-                    <div
-                        class="procedure-step">
-                        3<br>
-                        Coupling
-                    </div>
+    instructions: [
+        "Inspect the three interface sections.",
+        "Click the interface that contains the problem.",
+        "Select the correct coupling solution.",
+        "Restore the acoustic pathway."
+    ],
 
-                    <div
-                        class="procedure-step">
-                        4<br>
-                        Alignment
-                    </div>
+    hint:
+        "Look for the section where air separates the source from the target surface.",
 
-                </div>
+    render: () => `
 
+    <div class="game-workspace">
 
-                <div class="equation-display">
-                    a = 5 &nbsp;&nbsp;&nbsp; b = 3
-                </div>
+        <h3>Acoustic coupling inspection</h3>
 
-
-                <label for="masterC">
-                    1. Calculate c
-                </label>
-
-                <input
-                    type="number"
-                    id="masterC"
-                    placeholder="Enter c"
-                    step="0.01">
+        <p>
+            Something is interfering with the transmission path.
+            Inspect the interface.
+        </p>
 
 
-                <label for="masterF1">
-                    2. x-coordinate of F₁
-                </label>
+        <div class="coupling-machine">
 
-                <input
-                    type="number"
-                    id="masterF1"
-                    placeholder="Example: -4">
+            <div class="machine-block source-block">
+                <span>SHOCK<br>SOURCE</span>
+            </div>
 
 
-                <label for="masterF2">
-                    3. x-coordinate of F₂
-                </label>
+            <div
+                class="interface-section"
+                data-interface="1"
+                onclick="selectInterface(1)">
 
-                <input
-                    type="number"
-                    id="masterF2"
-                    placeholder="Example: 4">
-
-
-                <p>
-                    <strong>
-                        4. Where should the ideal reflected wave travel?
-                    </strong>
-                </p>
-
-
-                <div class="choice-list">
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="masterPath"
-                            value="f2">
-
-                        <span>
-                            Toward the second focal region, F₂.
-                        </span>
-
-                    </label>
-
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="masterPath"
-                            value="centre">
-
-                        <span>
-                            Toward the centre of the ellipse.
-                        </span>
-
-                    </label>
-
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="masterPath"
-                            value="random">
-
-                        <span>
-                            In a random direction.
-                        </span>
-
-                    </label>
-
-                </div>
-
-
-                <p>
-                    <strong>
-                        5. Which coupling setup should be used
-                        in this simplified model?
-                    </strong>
-                </p>
-
-
-                <div class="choice-list">
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="masterCoupling"
-                            value="water">
-
-                        <span>
-                            Suitable water-based coupling medium.
-                        </span>
-
-                    </label>
-
-
-                    <label class="choice-option">
-
-                        <input
-                            type="radio"
-                            name="masterCoupling"
-                            value="air">
-
-                        <span>
-                            Trapped air gap.
-                        </span>
-
-                    </label>
-
-                </div>
+                <span>ZONE 1</span>
+                <small>Coupling</small>
 
             </div>
-        `,
-
-        check: () => {
-
-            const c =
-                Number(
-                    document.getElementById(
-                        "masterC"
-                    ).value
-                );
-
-            const f1 =
-                Number(
-                    document.getElementById(
-                        "masterF1"
-                    ).value
-                );
-
-            const f2 =
-                Number(
-                    document.getElementById(
-                        "masterF2"
-                    ).value
-                );
-
-            const path =
-                document.querySelector(
-                    'input[name="masterPath"]:checked'
-                )?.value;
-
-            const coupling =
-                document.querySelector(
-                    'input[name="masterCoupling"]:checked'
-                )?.value;
 
 
-            return (
+            <div
+                class="interface-section"
+                data-interface="2"
+                onclick="selectInterface(2)">
 
-                Math.abs(c - 4) < 0.01 &&
+                <span>ZONE 2</span>
+                <small>Coupling</small>
 
-                f1 === -4 &&
+            </div>
 
-                f2 === 4 &&
 
-                path === "f2" &&
+            <div
+                class="interface-section"
+                data-interface="3"
+                onclick="selectInterface(3)">
 
-                coupling === "water"
-            );
-        },
+                <span>ZONE 3</span>
+                <small>Coupling</small>
 
-        success:
-            "CONTROL ROOM COMPLETE! You correctly connected the ellipse geometry, focal reflection, coupling and target alignment in the idealised ESWL model.",
+            </div>
 
-        error:
-            "One or more system checkpoints are incorrect. Recheck c² = a² − b², the focal coordinates, the reflective property and the coupling setup."
-    }
+
+            <div class="target-block">
+                <span>TARGET<br>REGION</span>
+            </div>
+
+        </div>
+
+
+        <div
+            id="couplingControls"
+            class="hidden coupling-controls">
+
+            <h4>
+                Interface selected
+            </h4>
+
+            <p>
+                What should replace the faulty section?
+            </p>
+
+
+            <button
+                onclick="repairCoupling('gel')">
+
+                💧 Suitable coupling medium
+
+            </button>
+
+
+            <button
+                onclick="repairCoupling('air')">
+
+                💨 Leave air gap
+
+            </button>
+
+
+            <button
+                onclick="repairCoupling('foam')">
+
+                🧽 Add foam layer
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="couplingStatus"
+            class="simulation-status">
+
+            Inspect the three interface zones.
+
+        </div>
+
+    </div>
+    `,
+
+    check: () => couplingSuccess,
+
+    success:
+        "Excellent! You identified the faulty interface and restored the acoustic coupling pathway.",
+
+    error:
+        "The pathway has not been repaired correctly. Inspect the interface again."
+},
+
+
+/* =========================================================
+   MISSION 5 — ESWL TREATMENT ROOM
+========================================================= */
+
+{
+    title: "ESWL Treatment Room",
+    subtitle: "Complete the full treatment sequence.",
+    icon: "🏆",
+    xp: 300,
+
+    briefing:
+        "Final simulation. You must prepare an idealised ESWL system from start to finish. Correctly identify the focal geometry, align the treatment target, establish coupling and deliver the final pulse.",
+
+    instructions: [
+        "Activate the elliptical reflector.",
+        "Align the target with the second focus.",
+        "Repair the coupling pathway.",
+        "Fire the treatment pulse.",
+        "Complete the full sequence."
+    ],
+
+    hint:
+        "The reflector must be active, the target must be at F₂, and the acoustic pathway must be properly coupled before firing.",
+
+    render: () => `
+
+    <div class="game-workspace final-room">
+
+        <h3>Final treatment sequence</h3>
+
+        <div class="system-status-grid">
+
+            <div
+                id="statusReflector"
+                class="system-status">
+                <span>1</span>
+                <strong>Reflector</strong>
+                <small>OFFLINE</small>
+            </div>
+
+            <div
+                id="statusTarget"
+                class="system-status">
+                <span>2</span>
+                <strong>Target</strong>
+                <small>UNALIGNED</small>
+            </div>
+
+            <div
+                id="statusCoupling"
+                class="system-status">
+                <span>3</span>
+                <strong>Coupling</strong>
+                <small>CHECK</small>
+            </div>
+
+            <div
+                id="statusPulse"
+                class="system-status">
+                <span>4</span>
+                <strong>Pulse</strong>
+                <small>READY</small>
+            </div>
+
+        </div>
+
+
+        <div class="treatment-room">
+
+            <svg viewBox="0 0 700 300">
+
+                <ellipse
+                    cx="350"
+                    cy="150"
+                    rx="240"
+                    ry="105"
+                    fill="#DCE8E8"
+                    fill-opacity=".35"
+                    stroke="#398C91"
+                    stroke-width="4"
+                />
+
+                <circle
+                    cx="210"
+                    cy="150"
+                    r="12"
+                    fill="#E5A64B"
+                />
+
+                <text
+                    x="190"
+                    y="130">
+                    F₁
+                </text>
+
+
+                <circle
+                    id="finalTarget"
+                    cx="490"
+                    cy="150"
+                    r="14"
+                    fill="#E5A64B"
+                />
+
+                <text
+                    x="505"
+                    y="145">
+                    TARGET / F₂
+                </text>
+
+
+                <path
+                    id="finalPulse"
+                    d="M210 150 Q350 50 490 150"
+                    fill="none"
+                    stroke="#E5A64B"
+                    stroke-width="5"
+                    stroke-dasharray="10 8"
+                    opacity=".3"
+                />
+
+            </svg>
+
+        </div>
+
+
+        <div class="final-controls">
+
+            <button
+                class="arena-button"
+                onclick="activateReflector()">
+
+                🌀 Activate Reflector
+
+            </button>
+
+
+            <button
+                class="arena-button"
+                onclick="alignFinalTarget()">
+
+                🎯 Align Target
+
+            </button>
+
+
+            <button
+                class="arena-button"
+                onclick="activateFinalCoupling()">
+
+                💧 Establish Coupling
+
+            </button>
+
+
+            <button
+                class="arena-button fire-button"
+                onclick="fireFinalPulse()">
+
+                ⚡ FIRE TREATMENT PULSE
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="finalStatus"
+            class="simulation-status">
+
+            Begin the treatment sequence.
+
+        </div>
+
+    </div>
+    `,
+
+    check: () => finalTreatmentComplete,
+
+    success:
+        "🏆 ESWL MASTER! You successfully completed the complete idealised treatment sequence.",
+
+    error:
+        "The treatment sequence is incomplete. Check each system status before firing."
+}
 
 ];
 
 
 /* =========================================================
-   CAMPAIGN STATE
+   GAME STATE
+========================================================= */
+
+let completed = [];
+let totalXP = 0;
+let currentMission = 0;
+let hintUsed = false;
+
+
+/* Mission 2 */
+
+let launcherSuccess = false;
+
+
+/* Mission 3 */
+
+let stoneSizeValue = 100;
+let fragmentValue = 0;
+let treatmentPulses = 0;
+
+
+/* Mission 4 */
+
+let selectedInterface = null;
+let couplingSuccess = false;
+
+
+/* Mission 5 */
+
+let reflectorActive = false;
+let targetAligned = false;
+let finalCoupling = false;
+let finalTreatmentComplete = false;
+
+
+/* =========================================================
+   STORAGE
 ========================================================= */
 
 const STORAGE_KEY =
     "conicQuestArenaProgress";
 
-let completed = [];
-
-let totalXP = 0;
-
-let currentMission = 0;
-
-let hintUsed = false;
-
-
-/* =========================================================
-   LOAD PROGRESS
-========================================================= */
 
 function loadProgress() {
 
@@ -1343,28 +1045,25 @@ function loadProgress() {
 
         const saved =
             JSON.parse(
-                localStorage.getItem(
-                    STORAGE_KEY
-                )
+                localStorage.getItem(STORAGE_KEY)
             );
 
         if (
             saved &&
-            Array.isArray(
-                saved.completed
-            )
+            Array.isArray(saved.completed)
         ) {
 
             completed =
                 saved.completed.filter(
-                    index =>
-                        Number.isInteger(index) &&
-                        index >= 0 &&
-                        index < missions.length
+                    n =>
+                        Number.isInteger(n) &&
+                        n >= 0 &&
+                        n < missions.length
                 );
+
         }
 
-    } catch (error) {
+    } catch {
 
         completed = [];
 
@@ -1379,15 +1078,10 @@ function loadProgress() {
 }
 
 
-/* =========================================================
-   SAVE
-========================================================= */
-
 function saveProgress() {
 
     localStorage.setItem(
         STORAGE_KEY,
-
         JSON.stringify({
             completed
         })
@@ -1396,7 +1090,7 @@ function saveProgress() {
 
 
 /* =========================================================
-   UNLOCK LOGIC
+   CAMPAIGN
 ========================================================= */
 
 function isUnlocked(index) {
@@ -1405,47 +1099,24 @@ function isUnlocked(index) {
         index === 0 ||
         completed.includes(index - 1)
     );
+
 }
 
 
-/* =========================================================
-   UPDATE STATUS
-========================================================= */
-
 function updateStatus() {
 
-    const xp =
-        document.getElementById(
-            "xpDisplay"
-        );
-
-    const progress =
-        document.getElementById(
-            "progressText"
-        );
-
-    const fill =
-        document.getElementById(
-            "progressFill"
-        );
-
-    const message =
-        document.getElementById(
-            "progressMessage"
-        );
-
-
-    xp.textContent =
+    document.getElementById("xpDisplay")
+        .textContent =
         totalXP + " XP";
 
-
-    progress.textContent =
+    document.getElementById("progressText")
+        .textContent =
         completed.length +
         " / " +
         missions.length;
 
-
-    fill.style.width =
+    document.getElementById("progressFill")
+        .style.width =
         (
             completed.length /
             missions.length *
@@ -1453,27 +1124,31 @@ function updateStatus() {
         ) + "%";
 
 
+    let message;
+
     if (
-        completed.length ===
-        missions.length
+        completed.length === missions.length
     ) {
 
-        message.textContent =
-            "All ESWL training missions completed!";
+        message =
+            "All missions completed! You are an ESWL Master!";
 
     } else if (
         completed.length === 0
     ) {
 
-        message.textContent =
-            "Your ESWL training mission is waiting.";
+        message =
+            "Your treatment training is waiting!";
 
     } else {
 
-        message.textContent =
-            "System progress detected. Continue to the next stage.";
+        message =
+            "Keep going! Your next mission is ready.";
 
     }
+
+    document.getElementById("progressMessage")
+        .textContent = message;
 }
 
 
@@ -1484,109 +1159,78 @@ function updateStatus() {
 function renderMissionGrid() {
 
     const grid =
-        document.getElementById(
-            "missionGrid"
-        );
-
+        document.getElementById("missionGrid");
 
     grid.innerHTML =
-        missions
-            .map(
-                (mission, index) => {
+        missions.map(
+            (mission, index) => {
 
-                    const done =
-                        completed.includes(
-                            index
-                        );
+                const done =
+                    completed.includes(index);
 
-                    const unlocked =
-                        isUnlocked(
-                            index
-                        );
+                const unlocked =
+                    isUnlocked(index);
 
-                    const active =
-                        currentMission ===
-                        index;
+                const active =
+                    currentMission === index;
 
+                const state =
+                    done
+                        ? "COMPLETED ✓"
+                        : unlocked
+                            ? "UNLOCKED"
+                            : "LOCKED 🔒";
 
-                    const state =
-                        done
-                            ? "COMPLETED ✓"
-                            : unlocked
-                                ? "UNLOCKED"
-                                : "LOCKED 🔒";
+                return `
 
+                <button
+                    class="mission-tile
+                    ${done ? "completed" : ""}
+                    ${active ? "active" : ""}
+                    ${!unlocked ? "locked" : ""}"
 
-                    return `
+                    ${unlocked
+                        ? `onclick="openMission(${index})"`
+                        : "disabled"}>
 
-                        <button
+                    <div class="mission-number">
 
-                            class="
-                                mission-tile
-                                ${done ? "completed" : ""}
-                                ${active ? "active" : ""}
-                            "
+                        <span>
+                            MISSION
+                            ${String(index + 1)
+                                .padStart(2, "0")}
+                        </span>
 
+                        <span class="mission-icon">
                             ${
-                                unlocked
-                                    ? `onclick="openMission(${index})"`
-                                    : "disabled"
+                                done
+                                    ? "✓"
+                                    : unlocked
+                                        ? mission.icon
+                                        : "🔒"
                             }
+                        </span>
 
-                        >
+                    </div>
 
-                            <div
-                                class="mission-number">
+                    <h3>
+                        ${mission.title}
+                    </h3>
 
-                                <span>
-                                    MISSION
-                                    ${String(
-                                        index + 1
-                                    ).padStart(
-                                        2,
-                                        "0"
-                                    )}
-                                </span>
+                    <p>
+                        ${mission.subtitle}
+                    </p>
 
-                                <span
-                                    class="mission-icon">
+                    <span class="mission-state">
+                        ${state}
+                    </span>
 
-                                    ${
-                                        done
-                                            ? "✓"
-                                            : unlocked
-                                                ? mission.icon
-                                                : "🔒"
-                                    }
+                </button>
 
-                                </span>
+                `;
 
-                            </div>
-
-
-                            <h3>
-                                ${mission.title}
-                            </h3>
-
-
-                            <p>
-                                ${mission.subtitle}
-                            </p>
-
-
-                            <span
-                                class="mission-state">
-
-                                ${state}
-
-                            </span>
-
-                        </button>
-
-                    `;
-                }
-            )
-            .join("");
+            }
+        ).join("");
 }
 
 
@@ -1596,116 +1240,84 @@ function renderMissionGrid() {
 
 function openMission(index) {
 
-    if (!isUnlocked(index)) {
+    if (!isUnlocked(index))
         return;
-    }
 
+    currentMission = index;
+    hintUsed = false;
 
-    currentMission =
-        index;
-
-    hintUsed =
-        false;
-
+    resetInteractiveState(index);
 
     const mission =
         missions[index];
 
-
-    document.getElementById(
-        "missionLabel"
-    ).textContent =
+    document.getElementById("missionLabel")
+        .textContent =
         "MISSION " +
-        String(
-            index + 1
-        ).padStart(
-            2,
-            "0"
-        );
+        String(index + 1)
+            .padStart(2, "0");
 
-
-    document.getElementById(
-        "gameTitle"
-    ).textContent =
+    document.getElementById("gameTitle")
+        .textContent =
         mission.title;
 
-
-    document.getElementById(
-        "gameSubtitle"
-    ).textContent =
+    document.getElementById("gameSubtitle")
+        .textContent =
         mission.subtitle;
 
-
-    document.getElementById(
-        "missionReward"
-    ).textContent =
+    document.getElementById("missionReward")
+        .textContent =
         "+" +
         mission.xp +
         " XP";
 
 
     const content =
-        document.getElementById(
-            "gameContent"
-        );
+        document.getElementById("gameContent");
+
+    const alreadyDone =
+        completed.includes(index);
 
 
-    if (
-        completed.includes(index)
-    ) {
+    if (alreadyDone) {
 
         content.innerHTML = `
 
-            <div class="game-complete">
+        <div class="game-complete">
 
-                <div class="trophy">
-                    🏅
-                </div>
-
-                <h2>
-                    Mission Completed!
-                </h2>
-
-                <p>
-                    You already completed
-                    this stage and earned
-                    ${mission.xp} XP.
-                </p>
-
-
-                ${
-                    index <
-                    missions.length - 1
-
-                        ? `
-
-                            <button
-                                class="
-                                    arena-button
-                                    next-button
-                                "
-                                onclick="
-                                    openMission(${index + 1})
-                                ">
-
-                                Go to next mission →
-
-                            </button>
-
-                          `
-
-                        : `
-
-                            <p>
-                                <strong>
-                                    Full ESWL training sequence complete.
-                                </strong>
-                            </p>
-
-                          `
-                }
-
+            <div class="trophy">
+                🏅
             </div>
+
+            <h2>
+                Mission Completed!
+            </h2>
+
+            <p>
+                You already completed this mission
+                and earned ${mission.xp} XP.
+            </p>
+
+            ${
+                index < missions.length - 1
+                    ? `
+                    <button
+                        class="arena-button next-button"
+                        onclick="openMission(${index + 1})">
+
+                        Continue →
+                    </button>
+                    `
+                    : `
+                    <p>
+                        <strong>
+                            Campaign complete!
+                        </strong>
+                    </p>
+                    `
+            }
+
+        </div>
 
         `;
 
@@ -1713,98 +1325,705 @@ function openMission(index) {
 
         content.innerHTML = `
 
-            <div class="mission-briefing">
+        <div class="mission-briefing">
 
-                <h3>
-                    📋 Mission briefing
-                </h3>
+            <h3>
+                📋 Mission briefing
+            </h3>
 
-                <p>
-                    ${mission.briefing}
-                </p>
+            <p>
+                ${mission.briefing}
+            </p>
 
-            </div>
+        </div>
 
 
-            <div class="instruction-box">
+        <div class="instruction-box">
 
-                <h3>
-                    HOW TO PLAY
-                </h3>
+            <h3>
+                HOW TO PLAY
+            </h3>
 
-                <ol>
+            <ol>
 
-                    ${mission.instructions
+                ${
+                    mission.instructions
                         .map(
                             item =>
                                 `<li>${item}</li>`
                         )
-                        .join("")}
+                        .join("")
+                }
 
-                </ol>
+            </ol>
 
-            </div>
-
-
-            ${mission.render()}
+        </div>
 
 
-            <div class="game-actions">
-
-                <button
-                    class="
-                        arena-button
-                        check-button
-                    "
-                    onclick="checkMission()">
-
-                    Check system
-
-                </button>
+        ${mission.render()}
 
 
-                <button
-                    class="
-                        arena-button
-                        hint-button
-                    "
-                    onclick="showHint()">
+        <div class="game-actions">
 
-                    💡 Need a hint?
+            <button
+                class="arena-button check-button"
+                onclick="checkMission()">
 
-                </button>
+                ✓ Check Mission
 
-            </div>
+            </button>
 
 
-            <div
-                class="game-feedback"
-                id="gameFeedback">
-            </div>
+            <button
+                class="arena-button hint-button"
+                onclick="showHint()">
+
+                💡 Need a hint?
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="game-feedback"
+            id="gameFeedback">
+        </div>
 
         `;
+
+        initialiseInteractiveMission(index);
     }
 
 
     renderMissionGrid();
 
+    document.getElementById("gamePanel")
+        .scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+}
 
-    document.getElementById(
-        "gamePanel"
-    ).scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+
+/* =========================================================
+   RESET INTERACTIVE STATE
+========================================================= */
+
+function resetInteractiveState(index) {
+
+    if (index === 1)
+        launcherSuccess = false;
+
+    if (index === 2) {
+
+        stoneSizeValue = 100;
+        fragmentValue = 0;
+        treatmentPulses = 0;
+
+    }
+
+    if (index === 3) {
+
+        selectedInterface = null;
+        couplingSuccess = false;
+
+    }
+
+    if (index === 4) {
+
+        reflectorActive = false;
+        targetAligned = false;
+        finalCoupling = false;
+        finalTreatmentComplete = false;
+
+    }
+}
+
+
+/* =========================================================
+   INTERACTIVE INITIALISATION
+========================================================= */
+
+function initialiseInteractiveMission(index) {
+
+    if (index === 1) {
+
+        const slider =
+            document.getElementById(
+                "launcherAngle"
+            );
+
+        const readout =
+            document.getElementById(
+                "launcherAngleReadout"
+            );
+
+        slider.addEventListener(
+            "input",
+            () => {
+
+                readout.textContent =
+                    slider.value + "°";
+
+                updateLauncher();
+
+            }
+        );
+
+        updateLauncher();
+    }
+
+
+    if (index === 2) {
+
+        const slider =
+            document.getElementById(
+                "pulseIntensity"
+            );
+
+        slider.addEventListener(
+            "input",
+            () => {
+
+                document.getElementById(
+                    "intensityReadout"
+                ).textContent =
+                    slider.value;
+
+            }
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   MISSION 2
+   SHOCK WAVE LAUNCHER
+========================================================= */
+
+function updateLauncher() {
+
+    const angle =
+        Number(
+            document.getElementById(
+                "launcherAngle"
+            ).value
+        );
+
+    const barrel =
+        document.getElementById(
+            "launcherBarrel"
+        );
+
+    const radians =
+        angle *
+        Math.PI /
+        180;
+
+    const length = 65;
+
+    const x =
+        90 +
+        Math.cos(radians) *
+        length;
+
+    const y =
+        150 +
+        Math.sin(radians) *
+        length;
+
+    barrel.setAttribute(
+        "x2",
+        x
+    );
+
+    barrel.setAttribute(
+        "y2",
+        y
+    );
+}
+
+
+function firePulse() {
+
+    const angle =
+        Number(
+            document.getElementById(
+                "launcherAngle"
+            ).value
+        );
+
+    const pulse =
+        document.getElementById(
+            "pulse"
+        );
+
+    const status =
+        document.getElementById(
+            "launcherStatus"
+        );
 
 
     /*
-     * Mission-specific initialisation.
-     */
+       In this simplified geometry,
+       0 degrees points directly toward
+       the second focus.
+    */
+
+    if (Math.abs(angle) <= 2) {
+
+        launcherSuccess = true;
+
+        pulse.setAttribute(
+            "cx",
+            "430"
+        );
+
+        pulse.setAttribute(
+            "cy",
+            "150"
+        );
+
+        pulse.setAttribute(
+            "opacity",
+            "1"
+        );
+
+        pulse.classList.add(
+            "pulse-success"
+        );
+
+        status.textContent =
+            "✓ Pulse reached the focal region!";
+
+        status.className =
+            "simulation-status success-status";
+
+    } else {
+
+        launcherSuccess = false;
+
+        status.textContent =
+            "✗ Pulse missed F₂. Adjust the angle and fire again.";
+
+        status.className =
+            "simulation-status error-status";
+
+    }
+}
+
+
+/* =========================================================
+   MISSION 3
+   FRAGMENTATION LAB
+========================================================= */
+
+function fireTreatmentPulse() {
+
+    const intensity =
+        Number(
+            document.getElementById(
+                "pulseIntensity"
+            ).value
+        );
+
+    treatmentPulses++;
+
+
+    /*
+       A simplified educational model:
+
+       40–65 = effective range
+       Too weak = small effect
+       Too strong = inefficient effect
+    */
+
+    let damage = 0;
+
     if (
-        index === 4
+        intensity >= 40 &&
+        intensity <= 65
     ) {
 
-        // No special initialisation required.
+        damage = 15;
+
+    } else if (
+        intensity >= 30 &&
+        intensity <= 75
+    ) {
+
+        damage = 8;
+
+    } else {
+
+        damage = 3;
+
+    }
+
+
+    stoneSizeValue =
+        Math.max(
+            0,
+            stoneSizeValue - damage
+        );
+
+
+    if (
+        damage >= 15
+    ) {
+
+        fragmentValue += 3;
+
+    } else {
+
+        fragmentValue += 1;
+
+    }
+
+
+    document.getElementById(
+        "stoneSize"
+    ).textContent =
+        stoneSizeValue + "%";
+
+    document.getElementById(
+        "fragmentCount"
+    ).textContent =
+        fragmentValue;
+
+    document.getElementById(
+        "pulseCount"
+    ).textContent =
+        treatmentPulses;
+
+
+    const stone =
+        document.getElementById(
+            "stone"
+        );
+
+    const scale =
+        stoneSizeValue / 100;
+
+    stone.style.transform =
+        `scale(${scale})`;
+
+
+    const status =
+        document.getElementById(
+            "fragmentStatus"
+        );
+
+
+    if (
+        stoneSizeValue <= 25
+    ) {
+
+        status.textContent =
+            "✓ Treatment threshold reached. The stone is sufficiently fragmented.";
+
+        status.className =
+            "simulation-status success-status";
+
+    } else if (
+        intensity >= 40 &&
+        intensity <= 65
+    ) {
+
+        status.textContent =
+            "Effective pulse. The stone is fragmenting.";
+
+        status.className =
+            "simulation-status success-status";
+
+    } else {
+
+        status.textContent =
+            "Pulse delivered, but the energy setting was inefficient.";
+
+        status.className =
+            "simulation-status warning-status";
+
+    }
+}
+
+
+/* =========================================================
+   MISSION 4
+   COUPLING CHAMBER
+========================================================= */
+
+function selectInterface(zone) {
+
+    selectedInterface = zone;
+
+    document
+        .querySelectorAll(
+            ".interface-section"
+        )
+        .forEach(
+            el =>
+                el.classList.remove(
+                    "selected-interface"
+                )
+        );
+
+
+    const selected =
+        document.querySelector(
+            `[data-interface="${zone}"]`
+        );
+
+    selected.classList.add(
+        "selected-interface"
+    );
+
+
+    document.getElementById(
+        "couplingControls"
+    ).classList.remove(
+        "hidden"
+    );
+
+
+    document.getElementById(
+        "couplingStatus"
+    ).textContent =
+        `Zone ${zone} selected. Choose a repair method.`;
+}
+
+
+function repairCoupling(method) {
+
+    const status =
+        document.getElementById(
+            "couplingStatus"
+        );
+
+
+    if (
+        selectedInterface === 2 &&
+        method === "gel"
+    ) {
+
+        couplingSuccess = true;
+
+        status.textContent =
+            "✓ Air gap repaired. Acoustic pathway restored.";
+
+        status.className =
+            "simulation-status success-status";
+
+    } else {
+
+        couplingSuccess = false;
+
+        status.textContent =
+            "✗ That does not restore the acoustic pathway.";
+
+        status.className =
+            "simulation-status error-status";
+
+    }
+}
+
+
+/* =========================================================
+   MISSION 5
+   FINAL TREATMENT ROOM
+========================================================= */
+
+function activateReflector() {
+
+    reflectorActive = true;
+
+    const status =
+        document.getElementById(
+            "statusReflector"
+        );
+
+    status.classList.add(
+        "system-active"
+    );
+
+    status.querySelector(
+        "small"
+    ).textContent =
+        "ACTIVE";
+
+
+    updateFinalStatus();
+}
+
+
+function alignFinalTarget() {
+
+    if (!reflectorActive) {
+
+        document.getElementById(
+            "finalStatus"
+        ).textContent =
+            "Activate the reflector first.";
+
+        return;
+
+    }
+
+
+    targetAligned = true;
+
+    const target =
+        document.getElementById(
+            "finalTarget"
+        );
+
+    target.setAttribute(
+        "cx",
+        "490"
+    );
+
+
+    const status =
+        document.getElementById(
+            "statusTarget"
+        );
+
+    status.classList.add(
+        "system-active"
+    );
+
+    status.querySelector(
+        "small"
+    ).textContent =
+        "ALIGNED";
+
+
+    updateFinalStatus();
+}
+
+
+function activateFinalCoupling() {
+
+    if (!targetAligned) {
+
+        document.getElementById(
+            "finalStatus"
+        ).textContent =
+            "Align the target before establishing coupling.";
+
+        return;
+
+    }
+
+
+    finalCoupling = true;
+
+    const status =
+        document.getElementById(
+            "statusCoupling"
+        );
+
+    status.classList.add(
+        "system-active"
+    );
+
+    status.querySelector(
+        "small"
+    ).textContent =
+        "READY";
+
+
+    updateFinalStatus();
+}
+
+
+function fireFinalPulse() {
+
+    if (
+        !reflectorActive ||
+        !targetAligned ||
+        !finalCoupling
+    ) {
+
+        document.getElementById(
+            "finalStatus"
+        ).textContent =
+            "⚠ The system is not ready. Complete the previous stages first.";
+
+        return;
+
+    }
+
+
+    finalTreatmentComplete = true;
+
+    const pulse =
+        document.getElementById(
+            "finalPulse"
+        );
+
+    pulse.style.opacity = "1";
+
+    pulse.classList.add(
+        "final-pulse-animation"
+    );
+
+
+    const status =
+        document.getElementById(
+            "statusPulse"
+        );
+
+    status.classList.add(
+        "system-active"
+    );
+
+    status.querySelector(
+        "small"
+    ).textContent =
+        "DELIVERED";
+
+
+    const finalStatus =
+        document.getElementById(
+            "finalStatus"
+        );
+
+    finalStatus.textContent =
+        "✓ Treatment pulse successfully delivered to the focal target.";
+
+    finalStatus.className =
+        "simulation-status success-status";
+}
+
+
+function updateFinalStatus() {
+
+    const finalStatus =
+        document.getElementById(
+            "finalStatus"
+        );
+
+    if (
+        reflectorActive &&
+        targetAligned &&
+        finalCoupling
+    ) {
+
+        finalStatus.textContent =
+            "System ready. You may now deliver the treatment pulse.";
+
+        finalStatus.className =
+            "simulation-status success-status";
+
+    } else {
+
+        finalStatus.textContent =
+            "Complete the treatment preparation sequence.";
+
     }
 }
 
@@ -1823,15 +2042,11 @@ function checkMission() {
             "gameFeedback"
         );
 
-
-    if (!feedback) {
+    if (!feedback)
         return;
-    }
 
 
-    if (
-        mission.check()
-    ) {
+    if (mission.check()) {
 
         if (
             !completed.includes(
@@ -1846,17 +2061,13 @@ function checkMission() {
 
             const earned =
                 hintUsed
-
                     ? Math.round(
-                        mission.xp *
-                        0.75
+                        mission.xp * 0.75
                     )
-
                     : mission.xp;
 
 
             totalXP += earned;
-
 
             saveProgress();
 
@@ -1870,8 +2081,7 @@ function checkMission() {
         const nextIndex =
             currentMission + 1;
 
-
-        const isFinal =
+        const finalMission =
             currentMission ===
             missions.length - 1;
 
@@ -1883,7 +2093,7 @@ function checkMission() {
         feedback.innerHTML = `
 
             <strong>
-                ✓ SYSTEM CHECK PASSED
+                ✓ MISSION COMPLETE!
             </strong>
 
             <br><br>
@@ -1897,7 +2107,7 @@ function checkMission() {
                 ${
                     hintUsed
                         ? Math.round(
-                            mission.xp * 0.75
+                            mission.xp * .75
                         )
                         : mission.xp
                 }
@@ -1912,32 +2122,24 @@ function checkMission() {
             <br><br>
 
             ${
-                isFinal
+                finalMission
 
                     ? `
-                        <strong>
-                            🏆 ESWL MASTER ACHIEVED!
-                        </strong>
-                      `
+                    <strong>
+                        🏆 CONGRATULATIONS!
+                        You are an ESWL Master!
+                    </strong>
+                    `
 
                     : `
+                    <button
+                        class="arena-button next-button"
+                        onclick="openMission(${nextIndex})">
 
-                        <button
-                            class="
-                                arena-button
-                                next-button
-                            "
-                            onclick="
-                                openMission(
-                                    ${nextIndex}
-                                )
-                            ">
+                        🔓 Next Mission →
 
-                            🔓 Continue to next stage →
-
-                        </button>
-
-                      `
+                    </button>
+                    `
             }
 
         `;
@@ -1947,14 +2149,13 @@ function checkMission() {
         feedback.className =
             "game-feedback error";
 
-
         feedback.innerHTML = `
 
             <strong>
-                System check failed.
+                Not complete yet.
             </strong>
 
-            <br>
+            <br><br>
 
             ${mission.error}
 
@@ -1969,24 +2170,20 @@ function checkMission() {
 
 function showHint() {
 
-    hintUsed =
-        true;
-
+    hintUsed = true;
 
     const feedback =
         document.getElementById(
             "gameFeedback"
         );
 
-
     feedback.className =
         "game-feedback hint";
-
 
     feedback.innerHTML = `
 
         <strong>
-            💡 SYSTEM HINT
+            💡 HINT
         </strong>
 
         <br><br>
@@ -1996,81 +2193,10 @@ function showHint() {
         <br><br>
 
         <small>
-            Using a hint reduces the XP reward
-            for this mission by 25%.
+            Using a hint reduces the XP reward by 25%.
         </small>
 
     `;
-}
-
-
-/* =========================================================
-   MISSION 4 — FOCAL ALIGNMENT
-========================================================= */
-
-function updateAlignment() {
-
-    const x =
-        Number(
-            document.getElementById(
-                "alignX"
-            ).value
-        );
-
-    const y =
-        Number(
-            document.getElementById(
-                "alignY"
-            ).value
-        );
-
-
-    document.getElementById(
-        "alignXReadout"
-    ).textContent =
-        x.toFixed(1);
-
-
-    document.getElementById(
-        "alignYReadout"
-    ).textContent =
-        y.toFixed(1);
-
-
-    document.getElementById(
-        "alignmentPosition"
-    ).textContent =
-
-        `Target position: (${x.toFixed(1)}, ${y.toFixed(1)})`;
-
-
-    const target =
-        document.getElementById(
-            "alignmentTarget"
-        );
-
-
-    if (!target) {
-        return;
-    }
-
-
-    /*
-     * Coordinate system:
-     * x = 0 → SVG x = 250
-     * x = 4 → SVG x = 330
-     *
-     * y = 0 → SVG y = 120
-     */
-    target.setAttribute(
-        "cx",
-        250 + x * 20
-    );
-
-    target.setAttribute(
-        "cy",
-        120 - y * 20
-    );
 }
 
 
@@ -2082,13 +2208,11 @@ function resetCampaign() {
 
     const confirmed =
         confirm(
-            "Are you sure you want to reset all mission progress and XP?"
+            "Reset all mission progress and XP?"
         );
 
-
-    if (!confirmed) {
+    if (!confirmed)
         return;
-    }
 
 
     completed = [];
@@ -2097,16 +2221,12 @@ function resetCampaign() {
 
     currentMission = 0;
 
-    hintUsed = false;
-
     focusChallenge =
         generateFocusChallenge();
-
 
     localStorage.removeItem(
         STORAGE_KEY
     );
-
 
     updateStatus();
 
@@ -2143,16 +2263,9 @@ if (
         firstAvailable
     );
 
-} else if (
-    completed.length ===
-    missions.length
-) {
+} else {
 
     openMission(
         missions.length - 1
     );
-
-} else {
-
-    openMission(0);
 }
