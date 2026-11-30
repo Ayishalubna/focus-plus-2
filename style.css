@@ -1431,3 +1431,134 @@ canvas {
     max-width: 100%;
 }
 
+/* =========================================================
+   APPLICATIONS PAGE — ORGANISATION PATCH
+========================================================= */
+
+/* Keep Applications aligned with the rest of CONIC QUEST */
+
+.app-page {
+    background: var(--ivory);
+}
+
+.app-container {
+    width: min(1180px, 88%);
+    margin: 0 auto;
+}
+
+
+/* Cleaner section spacing */
+
+.app-section {
+    padding: 65px 0;
+}
+
+.ellipse-feature {
+    padding: 65px 0;
+}
+
+.eswl-section {
+    padding: 70px 0;
+}
+
+
+/* Make section headings feel consistent */
+
+.app-section-heading {
+    max-width: 760px;
+    margin: 0 auto 32px;
+}
+
+.app-section-heading h2 {
+    margin-bottom: 12px;
+}
+
+
+/* Cleaner grids */
+
+.app-info-grid {
+    gap: 24px;
+}
+
+.other-apps {
+    gap: 24px;
+}
+
+
+/* Keep cards visually consistent */
+
+.app-info-card,
+.other-card,
+.proof-box {
+    box-shadow: var(--shadow);
+}
+
+
+/* Give the major ESWL diagram a stronger visual hierarchy */
+
+.eswl-diagram {
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+
+/* Keep diagrams nicely contained */
+
+.focus-diagram,
+.eswl-diagram {
+    overflow: hidden;
+}
+
+
+/* Improve spacing between the ESWL explanation and cards */
+
+.eswl-intro {
+    margin-bottom: 30px;
+}
+
+.eswl-steps {
+    margin-top: 30px;
+}
+
+
+/* Make the four conic application cards feel balanced */
+
+.other-card {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.other-card .app-formula {
+    margin-top: auto;
+    margin-bottom: 18px;
+}
+
+.application-tag {
+    align-self: flex-start;
+}
+
+
+/* Cleaner mobile behaviour */
+
+@media (max-width: 800px) {
+    .app-intro-grid,
+    .feature-banner,
+    .focus-layout,
+    .other-apps {
+        grid-template-columns: 1fr;
+    }
+
+    .app-section {
+        padding: 50px 0;
+    }
+
+    .ellipse-feature,
+    .eswl-section {
+        padding: 55px 0;
+    }
+
+    .eswl-steps {
+        grid-template-columns: 1fr;
+    }
+}
