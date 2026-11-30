@@ -4,118 +4,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Conic Quest | ESWL Challenge Arena</title>
+    <title>Conic Quest — Challenge Arena</title>
 
     <link rel="stylesheet" href="challenge-arena.css">
 </head>
 
 <body>
 
-<main class="arena">
+<header class="arena-header">
+    <div>
+        <p class="eyebrow">CONIC QUEST</p>
+        <h1>Challenge Arena</h1>
+        <p>Master the mathematics behind elliptical focusing and ESWL.</p>
+    </div>
 
-    <!-- HERO -->
-    <section class="arena-hero">
+    <div class="xp-card">
+        <span id="xpDisplay">0 XP</span>
+    </div>
+</header>
 
-        <div class="arena-eyebrow">
-            CONIC QUEST • ESWL SIMULATION
+
+<main class="arena-container">
+
+    <!-- PROGRESS -->
+
+    <section class="progress-card">
+
+        <div class="progress-top">
+            <div>
+                <strong>Campaign Progress</strong>
+                <span id="progressText">0 / 5</span>
+            </div>
+
+            <button class="reset-button" onclick="resetCampaign()">
+                Reset Campaign
+            </button>
         </div>
 
-        <h1>Challenge Arena</h1>
+        <div class="progress-track">
+            <div id="progressFill"></div>
+        </div>
 
-        <p>
-            Use ellipse geometry, reflection and coordinate reasoning
-            to guide an idealised ESWL treatment system.
+        <p id="progressMessage">
+            Your adventure is waiting!
         </p>
 
-        <div class="arena-hero-decoration"></div>
-
     </section>
 
 
-    <!-- PLAYER STATUS -->
-    <section class="arena-status">
+    <!-- MISSION GRID -->
 
-        <div class="status-card">
+    <section class="mission-grid-section">
 
-            <div class="status-top">
-                <h3>Mission Progress</h3>
+        <h2>ESWL Training Missions</h2>
 
-                <span class="status-number" id="progressText">
-                    0 / 5
-                </span>
-            </div>
-
-            <div class="progress-track">
-                <div class="progress-fill" id="progressFill"></div>
-            </div>
-
-            <p id="progressMessage">
-                Your ESWL training mission is waiting.
-            </p>
-
-        </div>
-
-
-        <div class="status-card">
-
-            <div class="status-top">
-
-                <h3>XP</h3>
-
-                <span class="status-number" id="xpDisplay">
-                    0 XP
-                </span>
-
-            </div>
-
-            <p>
-                Complete missions to earn experience points.
-            </p>
-
-            <button
-                class="arena-button reset-button"
-                onclick="resetCampaign()">
-                Reset campaign
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- MISSION SELECTOR -->
-    <section>
-
-        <div class="arena-section-heading">
-
-            <h2>ESWL Mission Sequence</h2>
-
-            <p>
-                Complete each stage to unlock the next part of the system.
-            </p>
-
-        </div>
-
-        <div
-            class="mission-grid"
-            id="missionGrid">
-        </div>
+        <div id="missionGrid" class="mission-grid"></div>
 
     </section>
 
 
     <!-- GAME PANEL -->
-    <section
-        class="game-panel"
-        id="gamePanel">
 
-        <header class="game-panel-header">
+    <section id="gamePanel" class="game-panel">
+
+        <div class="mission-heading">
 
             <div>
-
-                <span
-                    class="mission-label"
-                    id="missionLabel">
+                <span id="missionLabel" class="mission-label">
                     MISSION 01
                 </span>
 
@@ -124,31 +79,20 @@
                 </h2>
 
                 <p id="gameSubtitle">
-                    Find the foci of the treatment ellipse.
+                    Find the foci and construct the ellipse equation.
                 </p>
-
             </div>
 
-            <div
-                class="mission-xp"
-                id="missionReward">
+            <div id="missionReward" class="mission-reward">
                 +120 XP
             </div>
 
-        </header>
-
-
-        <div
-            class="game-content"
-            id="gameContent">
         </div>
 
+
+        <div id="gameContent"></div>
+
     </section>
-
-
-    <p class="arena-footer-note">
-        Educational idealised model • Not a clinical treatment simulator
-    </p>
 
 </main>
 
