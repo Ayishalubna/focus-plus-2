@@ -837,7 +837,8 @@ function updateDesigner() {
 
     // Keep the formula visible without revealing the numerical answer.
     document.getElementById("designerFormula").textContent =
-        "c² = a² − b²";
+        "Calculate the focal distance using:
+                  c² = a² − b²";
 
     const ellipse = document.getElementById("designerEllipse");
     const f1 = document.getElementById("designerF1");
