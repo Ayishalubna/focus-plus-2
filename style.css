@@ -1342,4 +1342,92 @@ li {
         text-align: center;
     }
 }
+/* =========================================================
+   CONIC QUEST — CONSISTENCY PATCH
+========================================================= */
+
+
+/* Keep all normal app pages on the same page width */
+
+.site-header {
+    width: 100%;
+}
+
+
+/* Consistent header branding */
+
+.site-header .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+.site-header .brand h1 {
+    margin: 0;
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+.site-header .brand h1 span {
+    color: var(--teal);
+}
+
+
+.site-header .brand-symbol {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+
+.site-header .header-tagline {
+    margin: 5px 0 0;
+    text-align: center;
+    color: #DCE5ED;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* Make all page navs behave identically */
+
+.navbar {
+    width: 100%;
+    background: var(--navy);
+    margin-top: 0;
+    padding: 0 7% 18px;
+}
+
+
+/* Make the active page easier to recognise */
+
+.navbar a.active {
+    background: var(--teal);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+
+/* Consistent footer branding */
+
+.footer-brand {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+
+/* Prevent the Arena-specific canvas from being affected
+   by generic image/canvas rules */
+
+canvas {
+    max-width: 100%;
+}
 
