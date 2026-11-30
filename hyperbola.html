@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -36,12 +35,12 @@
 
     <!-- NAVIGATION -->
 
-   <nav class="navbar">
-    <a href="index.html">Home</a>
-    <a href="conic-sections.html">Conic Sections</a>
-    <a href="challenge-arena.html">Challenge Arena</a>
-    <a href="applications.html">Applications</a>
-</nav>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="conic-sections.html">Conic Sections</a>
+        <a href="challenge-arena.html">Challenge Arena</a>
+        <a href="applications.html">Applications</a>
+    </nav>
 
 
     <main>
@@ -329,43 +328,104 @@
 
             <span class="eyebrow">03 / MATHEMATICAL FOUNDATION</span>
 
-            <h2>Equation of a Hyperbola</h2>
+            <h2>Equations of a Hyperbola</h2>
 
             <p class="topic-intro">
-                A hyperbola centred at the origin with its
-                transverse axis along the x-axis has the
-                following standard equation:
+                A hyperbola centred at the origin can open in
+                either the horizontal or vertical direction.
+                The position of the positive terms tells us
+                which direction the hyperbola opens.
             </p>
 
-            <div class="equation-main">
-                x²/a² − y²/b² = 1
+
+            <!-- HORIZONTAL EQUATION -->
+
+            <div class="example-card">
+
+                <h3>Horizontal Hyperbola</h3>
+
+                <p>
+                    When the transverse axis lies along the
+                    x-axis, the hyperbola opens to the left
+                    and right.
+                </p>
+
+                <div class="equation-main">
+                    x²/a² − y²/b² = 1
+                </div>
+
+                <p>
+                    The x² term is positive, so the two branches
+                    open horizontally. The vertices are
+                    <strong>(−a, 0)</strong> and
+                    <strong>(a, 0)</strong>.
+                </p>
+
             </div>
+
+
+            <!-- VERTICAL EQUATION -->
+
+            <div class="example-card">
+
+                <h3>Vertical Hyperbola</h3>
+
+                <p>
+                    When the transverse axis lies along the
+                    y-axis, the hyperbola opens upward
+                    and downward.
+                </p>
+
+                <div class="equation-main">
+                    y²/a² − x²/b² = 1
+                </div>
+
+                <p>
+                    The y² term is positive, so the two branches
+                    open vertically. The vertices are
+                    <strong>(0, −a)</strong> and
+                    <strong>(0, a)</strong>.
+                </p>
+
+            </div>
+
+
+            <!-- VARIABLE EXPLANATION -->
 
             <div class="equation-explanation">
 
                 <div>
                     <strong>a</strong>
-                    <span>Semi-transverse axis</span>
+                    <span>
+                        Distance from the centre to a vertex
+                    </span>
                 </div>
 
                 <div>
                     <strong>b</strong>
-                    <span>Semi-conjugate axis</span>
+                    <span>
+                        Semi-conjugate axis
+                    </span>
                 </div>
 
                 <div>
                     <strong>c</strong>
-                    <span>Distance from centre to either focus</span>
+                    <span>
+                        Distance from the centre to either focus
+                    </span>
                 </div>
 
             </div>
+
+
+            <!-- RELATIONSHIP -->
 
             <div class="example-card">
 
                 <h3>Relationship Between a, b and c</h3>
 
                 <p>
-                    For a hyperbola:
+                    For both horizontal and vertical hyperbolas:
                 </p>
 
                 <div class="equation-example">
@@ -374,23 +434,9 @@
 
                 <p>
                     Notice how this relationship differs
-                    from the ellipse!
+                    from the ellipse, where
+                    <strong>c² = a² − b²</strong>.
                 </p>
-
-            </div>
-
-            <div class="example-card">
-
-                <h3>Vertical Hyperbola</h3>
-
-                <p>
-                    When the transverse axis is along the
-                    y-axis, the standard equation becomes:
-                </p>
-
-                <div class="equation-example">
-                    y²/a² − x²/b² = 1
-                </div>
 
             </div>
 
@@ -406,13 +452,38 @@
             <h2>Build Your Own Hyperbola</h2>
 
             <p class="topic-intro">
-                Change a and b to observe how the branches,
-                foci and asymptotes change.
+                Choose the direction in which your hyperbola
+                opens, then change a and b to observe how
+                its branches, foci and asymptotes change.
             </p>
+
 
             <div class="hyperbola-explorer-layout">
 
+
                 <div class="hyperbola-controls">
+
+
+                    <!-- ORIENTATION -->
+
+                    <label for="hyperbola-orientation">
+                        Hyperbola orientation
+                    </label>
+
+                    <select id="hyperbola-orientation">
+
+                        <option value="horizontal">
+                            Horizontal — opens left & right
+                        </option>
+
+                        <option value="vertical">
+                            Vertical — opens up & down
+                        </option>
+
+                    </select>
+
+
+                    <!-- A -->
 
                     <label for="hyperbola-a">
                         Semi-transverse axis (a)
@@ -424,8 +495,12 @@
                            max="6"
                            value="3">
 
-                    <span id="hyperbola-a-value">3</span>
+                    <span id="hyperbola-a-value">
+                        3
+                    </span>
 
+
+                    <!-- B -->
 
                     <label for="hyperbola-b">
                         Semi-conjugate axis (b)
@@ -437,31 +512,84 @@
                            max="6"
                            value="2">
 
-                    <span id="hyperbola-b-value">2</span>
+                    <span id="hyperbola-b-value">
+                        2
+                    </span>
 
+
+                    <!-- RESULTS -->
 
                     <div class="hyperbola-results">
 
-                        <span>HYPERBOLA EQUATION</span>
+
+                        <!-- ACTIVE EQUATION -->
+
+                        <span>
+                            CURRENT HYPERBOLA EQUATION
+                        </span>
 
                         <h3 id="hyperbola-equation">
                             x²/9 − y²/4 = 1
                         </h3>
 
+
+                        <!-- BOTH STANDARD EQUATIONS -->
+
+                        <div class="hyperbola-equation-options">
+
+                            <div>
+
+                                <span>
+                                    HORIZONTAL
+                                </span>
+
+                                <h3 id="hyperbola-horizontal-equation">
+                                    x²/9 − y²/4 = 1
+                                </h3>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    VERTICAL
+                                </span>
+
+                                <h3 id="hyperbola-vertical-equation">
+                                    y²/9 − x²/4 = 1
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FOCAL DISTANCE -->
+
                         <p>
                             Focal distance:
-                            <strong id="hyperbola-c">3.61</strong>
+                            <strong id="hyperbola-c">
+                                3.61
+                            </strong>
                         </p>
+
+
+                        <!-- ECCENTRICITY -->
 
                         <p>
                             Eccentricity:
-                            <strong id="hyperbola-e">1.20</strong>
+                            <strong id="hyperbola-e">
+                                1.20
+                            </strong>
                         </p>
 
                     </div>
 
                 </div>
 
+
+                <!-- GRAPH -->
 
                 <div class="hyperbola-graph">
 
@@ -488,32 +616,52 @@
             <div class="hyperbola-applications">
 
                 <article>
-                    <div class="application-emoji">🔭</div>
+
+                    <div class="application-emoji">
+                        🔭
+                    </div>
+
                     <h3>Astronomy</h3>
+
                     <p>
                         Some objects travelling through the
                         Solar System follow hyperbolic paths.
                     </p>
+
                 </article>
 
+
                 <article>
-                    <div class="application-emoji">📡</div>
+
+                    <div class="application-emoji">
+                        📡
+                    </div>
+
                     <h3>Navigation</h3>
+
                     <p>
                         Differences in signal arrival times
                         can define hyperbolic position lines
                         in navigation systems.
                     </p>
+
                 </article>
 
+
                 <article>
-                    <div class="application-emoji">🏗️</div>
+
+                    <div class="application-emoji">
+                        🏗️
+                    </div>
+
                     <h3>Engineering</h3>
+
                     <p>
                         Hyperbolic curves are used in the
                         design of certain structures and
                         engineering components.
                     </p>
+
                 </article>
 
             </div>
@@ -542,9 +690,13 @@
 
     <footer>
 
-        <div class="footer-brand">CONIC QUEST</div>
+        <div class="footer-brand">
+            CONIC QUEST
+        </div>
 
-        <p>Where mathematics meets discovery.</p>
+        <p>
+            Where mathematics meets discovery.
+        </p>
 
         <a href="conic-sections.html">
             ← All Conic Sections
@@ -557,4 +709,3 @@
 
 </body>
 </html>
-
