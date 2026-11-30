@@ -3,131 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Challenge Arena | CONIC QUEST</title>
-    <link rel="stylesheet" href="style.css">
 
-        <link rel="stylesheet" href="challenge-arena.css">
+    <title>Conic Quest | ESWL Challenge Arena</title>
 
+    <link rel="stylesheet" href="challenge-arena.css">
 </head>
 
 <body>
 
-<header>
-    <a href="index.html" class="cq-logo">
-        CONIC<span>QUEST.</span>
-    </a>
-
-    <nav class="navbar">
-        <a href="index.html">Home</a>
-        <a href="conic-sections.html">Conic Sections</a>
-        <a href="challenge-arena.html" class="active">Challenge Arena</a>
-        <a href="applications.html">Applications</a>
-    </nav>
-</header>
-
-
 <main class="arena">
 
     <!-- HERO -->
-
     <section class="arena-hero">
-        <div class="arena-hero-decoration"></div>
 
-        <span class="arena-eyebrow">CONIC QUEST • SPECIAL CHALLENGE</span>
+        <div class="arena-eyebrow">
+            CONIC QUEST • ESWL SIMULATION
+        </div>
 
-        <h1>The Challenge<br>Arena.</h1>
+        <h1>Challenge Arena</h1>
 
         <p>
-            Enter the world of ellipses and discover the mathematics behind
-            shock-wave focusing. Solve missions, test your accuracy,
-            earn XP and become an ESWL Master!
+            Use ellipse geometry, reflection and coordinate reasoning
+            to guide an idealised ESWL treatment system.
         </p>
 
-        <p style="font-size:12px; color:#E5A64B; font-weight:800; letter-spacing:1px;">
-            8 MISSIONS &nbsp; • &nbsp; ONE ULTIMATE CHALLENGE
-        </p>
+        <div class="arena-hero-decoration"></div>
+
     </section>
 
 
-    <!-- PLAYER PROGRESS -->
-
+    <!-- PLAYER STATUS -->
     <section class="arena-status">
 
         <div class="status-card">
-            <div class="status-top">
-                <h3>YOUR XP</h3>
-                <span class="status-number" id="xpDisplay">0 XP</span>
-            </div>
-            <p style="font-size:12px; color:var(--muted);">
-                Earn XP by completing missions.
-            </p>
-        </div>
 
-        <div class="status-card">
             <div class="status-top">
-                <h3>CAMPAIGN PROGRESS</h3>
-                <span class="status-number" id="progressText">0 / 8</span>
+                <h3>Mission Progress</h3>
+
+                <span class="status-number" id="progressText">
+                    0 / 5
+                </span>
             </div>
 
             <div class="progress-track">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
 
-            <p style="font-size:12px; color:var(--muted); margin-top:9px;" id="progressMessage">
-                Your adventure is waiting!
+            <p id="progressMessage">
+                Your ESWL training mission is waiting.
             </p>
+
+        </div>
+
+
+        <div class="status-card">
+
+            <div class="status-top">
+
+                <h3>XP</h3>
+
+                <span class="status-number" id="xpDisplay">
+                    0 XP
+                </span>
+
+            </div>
+
+            <p>
+                Complete missions to earn experience points.
+            </p>
+
+            <button
+                class="arena-button reset-button"
+                onclick="resetCampaign()">
+                Reset campaign
+            </button>
+
         </div>
 
     </section>
 
 
     <!-- MISSION SELECTOR -->
-
     <section>
+
         <div class="arena-section-heading">
-            <span class="eyebrow">YOUR JOURNEY</span>
-            <h2>Choose Your Mission</h2>
-            <p>Complete each mission to unlock the next one. Your final destination is the ESWL Master Mission!</p>
+
+            <h2>ESWL Mission Sequence</h2>
+
+            <p>
+                Complete each stage to unlock the next part of the system.
+            </p>
+
         </div>
 
-        <div class="mission-grid" id="missionGrid"></div>
-
-        <div style="text-align:center; margin-bottom:30px;">
-            <button class="arena-button reset-button" onclick="resetCampaign()">
-                ↻ Reset campaign progress
-            </button>
+        <div
+            class="mission-grid"
+            id="missionGrid">
         </div>
+
     </section>
 
 
     <!-- GAME PANEL -->
+    <section
+        class="game-panel"
+        id="gamePanel">
 
-    <section class="game-panel" id="gamePanel">
+        <header class="game-panel-header">
 
-        <div class="game-panel-header">
             <div>
-                <span class="arena-eyebrow" id="missionLabel">MISSION 01</span>
-                <h2 id="gameTitle">Focus Finder</h2>
-                <p id="gameSubtitle">Discover the two foci of an ellipse.</p>
+
+                <span
+                    class="mission-label"
+                    id="missionLabel">
+                    MISSION 01
+                </span>
+
+                <h2 id="gameTitle">
+                    Focus Finder
+                </h2>
+
+                <p id="gameSubtitle">
+                    Find the foci of the treatment ellipse.
+                </p>
+
             </div>
 
-            <span class="mission-xp" id="missionReward">+100 XP</span>
-        </div>
+            <div
+                class="mission-xp"
+                id="missionReward">
+                +120 XP
+            </div>
 
-        <div class="game-content" id="gameContent"></div>
+        </header>
+
+
+        <div
+            class="game-content"
+            id="gameContent">
+        </div>
 
     </section>
 
+
     <p class="arena-footer-note">
-        CONIC QUEST • Learn the mathematics. Master the challenge.
+        Educational idealised model • Not a clinical treatment simulator
     </p>
 
 </main>
 
 
-<footer>
-    <p>© 2026 CONIC QUEST | Explore the mathematics of curves.</p>
-</footer>
-    <script src="challenge-arena.js"></script>
+<script src="challenge-arena.js"></script>
+
 </body>
 </html>
