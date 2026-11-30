@@ -1,14 +1,15 @@
 const $=i=>document.getElementById(i),cv=$('cv'),g=cv.getContext('2d'),W=760,H=420,S=34,OX=W/2,OY=H/2,
 X=x=>OX+x*S,Y=y=>OY-y*S,pick=a=>a[Math.random()*a.length|0],rnd=(a,b)=>a+Math.random()*(b-a),
 f2=n=>(+n).toFixed(2),CW='#e4572e',INK='#12303a',STN='#c99a3b';
-let lv=0,st={},un=0,T=0;
+let lv=0,st={},un=0,T=0,run=0;
 try{un=+localStorage.getItem('cq')||0}catch(e){}
 const brief=s=>$('brief').textContent=s,
 ctl=h=>{$('ctl').onclick=null;$('ctl').innerHTML=h},
-fb=(m,bad)=>{$('fb').textContent=m;$('fb').className=bad?'bad':''};
+fb=(m,bad)=>{$('fb').textContent=m;$('fb').className=bad?'bad':''},
+later=(f,ms)=>{const r=run;setTimeout(()=>{if(r===run)f()},ms)}; // ignored if the player switched level
 
 /* ---------- geometry ---------- */
-// Ray from (sx,sy) inside ellipse at angle th: returns hit point and reflected direction (law of reflection)
+// Ray from (sx,sy) inside the ellipse at angle th: returns hit point and reflected direction (law of reflection)
 function bounce(a,b,sx,sy,th){
   const dx=Math.cos(th),dy=Math.sin(th),A=dx*dx/a/a+dy*dy/b/b,B=2*(sx*dx/a/a+sy*dy/b/b),
   C=sx*sx/a/a+sy*sy/b/b-1,D=B*B-4*A*C;
@@ -38,9 +39,12 @@ function base(a,b){
   for(let i=-11;i<=11;i++){g.moveTo(X(i),0);g.lineTo(X(i),H)}
   for(let j=-6;j<=6;j++){g.moveTo(0,Y(j));g.lineTo(W,Y(j))}
   g.stroke();
+  g.strokeStyle='#9db4bc';g.beginPath();g.moveTo(0,Y(0));g.lineTo(W,Y(0));g.moveTo(X(0),0);g.lineTo(X(0),H);g.stroke();
   g.beginPath();
   for(let i=0;i<=120;i++){const t=i/120*6.2832;g[i?'lineTo':'moveTo'](X(a*Math.cos(t)),Y(b*Math.sin(t)))}
   g.closePath();g.fillStyle='#e4f0f3';g.fill();g.strokeStyle=INK;g.lineWidth=3;g.stroke();
+  g.fillStyle='#5b7480';g.font='12px Manrope,sans-serif';
+  for(let i=-10;i<=10;i+=2)if(i)g.fillText(i,X(i)-4,Y(0)+14);
 }
 function dot(x,y,r,col,lab){
   g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),r*S,0,6.2832);g.fill();
@@ -52,39 +56,46 @@ function line(x1,y1,x2,y2,col,w,dash){
 }
 const txt=(s,x,y)=>{g.fillStyle=INK;g.font='600 14px Manrope,sans-serif';g.fillText(s,x,y)};
 
-/* ---------- levels ---------- */
-function nr(){ // level 2 round
+/* ---------- level helpers ---------- */
+function nr(){ // Level 2: start a round
   const a=pick([6,7,8]),b=pick([3,4,5]);
-  st={r:st.r,a,b,c:Math.sqrt(a*a-b*b),th:1};
-  brief(`Round ${st.r+1} of 3. Drag P around the reflector. `+(st.r?'Only PF₁ is shown. Predict PF₂.':'Watch PF₁ and PF₂ as P moves. What is PF₁ + PF₂?'));
-  ctl(`<input type="range" id="sl" min="0" max="6.28" step=".01" value="1" aria-label="Position of P"><div class="row"><input type="number" id="ans" step=".01" placeholder="${st.r?'PF₂':'PF₁ + PF₂'}"><button class="btn" id="go">Check</button></div>`);
+  st={r:st.r,a,b,c:Math.sqrt(a*a-b*b),th:1,lock:0};
+  brief(`Round ${st.r+1} of 3. This ellipse has a = ${a} and b = ${b}. `+(st.r?'Only PF₁ is shown. Find PF₂.':'Move P and read PF₁ and PF₂. What is PF₁ + PF₂?'));
+  ctl(`<input type="range" id="sl" min="0" max="6.28" step=".01" value="1" aria-label="Position of P"><div class="row"><input type="number" id="ans" step=".01" placeholder="${st.r?'PF₂':'PF₁ + PF₂'}" aria-label="Your answer"><button class="btn" id="go">Check</button></div>`);
   $('sl').oninput=e=>st.th=+e.target.value;
   $('go').onclick=()=>{
+    if(st.lock)return;
     const v=parseFloat($('ans').value),p=Math.hypot(st.a*Math.cos(st.th)+st.c,st.b*Math.sin(st.th)),tg=st.r?2*st.a-p:2*st.a;
     if(isNaN(v))return fb('Type your answer first.',1);
-    if(Math.abs(v-tg)<.15){st.r++;fb(`Correct: PF₁ + PF₂ = 2a = ${2*st.a}.`);st.r==3?win('Three for three. The sum never changes.'):setTimeout(nr,1500)}
-    else fb('Not quite. Try moving P to the right vertex (a, 0) and compare the distances.',1);
+    if(Math.abs(v-tg)<.15){
+      st.lock=1;$('go').disabled=true;st.r++;
+      fb(`Correct: PF₁ + PF₂ = 2a = ${2*st.a}.`);
+      st.r==3?win('Three for three. The sum never changes.'):later(nr,1600);
+    }else fb(st.r?`Not quite. PF₂ = 2a − PF₁, and here 2a = ${2*st.a}.`:'Not quite. Move P to a few places and add the two distances. What stays the same?',1);
   };
 }
-function nq(){ // level 4 question
+function nq(){ // Level 4: start a question
   const a=pick([5,6]),b=pick([3,4]),th=rnd(.4,1.2)+pick([0,1.5708,3.1416,4.7124]),x=a*Math.cos(th),y=b*Math.sin(th),
   mT=-b*b*x/(a*a*y),mN=-1/mT,tan=st.q==0,ans=tan?mT:mN,o=[mT,-mT,mN,-mN].sort(()=>Math.random()-.5);
   st={q:st.q,a,b,x,y,c:Math.sqrt(a*a-b*b),mT,mN,show:0};
-  brief(`Point ${st.q+1} of 3. P(${f2(x)}, ${f2(y)}) lies on x²/${a*a} + y²/${b*b} = 1. What is the slope of the ${tan?'tangent':'normal'} at P?`);
+  brief(`Point ${st.q+1} of 3. P(${f2(x)}, ${f2(y)}) lies on x²/${a*a} + y²/${b*b} = 1, so a² = ${a*a} and b² = ${b*b}. What is the slope of the ${tan?'tangent':'normal'} at P?`);
   ctl(`<div class="opts">${o.map(v=>`<button class="btn" data-v="${v}">${f2(v)}</button>`).join('')}</div>`);
   $('ctl').onclick=e=>{
     const v=e.target.dataset.v;if(v==null||st.show)return;
-    if(Math.abs(v-ans)<1e-6){st.show=1;st.q++;fb('Correct. The wave from F₁ hits P and bounces about the normal straight to F₂.');st.q>2?win('All three solved.'):setTimeout(nq,3000)}
-    else fb('Not quite. m_T = −b²x₁ / (a²y₁), and the normal slope is −1 / m_T.',1);
+    if(Math.abs(v-ans)<1e-6){st.show=1;st.q++;fb('Correct. The wave from F₁ hits P and bounces about the normal straight to F₂.');st.q>2?win('All three solved.'):later(nq,3000)}
+    else fb(`Not quite. m_T = −b²x₁ / (a²y₁) = −${b*b}(${f2(x)}) / (${a*a}(${f2(y)})). The normal slope is −1 / m_T.`,1);
   };
 }
 const xs=t=>st.base+1.4*Math.sin(t/900);
 
+/* ---------- the five levels ---------- */
 const L=[
 {n:'Locate the foci',
+ how:['The stone sits at F₂, on the right. Read a and b in the brief.','Work out c using c² = a² − b².','F₁ is the mirror image of F₂, so it is at x = −c on the horizontal axis. Click that spot on the grid. Numbers on the axis show centimetres.','Press Fire shockwave. A click within 0.4 cm of the true F₁ counts.'],
+ find:'Example: a = 7, b = 4 gives c² = 49 − 16 = 33, so c ≈ 5.74. Click 5.74 squares to the <b>left</b> of the centre, on the horizontal line, because F₁ = (−c, 0).',
  t:'c² = a² − b², so the foci sit at (±c, 0). A lithotripter puts the shockwave source at one focus and the stone at the other, and every wave is steered onto the stone.',
  s(){const a=pick([7,8]),b=pick([4,5,6]);st={a,b,c:Math.sqrt(a*a-b*b),src:null,fired:0};
-  brief(`A kidney stone sits at F₂ of a reflector with a = ${a} and b = ${b}. Click the canvas to place the shockwave source where F₁ must be, then fire.`);
+  brief(`A kidney stone sits at F₂ of a reflector with a = ${a} and b = ${b}. Click the canvas to place the source where F₁ must be, then fire.`);
   ctl('<button class="btn" id="go">Fire shockwave</button>');
   $('go').onclick=()=>{if(!st.src)return fb('Click the canvas first to place the source.',1);
    st.fired=1;const h=shoot(st.a,st.b,st.src[0],st.src[1],st.c,0);
@@ -94,17 +105,21 @@ const L=[
   if(s.src){if(s.fired)shoot(s.a,s.b,s.src[0],s.src[1],s.c,1);dot(s.src[0],s.src[1],.2,CW,'source')}}},
 
 {n:'The string property',
+ how:['Drag the slider to move point P around the ellipse. The two distances PF₁ and PF₂ are measured from P to each focus.','Round 1: read both distances at a few positions and add them. Type the sum.','Rounds 2 and 3: only PF₁ is shown. Use the rule you found to calculate PF₂.','Type your answer and press Check.'],
+ find:'The sum PF₁ + PF₂ never changes. It equals <b>2a</b>, twice the number a given in the brief. Round 1 answer: 2a. Later rounds: PF₂ = 2a − PF₁. Example: a = 7 and PF₁ = 9.50 gives PF₂ = 14 − 9.50 = 4.50.',
  t:'For every point P on an ellipse, PF₁ + PF₂ = 2a. This constant sum is why the focal path length is the same for every wave, so they all arrive at F₂ at the same moment.',
  s(){st={r:0};nr()},
  d(){const s=st,px=s.a*Math.cos(s.th),py=s.b*Math.sin(s.th),d1=Math.hypot(px+s.c,py),d2=Math.hypot(px-s.c,py);
   base(s.a,s.b);line(-s.c,0,px,py,CW,2);line(s.c,0,px,py,INK,2,[6,4]);
   dot(-s.c,0,.2,CW,'F₁');dot(s.c,0,.2,INK,'F₂');dot(px,py,.17,STN,'P');
-  txt(`PF₁ = ${f2(d1)}`,16,26);if(!s.r)txt(`PF₂ = ${f2(d2)}`,16,48)}},
+  txt(`a = ${s.a}, b = ${s.b}`,16,26);txt(`PF₁ = ${f2(d1)}`,16,48);if(!s.r)txt(`PF₂ = ${f2(d2)}`,16,70)}},
 
 {n:'Tune the reflector',
+ how:['The brief gives a and the stone\'s distance from the centre. F₂ must land on the stone.','F₂ is at x = c, where c = √(a² − b²). So you need c to equal the stone\'s distance.','Solve for b: b = √(a² − c²), using the stone\'s distance as c.','Set the slider to that b (the readout shows c) and press Fire full pulse.'],
+ find:'Example: a = 7 and the stone is 5 cm away. Then b = √(49 − 25) = √24 ≈ 4.90. Slide until the readout shows c = 5.00. A smaller b pushes F₂ further out, and a bigger b pulls it in. A tolerance of 0.12 cm counts.',
  t:'Changing b changes c, and so changes where F₂ sits. Real machines are built so the focal zone lands on the stone, and the patient is positioned using X-ray or ultrasound to make it so.',
  s(){const a=pick([7,8]);st={a,xs:Math.round(rnd(3,5.5)*10)/10,b:a*.85};
-  brief(`The stone is ${st.xs} cm right of centre. The source rides on F₁. Change the reflector width b until F₂ lands on the stone, then fire a full pulse.`);
+  brief(`The reflector has a = ${a}. The stone is ${st.xs} cm right of centre. The source rides on F₁. Change b until F₂ lands on the stone, then fire a full pulse.`);
   ctl(`<label for="sl">Reflector width b</label><input type="range" id="sl" min="1" max="${a-.05}" step=".01" value="${st.b}"><div id="rd" class="read"></div><button class="btn" id="go">Fire full pulse</button>`);
   $('sl').oninput=e=>st.b=+e.target.value;
   $('go').onclick=()=>{const c=Math.sqrt(st.a*st.a-st.b*st.b);
@@ -112,9 +127,11 @@ const L=[
  },
  d(){const s=st,c=Math.sqrt(s.a*s.a-s.b*s.b);base(s.a,s.b);dot(s.xs,0,.4,STN,'stone');
   const h=shoot(s.a,s.b,-c,0,s.xs,1);dot(-c,0,.2,CW,'source');
-  $('rd').textContent=`c = ${f2(c)} · e = c/a = ${f2(c/s.a)} · ${h} of 28 waves on the stone`}},
+  $('rd').textContent=`b = ${f2(s.b)} · c = ${f2(c)} · e = c/a = ${f2(c/s.a)} · ${h} of 28 waves on the stone`}},
 
 {n:'Tangent and normal',
+ how:['A point P is given on the ellipse, along with a² and b².','The tangent slope is m_T = −b²x₁ / (a²y₁), using P(x₁, y₁).','The normal is perpendicular to the tangent, so m_N = −1 / m_T = a²y₁ / (b²x₁).','Click the matching slope. Three points: first a tangent, then two normals.'],
+ find:'Example: x²/25 + y²/9 = 1 at P(3, 2.4). Tangent: m_T = −9(3) / (25 × 2.4) = −27/60 = <b>−0.45</b>. Normal: m_N = −1/(−0.45) ≈ <b>2.22</b>. Check the sign first. In the top-right quarter the tangent slopes down (negative).',
  t:'The reflector surface acts as a mirror along its tangent. The normal bisects ∠F₁PF₂, so the angle of incidence equals the angle of reflection and the wave is forced through F₂.',
  s(){st={q:0};nq()},
  d(){const s=st;base(s.a,s.b);dot(-s.c,0,.17,CW,'F₁');dot(s.c,0,.17,INK,'F₂');
@@ -126,24 +143,32 @@ const L=[
   dot(s.x,s.y,.17,STN,'P')}},
 
 {n:'Moving stone',
+ how:['The reflector has a = 8. The gold stone drifts left and right as the patient breathes. Its position is shown under the slider.','Move the slider so F₂, where the red waves meet, sits on the stone. Needed: c = stone position, so b = √(64 − c²).','Press Fire shock when the waves converge on the stone. A shot counts if F₂ is within 0.3 cm.','Land 6 hits in 10 shocks to break the stone.'],
+ find:'Read "Stone at x" and keep c close to it. Example: stone at x = 5 gives b = √(64 − 25) ≈ 6.24. Because the stone keeps moving, follow it with the slider and fire at the moment the red waves bunch onto it. A smaller b moves F₂ further right.',
  t:'Breathing moves a kidney stone several centimetres, so treatment is timed or tracked. You just did by hand what a lithotripter does: keep F₂ on the stone and fire only when aligned. Six hits break it into fragments small enough to pass in urine.',
  s(){st={a:8,b:5,base:rnd(4,5.5),sh:0,h:0,over:0};
-  brief('Breathing makes the stone drift. Keep F₂ on it with the width slider. Land 6 hits in 10 shocks to break the stone.');
+  brief('Breathing makes the stone drift. Keep F₂ on it with the slider and fire. Land 6 hits in 10 shocks to break the stone.');
   ctl('<label for="sl">Reflector width b</label><input type="range" id="sl" min=".5" max="7.95" step=".01" value="5"><div id="rd" class="read"></div><button class="btn" id="go">Fire shock</button>');
   $('sl').oninput=e=>st.b=+e.target.value;
   $('go').onclick=()=>{if(st.over)return;const c=Math.sqrt(st.a*st.a-st.b*st.b),hit=Math.abs(c-xs(T))<.3;st.sh++;
-   if(hit){st.h++;fb(`Hit! ${st.h} of 6.`)}else fb('Missed. The stone moved out of the focal zone.',1);
+   if(hit){st.h++;fb(`Hit! ${st.h} of 6.`)}else fb('Missed. The stone was outside the focal zone.',1);
    if(st.h>=6){st.over=1;win('Stone fragmented. Treatment complete.')}
-   else if(st.sh>=10){st.over=1;fb('Out of shocks. Restarting level…',1);setTimeout(()=>start(4),2000)}};
+   else if(st.sh>=10){st.over=1;fb('Out of shocks. Restarting level…',1);later(()=>start(4),2000)}};
  },
  d(t){const s=st,c=Math.sqrt(s.a*s.a-s.b*s.b),x=xs(t);base(s.a,s.b);
   dot(x,0,Math.max(.18,.42-.04*s.h),STN,'stone');shoot(s.a,s.b,-c,0,x,1);dot(-c,0,.2,CW,'source');
-  $('rd').textContent=`Shocks ${s.sh}/10 · Hits ${s.h}/6 · c = ${f2(c)}`}}
+  $('rd').textContent=`Stone at x = ${f2(x)} · c = ${f2(c)} · Shocks ${s.sh}/10 · Hits ${s.h}/6`}}
 ];
 
 /* ---------- flow ---------- */
 function tabs(){$('tabs').innerHTML=L.map((l,i)=>`<button class="${i==lv?'on':''}" ${i>un?'disabled':''} data-i="${i}">${i+1}. ${l.n}</button>`).join('')}
-function start(i){lv=i;$('learn').hidden=1;$('next').hidden=1;fb('');tabs();$('t').textContent=`Level ${i+1}: ${L[i].n}`;L[i].s()}
+function start(i){
+  run++;lv=i;$('learn').hidden=1;$('next').hidden=1;fb('');tabs();
+  $('t').textContent=`Level ${i+1}: ${L[i].n}`;
+  $('steps').innerHTML=L[i].how.map(x=>`<li>${x}</li>`).join('');
+  $('find').innerHTML=L[i].find;$('how').querySelector('details').open=false;
+  L[i].s();
+}
 function win(m){
   fb(m);un=Math.max(un,lv+1);try{localStorage.setItem('cq',un)}catch(e){}
   tabs();$('learn').hidden=0;$('learn').textContent=L[lv].t+(lv==4?' You have completed the procedure.':'');
