@@ -112,34 +112,57 @@ const missions = [
                 </div>
             `;
         },
-        check: () => {
-            const c = Number(document.getElementById("focusC").value);
-            const f1x = Number(document.getElementById("focusF1X").value);
-            const f1y = Number(document.getElementById("focusF1Y").value);
-            const f2x = Number(document.getElementById("focusF2X").value);
-            const f2y = Number(document.getElementById("focusF2Y").value);
-            const xDenom = Number(document.getElementById("focusXDenom").value);
-            const yDenom = Number(document.getElementById("focusYDenom").value);
+        
+check: () => {
+    const c = Number(document.getElementById("focusC").value);
 
-            const expectedC = focusChallenge.c;
-            const expectedF1 = focusChallenge.orientation === "horizontal"
-                ? [-expectedC, 0]
-                : [0, -expectedC];
-            const expectedF2 = focusChallenge.orientation === "horizontal"
-                ? [expectedC, 0]
-                : [0, expectedC];
-            const expectedXDenom = focusChallenge.orientation === "horizontal"
-                ? focusChallenge.a ** 2
-                : focusChallenge.b ** 2;
-            const expectedYDenom = focusChallenge.orientation === "horizontal"
-                ? focusChallenge.b ** 2
-                : focusChallenge.a ** 2;
+    const f1x = Number(document.getElementById("focusF1X").value);
+    const f1y = Number(document.getElementById("focusF1Y").value);
 
-            return c === expectedC &&
-                f1x === expectedF1[0] && f1y === expectedF1[1] &&
-                f2x === expectedF2[0] && f2y === expectedF2[1] &&
-                xDenom === expectedXDenom && yDenom === expectedYDenom;
-        },
+    const f2x = Number(document.getElementById("focusF2X").value);
+    const f2y = Number(document.getElementById("focusF2Y").value);
+
+    const xDenom = Number(document.getElementById("focusXDenom").value);
+    const yDenom = Number(document.getElementById("focusYDenom").value);
+
+    const expectedC = focusChallenge.c;
+
+    const expectedF1 = focusChallenge.orientation === "horizontal"
+        ? [-expectedC, 0]
+        : [0, -expectedC];
+
+    const expectedF2 = focusChallenge.orientation === "horizontal"
+        ? [expectedC, 0]
+        : [0, expectedC];
+
+    const correctOrder =
+        f1x === expectedF1[0] &&
+        f1y === expectedF1[1] &&
+        f2x === expectedF2[0] &&
+        f2y === expectedF2[1];
+
+    const reversedOrder =
+        f1x === expectedF2[0] &&
+        f1y === expectedF2[1] &&
+        f2x === expectedF1[0] &&
+        f2y === expectedF1[1];
+
+    const fociCorrect = correctOrder || reversedOrder;
+
+    const expectedXDenom = focusChallenge.orientation === "horizontal"
+        ? focusChallenge.a ** 2
+        : focusChallenge.b ** 2;
+
+    const expectedYDenom = focusChallenge.orientation === "horizontal"
+        ? focusChallenge.b ** 2
+        : focusChallenge.a ** 2;
+
+    return Math.abs(c - expectedC) < 0.001 &&
+        fociCorrect &&
+        xDenom === expectedXDenom &&
+        yDenom === expectedYDenom;
+},
+
         success: "Brilliant! You found the focal points and constructed the correct equation. You have identified how the equation changes when the major axis switches between the x-axis and y-axis.",
         error: "Not quite! Recheck c² = a² − b². Then place the foci along the major axis. The larger squared semi-axis belongs under the variable along that same axis."
     },
