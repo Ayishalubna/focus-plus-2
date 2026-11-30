@@ -1504,50 +1504,68 @@ function win(m) {
     /*
      * Only award XP the FIRST time this mission
      * is successfully completed.
-     *
-     * Example:
-     * Completing Mission 1:
-     * completed: 0 -> 1
-     * XP: 0 -> 100
-     *
-     * Replaying Mission 1 later:
-     * no additional XP.
      */
     if (lv === progress.completed) {
 
-        const reward =
-            XP_REWARDS[lv];
+        const reward = XP_REWARDS[lv];
 
         progress.completed++;
-
         progress.xp += reward;
 
         saveProgress();
     }
 
     updateProgressUI();
-
-    /*
-     * Mission tabs update immediately,
-     * so the next mission becomes available.
-     */
     tabs();
 
     $('learn').hidden = 0;
 
-    $('learn').textContent =
-        L[lv].t +
-        (
-            lv == 4
-                ? ' You have completed the procedure.'
-                : ` Mission complete. +${XP_REWARDS[lv]} XP.`
-        );
+    /*
+     * Special celebration after completing
+     * the final mission.
+     */
+    if (lv === 4) {
+
+        $('learn').innerHTML = `
+            <div class="master-message">
+                <div class="master-icon">✦</div>
+
+                <h3>
+                    Yeayyy! You completed the entire challenge!
+                </h3>
+
+                <p>
+                    You are a <strong>master of conic sections!</strong>
+                    You successfully connected the mathematics of
+                    ellipses to how an ESWL treatment works.
+                </p>
+
+                <div class="master-stats">
+                    <span>
+                        <strong>${progress.xp}</strong>
+                        XP earned
+                    </span>
+
+                    <span>
+                        <strong>5 / 5</strong>
+                        missions completed
+                    </span>
+                </div>
+            </div>
+        `;
+
+        $('next').hidden = 1;
+
+        return;
+    }
 
     /*
-     * The current mission is complete,
-     * so allow the player to continue to
-     * the next mission.
+     * Normal mission completion.
      */
+    $('learn').textContent =
+        L[lv].t +
+        ` Mission complete. +${XP_REWARDS[lv]} XP.`;
+
     if (lv < 4) {
 
         $('next').hidden = 0;
@@ -1557,8 +1575,7 @@ function win(m) {
 
         $('next').onclick = () => {
 
-            const nextLevel =
-                lv + 1;
+            const nextLevel = lv + 1;
 
             if (isUnlocked(nextLevel)) {
                 start(nextLevel);
