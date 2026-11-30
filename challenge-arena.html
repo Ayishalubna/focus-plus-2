@@ -18,12 +18,21 @@
 </nav>
 <main>
   <h1>Run an ESWL treatment</h1>
-  <p class="lede">A lithotripter breaks kidney stones with sound, and an ellipse is what aims it. Clear five levels, each harder than the last, to learn how.</p>
+  <p class="lede">A lithotripter breaks kidney stones with sound, and an ellipse is what aims it. Clear five levels, each harder than the last, to learn how. Every level starts with instructions and a worked hint, so read those first.</p>
   <div id="tabs"></div>
   <section class="card">
     <h2 id="t"></h2>
+    <div id="how">
+      <h3>How to play</h3>
+      <ol id="steps"></ol>
+      <details>
+        <summary>How to find the answer</summary>
+        <div id="find"></div>
+      </details>
+    </div>
     <p id="brief"></p>
     <canvas id="cv" width="760" height="420" aria-label="Elliptical reflector simulation"></canvas>
+    <p class="legend"><span class="k r"></span>Shockwave source (F₁) <span class="k d"></span>Second focus (F₂) <span class="k s"></span>Kidney stone. Each grid square is 1 cm.</p>
     <div id="ctl"></div>
     <p id="fb" role="status"></p>
     <p id="learn" hidden></p>
