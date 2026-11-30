@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,13 +16,13 @@
 
     <style>
 
-        /* ==================================
-           APPLICATIONS PAGE DESIGN
-        ================================== */
+        /* =========================================================
+           APPLICATIONS PAGE
+        ========================================================= */
 
         .app-page {
-            background: #F4F0E6;
-            color: #26364A;
+            background: var(--ivory);
+            color: var(--text);
             font-family: 'DM Sans', sans-serif;
             min-height: 100vh;
         }
@@ -32,90 +31,54 @@
             box-sizing: border-box;
         }
 
-        .app-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 25px;
-            padding: 22px 7%;
-            background: #F4F0E6;
-            border-bottom: 1px solid #E5E0D5;
-            flex-wrap: wrap;
-        }
-
-        .app-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 25px;
-            font-weight: 800;
-            color: #172C46;
-            text-decoration: none;
-            letter-spacing: -1px;
-        }
-
-        .app-logo span {
-            color: #398C91;
-        }
-
-        .app-nav {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            flex-wrap: wrap;
-        }
-
-        .app-nav a {
-            text-decoration: none;
-            color: #536477;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 10px 14px;
-            border-radius: 30px;
-            transition: .25s;
-        }
-
-        .app-nav a:hover,
-        .app-nav a.active {
-            background: #172C46;
-            color: white;
-        }
-
-        .app-container {
-            width: min(1100px, 86%);
-            margin: auto;
-        }
-
-        /* HERO */
+        /* =========================================================
+           HERO
+        ========================================================= */
 
         .app-hero {
             background:
-                radial-gradient(circle at 85% 15%, rgba(57,140,145,.35), transparent 30%),
-                linear-gradient(125deg, #172C46, #263F5D);
-            color: white;
-            padding: 100px 9%;
+                radial-gradient(
+                    circle at 85% 15%,
+                    rgba(57, 140, 145, 0.35),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    125deg,
+                    var(--navy),
+                    var(--navy-light)
+                );
+
+            color: var(--white);
+            padding: 85px 7%;
             position: relative;
             overflow: hidden;
         }
 
         .app-hero::after {
-            content: "∩";
+            content: "∪";
             position: absolute;
-            right: 8%;
-            bottom: -110px;
+            right: 7%;
+            bottom: -150px;
+
             font-family: Georgia, serif;
             font-size: 430px;
-            color: rgba(255,255,255,.045);
-            transform: rotate(180deg);
+
+            color: rgba(255,255,255,0.045);
+
             pointer-events: none;
         }
 
         .app-hero-content {
-            max-width: 760px;
+            width: min(1180px, 88%);
+            margin: auto;
+
+            max-width: 1180px;
             position: relative;
             z-index: 1;
         }
 
         .app-eyebrow {
-            color: #E5A64B;
+            color: var(--gold);
             font-size: 12px;
             font-weight: 800;
             letter-spacing: 3px;
@@ -126,8 +89,12 @@
             font-family: 'Playfair Display', serif;
             font-size: clamp(42px, 6vw, 72px);
             line-height: 1.08;
-            margin: 20px 0;
-            color: white;
+
+            max-width: 850px;
+
+            margin: 18px 0;
+
+            color: var(--white);
         }
 
         .app-hero h1 span {
@@ -135,211 +102,270 @@
         }
 
         .app-hero p {
-            max-width: 640px;
+            max-width: 700px;
+
             color: #D5DFE7;
+
             line-height: 1.9;
             font-size: 16px;
+
+            margin: 0;
         }
 
         .app-hero-label {
             display: inline-block;
+
             margin-top: 25px;
+
             padding: 10px 17px;
+
             border: 1px solid rgba(255,255,255,.25);
             border-radius: 30px;
+
             color: #D5DFE7;
+
             font-size: 12px;
             letter-spacing: 1px;
         }
 
-        /* GENERAL SECTIONS */
+        /* =========================================================
+           GENERAL SECTIONS
+        ========================================================= */
+
+        .app-container {
+            width: min(1180px, 88%);
+            margin: 0 auto;
+        }
 
         .app-section {
-            padding: 85px 0;
+            padding: 70px 0;
         }
 
         .app-section-heading {
             max-width: 760px;
-            margin-bottom: 40px;
+            margin-bottom: 38px;
         }
 
         .app-section-heading .eyebrow {
-            color: #398C91;
+            color: var(--teal);
+
             text-transform: uppercase;
+
             font-size: 12px;
             font-weight: 800;
+
             letter-spacing: 2.5px;
         }
 
         .app-section-heading h2 {
             font-family: 'Playfair Display', serif;
+
             font-size: clamp(32px, 4vw, 48px);
-            color: #172C46;
+
+            color: var(--navy);
+
             line-height: 1.2;
-            margin: 13px 0;
+
+            margin: 12px 0;
         }
 
         .app-section-heading p {
-            color: #718092;
+            color: var(--muted);
+
             line-height: 1.9;
+
             font-size: 15px;
+
+            margin-bottom: 0;
         }
 
         .app-divider {
             height: 1px;
-            background: #E1DBCF;
+            background: var(--border);
         }
 
-        /* INTRODUCTION */
+        /* =========================================================
+           INTRODUCTION
+        ========================================================= */
 
         .app-intro-grid {
             display: grid;
-            grid-template-columns: 1.1fr .9fr;
+
+            grid-template-columns:
+                minmax(0, 1.1fr)
+                minmax(320px, .9fr);
+
             gap: 45px;
+
             align-items: center;
         }
 
         .app-intro-text p {
             line-height: 1.95;
+
             color: #647487;
+
             font-size: 15px;
+
+            margin: 0 0 18px;
+        }
+
+        .app-intro-text p:last-child {
+            margin-bottom: 0;
         }
 
         .app-intro-card {
-            background: #172C46;
+            background: var(--navy);
+
             color: white;
+
             border-radius: 22px;
+
             padding: 32px;
-            box-shadow: 0 15px 35px rgba(23,44,70,.12);
+
+            box-shadow: var(--shadow);
         }
 
         .app-intro-card .symbol {
             font-family: 'Playfair Display', serif;
+
             font-size: 50px;
+
             color: #83C6C2;
+
+            line-height: 1;
         }
 
         .app-intro-card h3 {
             font-family: 'Playfair Display', serif;
+
             font-size: 25px;
-            margin: 10px 0;
+
+            margin: 12px 0;
         }
 
         .app-intro-card p {
             color: #D5DFE7;
+
             line-height: 1.8;
+
             font-size: 14px;
+
+            margin: 0;
         }
 
-        /* FEATURE SECTION */
+        /* =========================================================
+           ELLIPSE SECTION
+        ========================================================= */
 
         .ellipse-feature {
             background: #E9E5DA;
-            padding: 85px 0;
+
+            padding: 70px 0;
         }
 
         .ellipse-feature .app-section-heading {
-            margin-bottom: 45px;
+            margin-bottom: 38px;
         }
 
+        /* =========================================================
+           FEATURE BANNER
+        ========================================================= */
+
         .feature-banner {
-            background: #172C46;
+            background: var(--navy);
+
             color: white;
-            border-radius: 25px;
-            padding: 35px;
-            margin-bottom: 35px;
+
+            border-radius: 24px;
+
+            padding: 32px;
+
+            margin-bottom: 30px;
+
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                minmax(280px, .75fr);
+
+            gap: 32px;
+
             align-items: center;
+
+            box-shadow: var(--shadow);
         }
 
         .feature-banner h3 {
             font-family: 'Playfair Display', serif;
+
             font-size: 30px;
-            margin-top: 0;
+
+            margin: 0 0 12px;
         }
 
         .feature-banner p {
             color: #D5DFE7;
+
             line-height: 1.9;
+
             font-size: 14px;
+
+            margin: 0 0 14px;
+        }
+
+        .feature-banner p:last-child {
+            margin-bottom: 0;
         }
 
         .feature-banner .big-equation {
             background: rgba(255,255,255,.08);
+
             border: 1px solid rgba(255,255,255,.15);
+
             border-radius: 18px;
+
             padding: 28px 15px;
+
             text-align: center;
+
             font-family: Georgia, serif;
+
             font-size: clamp(20px, 3vw, 30px);
+
             color: #83C6C2;
+
             overflow-wrap: anywhere;
         }
 
-        .app-info-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-        }
-
-        .app-info-card {
-            background: #FFFFFF;
-            border: 1px solid #E5E0D5;
-            border-radius: 18px;
-            padding: 28px;
-        }
-
-        .app-info-card h3 {
-            color: #172C46;
-            font-family: 'Playfair Display', serif;
-            font-size: 22px;
-            margin-top: 0;
-        }
-
-        .app-info-card p {
-            color: #718092;
-            font-size: 14px;
-            line-height: 1.9;
-        }
-
-        .app-formula {
-            background: #E5F0EF;
-            border-left: 4px solid #398C91;
-            border-radius: 9px;
-            padding: 17px 20px;
-            margin: 18px 0;
-            color: #172C46;
-            font-family: Georgia, serif;
-            font-size: 19px;
-            line-height: 1.8;
-            overflow-wrap: anywhere;
-        }
-
-        .app-formula small {
-            display: block;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 12px;
-            color: #647487;
-            margin-top: 7px;
-        }
-
-        /* FOCI EXPLANATION */
+        /* =========================================================
+           FOCUS DIAGRAM
+        ========================================================= */
 
         .focus-layout {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                minmax(0, 1fr);
+
             gap: 35px;
+
             align-items: center;
+
             margin-top: 35px;
         }
 
         .focus-diagram {
-            background: #172C46;
+            background: var(--navy);
+
             border-radius: 22px;
+
             padding: 20px;
+
             min-width: 0;
+
+            box-shadow: var(--shadow);
         }
 
         .focus-diagram svg {
@@ -350,30 +376,129 @@
 
         .focus-explanation h3 {
             font-family: 'Playfair Display', serif;
+
             font-size: 25px;
-            color: #172C46;
+
+            color: var(--navy);
+
+            margin-top: 0;
         }
 
         .focus-explanation p {
-            color: #718092;
+            color: var(--muted);
+
             line-height: 1.9;
+
             font-size: 14px;
+
+            margin: 0 0 16px;
         }
 
-        /* MATHEMATICAL PROOF */
+        /* =========================================================
+           FORMULAS
+        ========================================================= */
+
+        .app-formula {
+            background: #E5F0EF;
+
+            border-left: 4px solid var(--teal);
+
+            border-radius: 9px;
+
+            padding: 17px 20px;
+
+            margin: 18px 0;
+
+            color: var(--navy);
+
+            font-family: Georgia, serif;
+
+            font-size: 19px;
+
+            line-height: 1.8;
+
+            overflow-wrap: anywhere;
+        }
+
+        .app-formula small {
+            display: block;
+
+            font-family: 'DM Sans', sans-serif;
+
+            font-size: 12px;
+
+            color: #647487;
+
+            margin-top: 7px;
+        }
+
+        /* =========================================================
+           INFORMATION CARDS
+        ========================================================= */
+
+        .app-info-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            gap: 22px;
+        }
+
+        .app-info-card {
+            background: var(--white);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            padding: 28px;
+
+            box-shadow: 0 8px 25px rgba(23,44,70,.04);
+        }
+
+        .app-info-card h3 {
+            color: var(--navy);
+
+            font-family: 'Playfair Display', serif;
+
+            font-size: 22px;
+
+            margin-top: 0;
+        }
+
+        .app-info-card p {
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.9;
+        }
+
+        /* =========================================================
+           MATHEMATICAL PROOF
+        ========================================================= */
 
         .proof-box {
             background: white;
+
             border-radius: 20px;
+
             padding: 30px;
+
             margin-top: 25px;
-            border: 1px solid #E5E0D5;
+
+            border: 1px solid var(--border);
+
+            box-shadow: 0 8px 25px rgba(23,44,70,.04);
         }
 
         .proof-step {
             display: flex;
+
             gap: 18px;
+
             padding: 20px 0;
+
             border-bottom: 1px solid #EEEAE2;
         }
 
@@ -384,33 +509,49 @@
         .step-number {
             min-width: 36px;
             height: 36px;
+
             display: grid;
             place-items: center;
+
             background: #DCE8E8;
+
             color: #26777B;
+
             border-radius: 50%;
+
             font-weight: 800;
+
+            flex-shrink: 0;
         }
 
         .proof-step h4 {
-            color: #172C46;
+            color: var(--navy);
+
             margin: 0 0 9px;
+
             font-size: 16px;
         }
 
         .proof-step p {
-            color: #718092;
+            color: var(--muted);
+
             font-size: 14px;
+
             line-height: 1.9;
+
             margin: 5px 0;
         }
 
-        /* ESWL */
+        /* =========================================================
+           ESWL
+        ========================================================= */
 
         .eswl-section {
-            background: #172C46;
+            background: var(--navy);
+
             color: white;
-            padding: 90px 0;
+
+            padding: 75px 0;
         }
 
         .eswl-section .app-section-heading h2 {
@@ -427,222 +568,349 @@
 
         .eswl-intro {
             max-width: 850px;
+
             color: #D5DFE7;
+
             font-size: 15px;
+
             line-height: 2;
-            margin-bottom: 40px;
+
+            margin: 0 0 35px;
         }
 
+        /* =========================================================
+           ESWL ELLIPSE DIAGRAM
+        ========================================================= */
+
         .eswl-diagram {
-            background: #263F5D;
+            background: var(--navy-light);
+
             border: 1px solid rgba(255,255,255,.12);
+
             border-radius: 22px;
-            padding: 20px;
+
+            padding: 25px;
+
             margin: 35px 0;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,.12);
+
+            overflow: hidden;
         }
 
         .eswl-diagram svg {
             width: 100%;
+            max-width: 900px;
+
             height: auto;
+
             display: block;
+
+            margin: auto;
         }
 
         .diagram-caption {
             color: #B8C9D6;
+
             font-size: 12px;
+
             text-align: center;
+
             line-height: 1.7;
+
             margin-top: 12px;
         }
 
+        /* =========================================================
+           ESWL STEPS
+        ========================================================= */
+
         .eswl-steps {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
             gap: 20px;
-            margin-top: 35px;
+
+            margin-top: 30px;
         }
 
         .eswl-step {
             padding: 25px;
+
             background: rgba(255,255,255,.07);
+
             border: 1px solid rgba(255,255,255,.12);
+
             border-radius: 17px;
         }
 
         .eswl-step .number {
             color: #83C6C2;
+
             font-weight: 800;
+
             font-size: 12px;
+
             letter-spacing: 2px;
         }
 
         .eswl-step h3 {
             font-family: 'Playfair Display', serif;
+
             font-size: 21px;
+
             margin: 12px 0;
         }
 
         .eswl-step p {
             color: #C4D0DA;
+
             font-size: 14px;
+
             line-height: 1.85;
+
+            margin-bottom: 0;
         }
 
         .eswl-note {
             background: rgba(229,166,75,.12);
+
             border: 1px solid rgba(229,166,75,.4);
+
             border-radius: 15px;
+
             padding: 22px;
+
             margin-top: 30px;
+
             color: #F1D7A8;
+
             font-size: 13px;
+
             line-height: 1.8;
         }
 
-        /* ESWL MATHEMATICS */
+        /* =========================================================
+           ESWL MATHEMATICS
+        ========================================================= */
 
         .math-dark-card {
-            background: #263F5D;
+            background: var(--navy-light);
+
             border-radius: 18px;
+
             padding: 25px;
+
             margin: 20px 0;
+
             border: 1px solid rgba(255,255,255,.12);
         }
 
         .math-dark-card h3 {
             color: #83C6C2;
+
             font-family: 'Playfair Display', serif;
+
+            margin-top: 0;
         }
 
         .math-dark-card p {
             color: #D5DFE7;
+
             font-size: 14px;
+
             line-height: 1.9;
         }
 
         .dark-formula {
             background: rgba(255,255,255,.08);
+
             border-radius: 10px;
+
             padding: 18px;
+
             color: #F2D49C;
+
             font-family: Georgia, serif;
+
             font-size: 19px;
+
             line-height: 1.8;
+
             margin: 15px 0;
+
             overflow-wrap: anywhere;
         }
 
-        /* OTHER CONICS */
+        /* =========================================================
+           OTHER CONIC APPLICATIONS
+        ========================================================= */
 
         .other-apps {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
             gap: 22px;
         }
 
         .other-card {
             background: white;
-            border: 1px solid #E5E0D5;
+
+            border: 1px solid var(--border);
+
             border-radius: 20px;
+
             padding: 28px;
-            transition: .25s;
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+
+            display: flex;
+
+            flex-direction: column;
+
+            min-height: 100%;
         }
 
         .other-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(23,44,70,.08);
+            transform: translateY(-4px);
+
+            box-shadow: var(--shadow);
         }
 
         .other-card .conic-symbol {
             font-family: Georgia, serif;
+
             font-size: 40px;
-            color: #398C91;
+
+            color: var(--teal);
+
+            line-height: 1;
         }
 
         .other-card h3 {
-            color: #172C46;
+            color: var(--navy);
+
             font-family: 'Playfair Display', serif;
+
             font-size: 23px;
+
             margin: 10px 0;
         }
 
         .other-card p {
-            color: #718092;
+            color: var(--muted);
+
             font-size: 14px;
+
             line-height: 1.9;
+        }
+
+        .other-card .app-formula {
+            margin-top: auto;
         }
 
         .other-card .application-tag {
             display: inline-block;
+
+            align-self: flex-start;
+
             margin-top: 12px;
+
             padding: 7px 12px;
+
             background: #E5F0EF;
+
             color: #26777B;
+
             border-radius: 30px;
+
             font-size: 11px;
+
             font-weight: 800;
         }
 
-        /* FOOTER */
+        /* =========================================================
+           FOOTER
+        ========================================================= */
 
         .app-footer {
-            background: #172C46;
+            background: var(--navy);
+
             color: #C4D0DA;
+
             padding: 35px 7%;
+
             text-align: center;
+
             font-size: 13px;
+
             line-height: 1.8;
         }
 
         .app-footer strong {
-            color: white;
+            color: var(--gold);
+
             font-family: 'Playfair Display', serif;
-            font-size: 20px;
+
+            font-size: 22px;
         }
 
-        /* RESPONSIVE */
+        .app-footer p {
+            margin: 5px 0;
+        }
 
-        @media(max-width: 750px) {
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
 
-            .app-header {
-                justify-content: center;
-                text-align: center;
+        @media (max-width: 800px) {
+
+            .app-hero {
+                padding: 70px 0;
             }
 
-            .app-nav {
-                justify-content: center;
+            .app-hero-content {
+                width: 88%;
+            }
+
+            .app-section {
+                padding: 55px 0;
+            }
+
+            .ellipse-feature,
+            .eswl-section {
+                padding: 55px 0;
             }
 
             .app-intro-grid,
             .feature-banner,
-            .focus-layout {
-                grid-template-columns: 1fr;
-            }
-
+            .focus-layout,
             .app-info-grid,
             .eswl-steps,
             .other-apps {
                 grid-template-columns: 1fr;
             }
 
-            .app-hero {
-                padding: 75px 7%;
+            .app-section-heading {
+                margin-bottom: 30px;
             }
 
-            .app-section {
-                padding: 65px 0;
+            .feature-banner {
+                padding: 25px;
             }
 
-            .ellipse-feature {
-                padding: 65px 0;
+            .focus-diagram {
+                padding: 14px;
             }
 
-            .eswl-section {
-                padding: 65px 0;
-            }
-
-            .app-container {
-                width: 88%;
+            .eswl-diagram {
+                padding: 14px;
             }
 
             .proof-box {
@@ -652,6 +920,32 @@
             .proof-step {
                 gap: 12px;
             }
+        }
+
+        @media (max-width: 500px) {
+
+            .app-hero h1 {
+                font-size: 40px;
+            }
+
+            .app-hero-label {
+                font-size: 10px;
+            }
+
+            .app-intro-card,
+            .app-info-card,
+            .other-card,
+            .math-dark-card {
+                padding: 22px;
+            }
+
+            .proof-step {
+                flex-direction: column;
+            }
+
+            .step-number {
+                width: 36px;
+            }
 
         }
 
@@ -659,1207 +953,1632 @@
 
 </head>
 
+
 <body class="app-page">
 
-    <!-- ==================================
-         NAVIGATION
-    ================================== -->
 
-    <header class="app-header">
+<!-- =========================================================
+     CONIC QUEST HEADER
+========================================================= -->
 
-        <a href="index.html" class="app-logo">
-            CONIC<span>QUEST.</span>
-        </a>
+<header class="site-header">
 
-        <nav class="app-nav">
-            <a href="index.html">Home</a>
-            <a href="conic-sections.html">Conic Sections</a>
-            <a href="challenge-arena.html">Challenge Arena</a>
-            <a href="applications.html" class="active">Real-Life Applications</a>
-        </nav>
+    <div class="brand">
 
-    </header>
+        <span class="brand-symbol">◉</span>
+
+        <h1>
+            CONIC <span>QUEST</span>
+        </h1>
+
+    </div>
+
+    <p class="header-tagline">
+        WHERE MATHEMATICS MEETS DISCOVERY
+    </p>
+
+</header>
 
 
-    <!-- ==================================
-         HERO
-    ================================== -->
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
 
-    <section class="app-hero">
+<nav class="navbar">
 
-        <div class="app-hero-content">
+    <a href="index.html">
+        Home
+    </a>
 
-            <div class="app-eyebrow">
-                MATHEMATICS BEYOND THE CLASSROOM
+    <a href="conic-sections.html">
+        Conic Sections
+    </a>
+
+    <a href="challenge-arena.html">
+        Challenge Arena
+    </a>
+
+    <a href="applications.html" class="active">
+        Applications
+    </a>
+
+</nav>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="app-hero">
+
+    <div class="app-hero-content">
+
+        <div class="app-eyebrow">
+            MATHEMATICS BEYOND THE CLASSROOM
+        </div>
+
+        <h1>
+            When curves meet the <span>real world.</span>
+        </h1>
+
+        <p>
+            Conic sections are not just equations drawn on graph paper.
+            They help engineers design structures, astronomers understand
+            planetary motion, and medical professionals use focused energy
+            in certain medical technologies.
+        </p>
+
+        <div class="app-hero-label">
+            CIRCLES · ELLIPSES · PARABOLAS · HYPERBOLAS
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     INTRODUCTION
+========================================================= -->
+
+<section class="app-section">
+
+    <div class="app-container">
+
+        <div class="app-section-heading">
+
+            <div class="eyebrow">
+                01 — THE BIG PICTURE
             </div>
 
-            <h1>
-                When curves meet the <span>real world.</span>
-            </h1>
+            <h2>
+                What makes conic sections so useful?
+            </h2>
 
             <p>
-                Conic sections are not just equations drawn on graph paper.
-                They help engineers design structures, astronomers understand
-                planetary motion, and medical professionals use focused energy
-                in certain medical technologies.
+                A conic section is a curve formed when a plane intersects
+                a double-napped cone. The resulting curves have special
+                geometric properties that can be applied to real-world
+                problems.
             </p>
 
-            <div class="app-hero-label">
-                CIRCLES · ELLIPSES · PARABOLAS · HYPERBOLAS
-            </div>
-
         </div>
 
-    </section>
 
+        <div class="app-intro-grid">
 
-    <!-- ==================================
-         INTRODUCTION
-    ================================== -->
-
-    <section class="app-section">
-
-        <div class="app-container">
-
-            <div class="app-section-heading">
-                <div class="eyebrow">01 — THE BIG PICTURE</div>
-                <h2>What makes conic sections so useful?</h2>
+            <div class="app-intro-text">
 
                 <p>
-                    A conic section is a curve formed when a plane intersects
-                    a double-napped cone. The resulting curves have special
-                    geometric properties that can be applied to real-world
-                    problems.
+                    Each conic section has its own mathematical
+                    characteristics. A circle has a constant radius,
+                    an ellipse has two foci, a parabola has a focus and
+                    directrix, and a hyperbola has two separate branches
+                    associated with two foci.
                 </p>
-            </div>
-
-
-            <div class="app-intro-grid">
-
-                <div class="app-intro-text">
-
-                    <p>
-                        Each conic section has its own mathematical
-                        characteristics. A circle has a constant radius,
-                        an ellipse has two foci, a parabola has a focus and
-                        directrix, and a hyperbola has two separate branches
-                        associated with two foci.
-                    </p>
-
-                    <p>
-                        These properties are useful because they describe
-                        how objects move, how waves travel, how light reflects,
-                        and how structures can be designed.
-                    </p>
-
-                    <p>
-                        One particularly fascinating example is the reflective
-                        property of an ellipse. This property is used in some
-                        systems designed for Extracorporeal Shock Wave
-                        Lithotripsy (ESWL).
-                    </p>
-
-                </div>
-
-
-                <div class="app-intro-card">
-
-                    <div class="symbol">∩</div>
-
-                    <h3>One shape. A world of applications.</h3>
-
-                    <p>
-                        The geometry of conic sections allows us to predict
-                        and control the behaviour of light, sound, motion
-                        and energy.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <div class="app-divider"></div>
-
-
-    <!-- ==================================
-         ELLIPSE REFLECTIVE PROPERTY
-    ================================== -->
-
-    <section class="ellipse-feature">
-
-        <div class="app-container">
-
-            <div class="app-section-heading">
-
-                <div class="eyebrow">02 — THE ELLIPSE</div>
-
-                <h2>The reflective property of an ellipse</h2>
 
                 <p>
-                    An ellipse is much more than an oval-shaped curve.
-                    Its two foci create a remarkable geometric property:
-                    a ray or wave travelling from one focus can reflect
-                    from the ellipse towards the other focus.
+                    These properties are useful because they describe
+                    how objects move, how waves travel, how light reflects,
+                    and how structures can be designed.
+                </p>
+
+                <p>
+                    One particularly fascinating example is the reflective
+                    property of an ellipse. This property is used in some
+                    systems designed for Extracorporeal Shock Wave
+                    Lithotripsy (ESWL).
                 </p>
 
             </div>
 
 
-            <div class="feature-banner">
+            <div class="app-intro-card">
 
-                <div>
-
-                    <h3>The geometry of reflection</h3>
-
-                    <p>
-                        Imagine an ellipse with two fixed points inside it,
-                        called the foci. If a ray starts at one focus and
-                        strikes the inner surface of an ideal elliptical
-                        reflector, it reflects towards the second focus.
-                    </p>
-
-                    <p>
-                        This happens because of the special relationship
-                        between the tangent to an ellipse and the two
-                        focal radii.
-                    </p>
-
+                <div class="symbol">
+                    ⬭
                 </div>
 
-                <div class="big-equation">
-                    Angle of incidence = Angle of reflection
-                </div>
-
-            </div>
-
-
-            <!-- FOCI DIAGRAM -->
-
-            <div class="focus-layout">
-
-                <div class="focus-diagram">
-
-                    <svg viewBox="0 0 560 340" role="img" aria-label="Diagram showing a ray reflecting from one focus of an ellipse towards the other focus">
-
-                        <defs>
-                            <marker id="arrowTeal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                                <path d="M0,0 L0,6 L7,3 z" fill="#83C6C2"/>
-                            </marker>
-
-                            <marker id="arrowGold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                                <path d="M0,0 L0,6 L7,3 z" fill="#E5A64B"/>
-                            </marker>
-                        </defs>
-
-                        <!-- Ellipse -->
-                        <ellipse cx="280" cy="165" rx="225" ry="125"
-                                 fill="none" stroke="#83C6C2" stroke-width="3"/>
-
-                        <!-- Foci -->
-                        <circle cx="165" cy="165" r="6" fill="#E5A64B"/>
-                        <circle cx="395" cy="165" r="6" fill="#E5A64B"/>
-
-                        <text x="145" y="190" fill="white" font-size="15">F₁</text>
-                        <text x="400" y="190" fill="white" font-size="15">F₂</text>
-
-                        <!-- Reflection point -->
-                        <circle cx="280" cy="40" r="6" fill="#E5A64B"/>
-                        <text x="291" y="35" fill="white" font-size="13">P</text>
-
-                        <!-- Incident ray -->
-                        <line x1="165" y1="165" x2="280" y2="40"
-                              stroke="#E5A64B" stroke-width="3"
-                              marker-end="url(#arrowGold)"/>
-
-                        <!-- Reflected ray -->
-                        <line x1="280" y1="40" x2="395" y2="165"
-                              stroke="#83C6C2" stroke-width="3"
-                              marker-end="url(#arrowTeal)"/>
-
-                        <!-- Normal -->
-                        <line x1="280" y1="40" x2="280" y2="150"
-                              stroke="white" stroke-width="1.5"
-                              stroke-dasharray="6 5"/>
-
-                        <text x="291" y="115" fill="#D5DFE7" font-size="12">Normal</text>
-
-                        <text x="60" y="250" fill="#E5A64B" font-size="13">Incident ray</text>
-                        <text x="355" y="250" fill="#83C6C2" font-size="13">Reflected ray</text>
-
-                        <text x="280" y="310" fill="#D5DFE7" font-size="13" text-anchor="middle">
-                            Idealised ellipse reflection diagram
-                        </text>
-
-                    </svg>
-
-                </div>
-
-
-                <div class="focus-explanation">
-
-                    <h3>Understanding the two foci</h3>
-
-                    <p>
-                        Every ellipse has two fixed points called its
-                        foci. They are usually represented by F₁ and F₂.
-                    </p>
-
-                    <p>
-                        Consider a point P on the ellipse. The sum of the
-                        distances from P to the two foci is always constant.
-                        This is the defining property of an ellipse.
-                    </p>
-
-                    <div class="app-formula">
-                        PF₁ + PF₂ = 2a
-
-                        <small>
-                            The sum of the focal distances is equal to
-                            the length of the major axis.
-                        </small>
-                    </div>
-
-                    <p>
-                        When a ray travels from F₁ to the elliptical surface
-                        at P, it reflects towards F₂. This is known as the
-                        reflective property of an ellipse.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- ELLIPSE EQUATIONS -->
-
-            <div class="app-section-heading" style="margin-top:75px;">
-
-                <div class="eyebrow">THE MATHEMATICS</div>
-
-                <h2>The equations behind an ellipse</h2>
+                <h3>
+                    One shape. A world of applications.
+                </h3>
 
                 <p>
-                    To understand why this reflection occurs, we first
-                    need to understand the standard equation and the
-                    geometric properties of an ellipse.
-                </p>
-
-            </div>
-
-
-            <div class="app-info-grid">
-
-                <div class="app-info-card">
-
-                    <h3>1. Standard equation</h3>
-
-                    <p>
-                        For an ellipse centred at the origin, with its
-                        major axis along the x-axis, the standard equation is:
-                    </p>
-
-                    <div class="app-formula">
-                        x²/a² + y²/b² = 1
-                    </div>
-
-                    <p>
-                        Here, a represents the semi-major axis and b
-                        represents the semi-minor axis. For this orientation,
-                        a is greater than b.
-                    </p>
-
-                </div>
-
-
-                <div class="app-info-card">
-
-                    <h3>2. Distance between the centre and focus</h3>
-
-                    <p>
-                        The distance from the centre of the ellipse to
-                        either focus is represented by c.
-                    </p>
-
-                    <div class="app-formula">
-                        c² = a² − b²
-                    </div>
-
-                    <p>
-                        Therefore, the coordinates of the two foci are:
-                    </p>
-
-                    <div class="app-formula">
-                        F₁ = (−c, 0)<br>
-                        F₂ = (c, 0)
-                    </div>
-
-                </div>
-
-
-                <div class="app-info-card">
-
-                    <h3>3. Eccentricity</h3>
-
-                    <p>
-                        Eccentricity describes how stretched or circular
-                        an ellipse is.
-                    </p>
-
-                    <div class="app-formula">
-                        e = c/a
-                    </div>
-
-                    <p>
-                        For an ellipse, eccentricity is always between
-                        0 and 1. A value closer to 0 represents a more
-                        circular ellipse.
-                    </p>
-
-                </div>
-
-
-                <div class="app-info-card">
-
-                    <h3>4. Focal distance property</h3>
-
-                    <p>
-                        For any point P(x, y) on an ellipse, the sum
-                        of its distances from the two foci remains constant.
-                    </p>
-
-                    <div class="app-formula">
-                        PF₁ + PF₂ = 2a
-                    </div>
-
-                    <p>
-                        This constant-distance property is fundamental
-                        to understanding the reflective behaviour of
-                        an ellipse.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- PROOF -->
-
-            <div class="app-section-heading" style="margin-top:75px;">
-
-                <div class="eyebrow">A MATHEMATICAL EXPLANATION</div>
-
-                <h2>Why does the reflection happen?</h2>
-
-                <p>
-                    The reflective property is a consequence of the
-                    ellipse's constant-sum distance property and the
-                    law of reflection.
-                </p>
-
-            </div>
-
-
-            <div class="proof-box">
-
-                <div class="proof-step">
-
-                    <div class="step-number">1</div>
-
-                    <div>
-
-                        <h4>Start with the defining property</h4>
-
-                        <p>
-                            Let P be any point on an ellipse and let
-                            F₁ and F₂ be its two foci.
-                        </p>
-
-                        <div class="app-formula">
-                            PF₁ + PF₂ = 2a
-                        </div>
-
-                        <p>
-                            Since 2a is constant, the sum of the two
-                            distances does not change as P moves along
-                            the ellipse.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="proof-step">
-
-                    <div class="step-number">2</div>
-
-                    <div>
-
-                        <h4>Consider a tangent at P</h4>
-
-                        <p>
-                            Draw a tangent to the ellipse at point P.
-                            A tangent touches the curve at exactly
-                            that point in the local geometry.
-                        </p>
-
-                        <p>
-                            The tangent has a special relationship
-                            with the two line segments joining P
-                            to the foci.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="proof-step">
-
-                    <div class="step-number">3</div>
-
-                    <div>
-
-                        <h4>The tangent makes equal angles</h4>
-
-                        <p>
-                            The tangent at P makes equal angles with
-                            the two focal directions PF₁ and PF₂,
-                            when the angles are measured on the
-                            appropriate sides of the tangent.
-                        </p>
-
-                        <p>
-                            Equivalently, the normal to the ellipse
-                            at P bisects the angle between the
-                            focal directions.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="proof-step">
-
-                    <div class="step-number">4</div>
-
-                    <div>
-
-                        <h4>Apply the law of reflection</h4>
-
-                        <p>
-                            The law of reflection states that the
-                            angle of incidence is equal to the
-                            angle of reflection. Both angles are
-                            measured from the normal.
-                        </p>
-
-                        <div class="app-formula">
-                            ∠i = ∠r
-                        </div>
-
-                        <p>
-                            Since the normal bisects the angle
-                            between the focal directions, a ray
-                            arriving from one focus reflects
-                            along the direction of the other focus.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="proof-step">
-
-                    <div class="step-number">5</div>
-
-                    <div>
-
-                        <h4>The result</h4>
-
-                        <p>
-                            A ray travelling from F₁ strikes the
-                            ellipse at P and reflects towards F₂.
-                            The same principle works in reverse.
-                        </p>
-
-                        <div class="app-formula">
-                            F₁ → P → F₂
-                        </div>
-
-                        <p>
-                            This is the reflective property of an
-                            ellipse.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- TANGENT FORMULA -->
-
-            <div class="app-info-card" style="margin-top:25px;">
-
-                <h3>The equation of the tangent</h3>
-
-                <p>
-                    For the ellipse
-                    x²/a² + y²/b² = 1, the equation of the tangent
-                    at a point P(x₁, y₁) on the ellipse is:
-                </p>
-
-                <div class="app-formula">
-                    xx₁/a² + yy₁/b² = 1
-                </div>
-
-                <p>
-                    A normal is perpendicular to this tangent.
-                    The gradient of the ellipse's defining function
-                    gives a normal direction at P:
-                </p>
-
-                <div class="app-formula">
-                    n = (x₁/a², y₁/b²)
-                </div>
-
-                <p>
-                    This normal direction is important because the
-                    angles of incidence and reflection are measured
-                    relative to it.
+                    The geometry of conic sections allows us to predict
+                    and control the behaviour of light, sound, motion
+                    and energy.
                 </p>
 
             </div>
 
         </div>
 
-    </section>
+    </div>
+
+</section>
 
 
-    <!-- ==================================
-         ESWL EXPLANATION
-    ================================== -->
+<div class="app-divider"></div>
 
-    <section class="eswl-section">
 
-        <div class="app-container">
+<!-- =========================================================
+     ELLIPSE REFLECTIVE PROPERTY
+========================================================= -->
 
-            <div class="app-section-heading">
+<section class="ellipse-feature">
 
-                <div class="eyebrow">03 — MATHEMATICS IN MEDICINE</div>
+    <div class="app-container">
 
-                <h2>How is this property used in ESWL?</h2>
+        <div class="app-section-heading">
 
-                <p>
-                    A fascinating application of the ellipse's
-                    reflective property can be found in certain
-                    systems used for kidney stone treatment.
-                </p>
-
+            <div class="eyebrow">
+                02 — THE ELLIPSE
             </div>
 
+            <h2>
+                The reflective property of an ellipse
+            </h2>
 
-            <p class="eswl-intro">
-
-                Extracorporeal Shock Wave Lithotripsy, commonly
-                known as ESWL, is a medical procedure that uses
-                focused acoustic shock waves to help break kidney
-                stones into smaller fragments. The word
-                "extracorporeal" means that the energy source
-                operates outside the body.
-
-                <br><br>
-
-                Some ESWL systems use an ellipsoidal reflector
-                to concentrate shock wave energy. The geometry
-                of the ellipse helps direct energy from one
-                focal region towards another.
-
+            <p>
+                An ellipse is much more than an oval-shaped curve.
+                Its two foci create a remarkable geometric property:
+                a ray or wave travelling from one focus can reflect
+                from the ellipse towards the other focus.
             </p>
 
+        </div>
 
-            <!-- ESWL DIAGRAM -->
 
-            <div class="eswl-diagram">
+        <div class="feature-banner">
 
-                <svg viewBox="0 0 760 400" role="img" aria-label="Conceptual diagram of an ellipsoidal reflector directing shock wave energy from a source focus towards a target focus">
+            <div>
+
+                <h3>
+                    The geometry of reflection
+                </h3>
+
+                <p>
+                    Imagine an ellipse with two fixed points inside it,
+                    called the foci. If a ray starts at one focus and
+                    strikes the inner surface of an ideal elliptical
+                    reflector, it reflects towards the second focus.
+                </p>
+
+                <p>
+                    This happens because of the special relationship
+                    between the tangent to an ellipse and the two
+                    focal radii.
+                </p>
+
+            </div>
+
+
+            <div class="big-equation">
+                Angle of incidence = Angle of reflection
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             FOCI DIAGRAM
+        ===================================================== -->
+
+        <div class="focus-layout">
+
+            <div class="focus-diagram">
+
+                <svg
+                    viewBox="0 0 560 340"
+                    role="img"
+                    aria-label="Elliptical reflection diagram showing two foci">
 
                     <defs>
 
-                        <marker id="goldArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-                            <path d="M0,0 L0,6 L8,3 z" fill="#E5A64B"/>
+                        <marker
+                            id="arrowTeal"
+                            markerWidth="8"
+                            markerHeight="8"
+                            refX="6"
+                            refY="3"
+                            orient="auto">
+
+                            <path
+                                d="M0,0 L0,6 L7,3 z"
+                                fill="#83C6C2"/>
+
                         </marker>
 
-                        <marker id="tealArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-                            <path d="M0,0 L0,6 L8,3 z" fill="#83C6C2"/>
+
+                        <marker
+                            id="arrowGold"
+                            markerWidth="8"
+                            markerHeight="8"
+                            refX="6"
+                            refY="3"
+                            orient="auto">
+
+                            <path
+                                d="M0,0 L0,6 L7,3 z"
+                                fill="#E5A64B"/>
+
                         </marker>
 
                     </defs>
 
-                    <!-- Ellipsoidal reflector -->
-                    <ellipse cx="380" cy="190" rx="300" ry="155"
-                             fill="none" stroke="#83C6C2" stroke-width="4"/>
 
-                    <!-- Focus 1 -->
-                    <circle cx="220" cy="190" r="9" fill="#E5A64B"/>
-                    <text x="190" y="220" fill="white" font-size="17">F₁</text>
-                    <text x="115" y="255" fill="#E5A64B" font-size="14">Shock wave source</text>
+                    <!-- TRUE ELLIPSE -->
 
-                    <!-- Focus 2 -->
-                    <circle cx="540" cy="190" r="9" fill="#E5A64B"/>
-                    <text x="553" y="215" fill="white" font-size="17">F₂</text>
-                    <text x="485" y="255" fill="#83C6C2" font-size="14">Target focus</text>
+                    <ellipse
+                        cx="280"
+                        cy="165"
+                        rx="225"
+                        ry="125"
+                        fill="none"
+                        stroke="#83C6C2"
+                        stroke-width="4"/>
 
-                    <!-- Reflection point -->
-                    <circle cx="380" cy="36" r="7" fill="#E5A64B"/>
-                    <text x="392" y="35" fill="white" font-size="14">P</text>
 
-                    <!-- Incoming wave path -->
-                    <path d="M220 190 L380 36"
-                          stroke="#E5A64B" stroke-width="3"
-                          stroke-dasharray="7 5"
-                          marker-end="url(#goldArrow)"/>
+                    <!-- FOCI -->
 
-                    <!-- Reflected wave path -->
-                    <path d="M380 36 L540 190"
-                          stroke="#83C6C2" stroke-width="3"
-                          stroke-dasharray="7 5"
-                          marker-end="url(#tealArrow)"/>
+                    <circle
+                        cx="165"
+                        cy="165"
+                        r="7"
+                        fill="#E5A64B"/>
 
-                    <!-- Additional illustrative paths -->
-                    <path d="M220 190 L340 45 L540 190"
-                          fill="none" stroke="#E5A64B"
-                          stroke-width="1.5" opacity=".4"/>
+                    <circle
+                        cx="395"
+                        cy="165"
+                        r="7"
+                        fill="#E5A64B"/>
 
-                    <path d="M220 190 L420 45 L540 190"
-                          fill="none" stroke="#83C6C2"
-                          stroke-width="1.5" opacity=".4"/>
 
-                    <!-- Body/target symbol -->
-                    <circle cx="540" cy="190" r="25"
-                            fill="none" stroke="#83C6C2"
-                            stroke-width="1.5" opacity=".5"/>
+                    <text
+                        x="143"
+                        y="193"
+                        fill="white"
+                        font-size="16">
+                        F₁
+                    </text>
 
-                    <text x="380" y="350" text-anchor="middle"
-                          fill="#D5DFE7" font-size="15">
-                        Simplified geometry of an ellipsoidal reflector
+                    <text
+                        x="402"
+                        y="193"
+                        fill="white"
+                        font-size="16">
+                        F₂
+                    </text>
+
+
+                    <!-- REFLECTION POINT -->
+
+                    <circle
+                        cx="280"
+                        cy="40"
+                        r="7"
+                        fill="#E5A64B"/>
+
+                    <text
+                        x="293"
+                        y="36"
+                        fill="white"
+                        font-size="14">
+                        P
+                    </text>
+
+
+                    <!-- INCIDENT RAY -->
+
+                    <line
+                        x1="165"
+                        y1="165"
+                        x2="280"
+                        y2="40"
+                        stroke="#E5A64B"
+                        stroke-width="3"
+                        stroke-dasharray="7 5"
+                        marker-end="url(#arrowGold)"/>
+
+
+                    <!-- REFLECTED RAY -->
+
+                    <line
+                        x1="280"
+                        y1="40"
+                        x2="395"
+                        y2="165"
+                        stroke="#83C6C2"
+                        stroke-width="3"
+                        stroke-dasharray="7 5"
+                        marker-end="url(#arrowTeal)"/>
+
+
+                    <!-- NORMAL -->
+
+                    <line
+                        x1="280"
+                        y1="40"
+                        x2="280"
+                        y2="150"
+                        stroke="white"
+                        stroke-width="1.5"
+                        stroke-dasharray="6 5"/>
+
+
+                    <text
+                        x="291"
+                        y="115"
+                        fill="#D5DFE7"
+                        font-size="12">
+                        Normal
+                    </text>
+
+
+                    <text
+                        x="55"
+                        y="250"
+                        fill="#E5A64B"
+                        font-size="13">
+                        Incident ray
+                    </text>
+
+                    <text
+                        x="365"
+                        y="250"
+                        fill="#83C6C2"
+                        font-size="13">
+                        Reflected ray
+                    </text>
+
+
+                    <text
+                        x="280"
+                        y="310"
+                        fill="#D5DFE7"
+                        font-size="13"
+                        text-anchor="middle">
+                        Idealised elliptical reflection diagram
                     </text>
 
                 </svg>
 
-                <div class="diagram-caption">
-                    Conceptual diagram only — actual ESWL equipment,
-                    reflector shapes and energy paths vary between systems.
-                </div>
-
             </div>
 
 
-            <!-- FOUR STEPS -->
+            <div class="focus-explanation">
 
-            <div class="app-section-heading">
-
-                <div class="eyebrow">THE PROCEDURE</div>
-
-                <h2>Understanding the process step by step</h2>
-
-            </div>
-
-
-            <div class="eswl-steps">
-
-                <div class="eswl-step">
-
-                    <div class="number">STEP 01</div>
-
-                    <h3>Generating shock waves</h3>
-
-                    <p>
-                        A shock wave generator produces acoustic
-                        shock waves outside the body. These waves
-                        carry energy that can be directed towards
-                        a selected target region.
-                    </p>
-
-                </div>
-
-
-                <div class="eswl-step">
-
-                    <div class="number">STEP 02</div>
-
-                    <h3>Using the first focus</h3>
-
-                    <p>
-                        In an ellipsoidal reflector system, the
-                        shock wave source is positioned near one
-                        focus, F₁, of the elliptical geometry.
-                    </p>
-
-                </div>
-
-
-                <div class="eswl-step">
-
-                    <div class="number">STEP 03</div>
-
-                    <h3>Reflecting the waves</h3>
-
-                    <p>
-                        The ellipsoidal reflector uses the
-                        reflective property of an ellipse to
-                        direct the waves towards the second
-                        focal region, F₂.
-                    </p>
-
-                </div>
-
-
-                <div class="eswl-step">
-
-                    <div class="number">STEP 04</div>
-
-                    <h3>Concentrating energy near the target</h3>
-
-                    <p>
-                        The target, such as a kidney stone,
-                        is positioned near the second focal
-                        region. The concentrated shock wave
-                        energy can help fragment the stone
-                        into smaller pieces.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="eswl-note">
-
-                <strong>Important scientific note:</strong>
-                Not every ESWL machine uses an ellipsoidal reflector.
-                Different machines use different methods of generating
-                and focusing shock waves. The ellipse is an important
-                example of how geometry can be applied in certain
-                medical systems. The diagram on this page illustrates
-                the idealised geometric principle, not a complete
-                medical device design.
-
-            </div>
-
-
-            <!-- MATHEMATICS OF ESWL -->
-
-            <div class="app-section-heading" style="margin-top:85px;">
-
-                <div class="eyebrow">04 — THE MATHEMATICS OF ESWL</div>
-
-                <h2>Where do the equations come in?</h2>
+                <h3>
+                    Understanding the two foci
+                </h3>
 
                 <p>
-                    The same equations used to study ellipses in
-                    coordinate geometry can describe the idealised
-                    reflector and the positions of its two foci.
+                    Every ellipse has two fixed points called its
+                    foci. They are usually represented by F₁ and F₂.
+                </p>
+
+                <p>
+                    Consider a point P on the ellipse. The sum of the
+                    distances from P to the two foci is always constant.
+                    This is the defining property of an ellipse.
+                </p>
+
+                <div class="app-formula">
+
+                    PF₁ + PF₂ = 2a
+
+                    <small>
+                        The sum of the focal distances is equal to
+                        the length of the major axis.
+                    </small>
+
+                </div>
+
+                <p>
+                    When a ray travels from F₁ to the elliptical surface
+                    at P, it reflects towards F₂. This is known as the
+                    reflective property of an ellipse.
                 </p>
 
             </div>
 
+        </div>
 
-            <div class="math-dark-card">
 
-                <h3>1. Equation of the elliptical reflector</h3>
+        <!-- =====================================================
+             ELLIPSE EQUATIONS
+        ===================================================== -->
+
+        <div class="app-section-heading" style="margin-top:65px;">
+
+            <div class="eyebrow">
+                THE MATHEMATICS
+            </div>
+
+            <h2>
+                The equations behind an ellipse
+            </h2>
+
+            <p>
+                To understand why this reflection occurs, we first
+                need to understand the standard equation and the
+                geometric properties of an ellipse.
+            </p>
+
+        </div>
+
+
+        <div class="app-info-grid">
+
+            <div class="app-info-card">
+
+                <h3>
+                    1. Standard equation
+                </h3>
 
                 <p>
-                    Suppose the reflector is modelled as an ellipse
-                    centred at the origin, with its major axis
-                    along the x-axis.
+                    For an ellipse centred at the origin, with its
+                    major axis along the x-axis, the standard equation is:
                 </p>
 
-                <div class="dark-formula">
+                <div class="app-formula">
                     x²/a² + y²/b² = 1
                 </div>
 
                 <p>
-                    Here, a is the semi-major axis and b is the
-                    semi-minor axis. The equation describes the
-                    idealised elliptical shape.
+                    Here, a represents the semi-major axis and b
+                    represents the semi-minor axis. For this orientation,
+                    a is greater than b.
                 </p>
 
             </div>
 
 
-            <div class="math-dark-card">
+            <div class="app-info-card">
 
-                <h3>2. Finding the two focal points</h3>
+                <h3>
+                    2. Distance between the centre and focus
+                </h3>
 
                 <p>
-                    The distance between the centre and either
-                    focus is calculated using the relationship:
+                    The distance from the centre of the ellipse to
+                    either focus is represented by c.
                 </p>
 
-                <div class="dark-formula">
+                <div class="app-formula">
                     c² = a² − b²
                 </div>
 
                 <p>
-                    The two foci are therefore located at:
+                    Therefore, the coordinates of the two foci are:
                 </p>
 
-                <div class="dark-formula">
-                    F₁ = (−c, 0) &nbsp;&nbsp;&nbsp; F₂ = (c, 0)
+                <div class="app-formula">
+                    F₁ = (−c, 0)<br>
+                    F₂ = (c, 0)
+                </div>
+
+            </div>
+
+
+            <div class="app-info-card">
+
+                <h3>
+                    3. Eccentricity
+                </h3>
+
+                <p>
+                    Eccentricity describes how stretched or circular
+                    an ellipse is.
+                </p>
+
+                <div class="app-formula">
+                    e = c/a
                 </div>
 
                 <p>
-                    In the idealised ESWL model, the source is
-                    associated with one focal position and the
-                    target with the other.
+                    For an ellipse, eccentricity is always between
+                    0 and 1. A value closer to 0 represents a more
+                    circular ellipse.
                 </p>
 
             </div>
 
 
-            <div class="math-dark-card">
+            <div class="app-info-card">
 
-                <h3>3. Constant sum of focal distances</h3>
+                <h3>
+                    4. Focal distance property
+                </h3>
 
                 <p>
-                    Every point P on the elliptical reflector
-                    satisfies the constant-sum property:
+                    For any point P(x, y) on an ellipse, the sum
+                    of its distances from the two foci remains constant.
                 </p>
 
-                <div class="dark-formula">
+                <div class="app-formula">
                     PF₁ + PF₂ = 2a
                 </div>
 
                 <p>
-                    This property is what gives the ellipse
-                    its distinctive relationship between
-                    the two foci.
+                    This constant-distance property is fundamental
+                    to understanding the reflective behaviour of
+                    an ellipse.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             PROOF
+        ===================================================== -->
+
+        <div class="app-section-heading" style="margin-top:65px;">
+
+            <div class="eyebrow">
+                A MATHEMATICAL EXPLANATION
+            </div>
+
+            <h2>
+                Why does the reflection happen?
+            </h2>
+
+            <p>
+                The reflective property is a consequence of the
+                ellipse's constant-sum distance property and the
+                law of reflection.
+            </p>
+
+        </div>
+
+
+        <div class="proof-box">
+
+            <div class="proof-step">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <div>
+
+                    <h4>
+                        Start with the defining property
+                    </h4>
+
+                    <p>
+                        Let P be any point on an ellipse and let
+                        F₁ and F₂ be its two foci.
+                    </p>
+
+                    <div class="app-formula">
+                        PF₁ + PF₂ = 2a
+                    </div>
+
+                    <p>
+                        Since 2a is constant, the sum of the two
+                        distances does not change as P moves along
+                        the ellipse.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="proof-step">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <div>
+
+                    <h4>
+                        Consider a tangent at P
+                    </h4>
+
+                    <p>
+                        Draw a tangent to the ellipse at point P.
+                        A tangent touches the curve at exactly
+                        that point in the local geometry.
+                    </p>
+
+                    <p>
+                        The tangent has a special relationship
+                        with the two line segments joining P
+                        to the foci.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="proof-step">
+
+                <div class="step-number">
+                    3
+                </div>
+
+                <div>
+
+                    <h4>
+                        The tangent makes equal angles
+                    </h4>
+
+                    <p>
+                        The tangent at P makes equal angles with
+                        the two focal directions PF₁ and PF₂,
+                        when the angles are measured on the
+                        appropriate sides of the tangent.
+                    </p>
+
+                    <p>
+                        Equivalently, the normal to the ellipse
+                        at P bisects the angle between the
+                        focal directions.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="proof-step">
+
+                <div class="step-number">
+                    4
+                </div>
+
+                <div>
+
+                    <h4>
+                        Apply the law of reflection
+                    </h4>
+
+                    <p>
+                        The law of reflection states that the
+                        angle of incidence is equal to the
+                        angle of reflection. Both angles are
+                        measured from the normal.
+                    </p>
+
+                    <div class="app-formula">
+                        ∠i = ∠r
+                    </div>
+
+                    <p>
+                        Since the normal bisects the angle
+                        between the focal directions, a ray
+                        arriving from one focus reflects
+                        along the direction of the other focus.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="proof-step">
+
+                <div class="step-number">
+                    5
+                </div>
+
+                <div>
+
+                    <h4>
+                        The result
+                    </h4>
+
+                    <p>
+                        A ray travelling from F₁ strikes the
+                        ellipse at P and reflects towards F₂.
+                        The same principle works in reverse.
+                    </p>
+
+                    <div class="app-formula">
+                        F₁ → P → F₂
+                    </div>
+
+                    <p>
+                        This is the reflective property of an
+                        ellipse.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             TANGENT FORMULA
+        ===================================================== -->
+
+        <div class="app-info-card" style="margin-top:25px;">
+
+            <h3>
+                The equation of the tangent
+            </h3>
+
+            <p>
+                For the ellipse
+                x²/a² + y²/b² = 1, the equation of the tangent
+                at a point P(x₁, y₁) on the ellipse is:
+            </p>
+
+            <div class="app-formula">
+                xx₁/a² + yy₁/b² = 1
+            </div>
+
+            <p>
+                A normal is perpendicular to this tangent.
+                The gradient of the ellipse's defining function
+                gives a normal direction at P:
+            </p>
+
+            <div class="app-formula">
+                n = (x₁/a², y₁/b²)
+            </div>
+
+            <p>
+                This normal direction is important because the
+                angles of incidence and reflection are measured
+                relative to it.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ESWL
+========================================================= -->
+
+<section class="eswl-section">
+
+    <div class="app-container">
+
+        <div class="app-section-heading">
+
+            <div class="eyebrow">
+                03 — MATHEMATICS IN MEDICINE
+            </div>
+
+            <h2>
+                How is this property used in ESWL?
+            </h2>
+
+            <p>
+                A fascinating application of the ellipse's
+                reflective property can be found in certain
+                systems used for kidney stone treatment.
+            </p>
+
+        </div>
+
+
+        <p class="eswl-intro">
+
+            Extracorporeal Shock Wave Lithotripsy, commonly
+            known as ESWL, is a medical procedure that uses
+            focused acoustic shock waves to help break kidney
+            stones into smaller fragments. The word
+            "extracorporeal" means that the energy source
+            operates outside the body.
+
+            <br><br>
+
+            Some ESWL systems use an ellipsoidal reflector
+            to concentrate shock wave energy. The geometry
+            of the ellipse helps direct energy from one
+            focal region towards another.
+
+        </p>
+
+
+        <!-- =====================================================
+             ESWL DIAGRAM
+        ===================================================== -->
+
+        <div class="eswl-diagram">
+
+            <svg
+                viewBox="0 0 760 400"
+                role="img"
+                aria-label="Conceptual diagram of an ellipsoidal reflector directing shock wave energy from one focus towards another">
+
+                <defs>
+
+                    <marker
+                        id="goldArrow"
+                        markerWidth="9"
+                        markerHeight="9"
+                        refX="7"
+                        refY="3"
+                        orient="auto">
+
+                        <path
+                            d="M0,0 L0,6 L8,3 z"
+                            fill="#E5A64B"/>
+
+                    </marker>
+
+
+                    <marker
+                        id="tealArrow"
+                        markerWidth="9"
+                        markerHeight="9"
+                        refX="7"
+                        refY="3"
+                        orient="auto">
+
+                        <path
+                            d="M0,0 L0,6 L8,3 z"
+                            fill="#83C6C2"/>
+
+                    </marker>
+
+                </defs>
+
+
+                <!-- =================================================
+                     ELLIPTICAL REFLECTOR
+                ================================================= -->
+
+                <ellipse
+                    cx="380"
+                    cy="190"
+                    rx="285"
+                    ry="145"
+                    fill="none"
+                    stroke="#83C6C2"
+                    stroke-width="4"/>
+
+
+                <!-- =================================================
+                     FOCUS 1
+                ================================================= -->
+
+                <circle
+                    cx="220"
+                    cy="190"
+                    r="9"
+                    fill="#E5A64B"/>
+
+                <text
+                    x="195"
+                    y="220"
+                    fill="white"
+                    font-size="17">
+                    F₁
+                </text>
+
+                <text
+                    x="115"
+                    y="250"
+                    fill="#E5A64B"
+                    font-size="14">
+                    Shock wave source
+                </text>
+
+
+                <!-- =================================================
+                     FOCUS 2
+                ================================================= -->
+
+                <circle
+                    cx="540"
+                    cy="190"
+                    r="9"
+                    fill="#E5A64B"/>
+
+                <text
+                    x="555"
+                    y="220"
+                    fill="white"
+                    font-size="17">
+                    F₂
+                </text>
+
+                <text
+                    x="475"
+                    y="250"
+                    fill="#83C6C2"
+                    font-size="14">
+                    Target focus
+                </text>
+
+
+                <!-- =================================================
+                     REFLECTION POINT
+                ================================================= -->
+
+                <circle
+                    cx="380"
+                    cy="45"
+                    r="7"
+                    fill="#E5A64B"/>
+
+                <text
+                    x="392"
+                    y="43"
+                    fill="white"
+                    font-size="14">
+                    P
+                </text>
+
+
+                <!-- =================================================
+                     INCOMING WAVE
+                ================================================= -->
+
+                <line
+                    x1="220"
+                    y1="190"
+                    x2="380"
+                    y2="45"
+                    stroke="#E5A64B"
+                    stroke-width="3"
+                    stroke-dasharray="7 5"
+                    marker-end="url(#goldArrow)"/>
+
+
+                <!-- =================================================
+                     REFLECTED WAVE
+                ================================================= -->
+
+                <line
+                    x1="380"
+                    y1="45"
+                    x2="540"
+                    y2="190"
+                    stroke="#83C6C2"
+                    stroke-width="3"
+                    stroke-dasharray="7 5"
+                    marker-end="url(#tealArrow)"/>
+
+
+                <!-- TARGET REGION -->
+
+                <circle
+                    cx="540"
+                    cy="190"
+                    r="25"
+                    fill="none"
+                    stroke="#83C6C2"
+                    stroke-width="1.5"
+                    opacity=".5"/>
+
+
+                <!-- LABEL -->
+
+                <text
+                    x="380"
+                    y="350"
+                    text-anchor="middle"
+                    fill="#D5DFE7"
+                    font-size="15">
+
+                    Simplified geometry of an ellipsoidal reflector
+
+                </text>
+
+            </svg>
+
+
+            <div class="diagram-caption">
+
+                Conceptual diagram only — actual ESWL equipment,
+                reflector shapes and energy paths vary between systems.
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             ESWL STEPS
+        ===================================================== -->
+
+        <div class="app-section-heading">
+
+            <div class="eyebrow">
+                THE PROCEDURE
+            </div>
+
+            <h2>
+                Understanding the process step by step
+            </h2>
+
+        </div>
+
+
+        <div class="eswl-steps">
+
+            <div class="eswl-step">
+
+                <div class="number">
+                    STEP 01
+                </div>
+
+                <h3>
+                    Generating shock waves
+                </h3>
+
+                <p>
+                    A shock wave generator produces acoustic
+                    shock waves outside the body. These waves
+                    carry energy that can be directed towards
+                    a selected target region.
                 </p>
 
             </div>
 
 
-            <div class="math-dark-card">
+            <div class="eswl-step">
 
-                <h3>4. Law of reflection</h3>
-
-                <p>
-                    When a wave reflects from a surface, its
-                    angle of incidence equals its angle of
-                    reflection, measured from the normal.
-                </p>
-
-                <div class="dark-formula">
-                    θᵢ = θᵣ
+                <div class="number">
+                    STEP 02
                 </div>
 
+                <h3>
+                    Using the first focus
+                </h3>
+
                 <p>
-                    For an ideal elliptical reflector, the
-                    normal at the reflection point has the
-                    special direction needed to direct a ray
-                    from one focus towards the other.
+                    In an ellipsoidal reflector system, the
+                    shock wave source is positioned near one
+                    focus, F₁, of the elliptical geometry.
                 </p>
 
             </div>
 
 
-            <div class="math-dark-card">
+            <div class="eswl-step">
 
-                <h3>5. A worked mathematical example</h3>
-
-                <p>
-                    Consider an idealised ellipse with:
-                </p>
-
-                <div class="dark-formula">
-                    a = 5 units &nbsp;&nbsp; b = 3 units
+                <div class="number">
+                    STEP 03
                 </div>
 
-                <p>
-                    First, calculate the distance from the
-                    centre to either focus.
-                </p>
-
-                <div class="dark-formula">
-                    c² = a² − b²
-                    <br>
-                    c² = 5² − 3²
-                    <br>
-                    c² = 25 − 9
-                    <br>
-                    c² = 16
-                    <br>
-                    c = 4
-                </div>
+                <h3>
+                    Reflecting the waves
+                </h3>
 
                 <p>
-                    Therefore, the two foci are:
-                </p>
-
-                <div class="dark-formula">
-                    F₁ = (−4, 0)
-                    <br>
-                    F₂ = (4, 0)
-                </div>
-
-                <p>
-                    The equation of the ellipse is:
-                </p>
-
-                <div class="dark-formula">
-                    x²/25 + y²/9 = 1
-                </div>
-
-                <p>
-                    The sum of the distances from any point on
-                    this ellipse to its two foci is:
-                </p>
-
-                <div class="dark-formula">
-                    PF₁ + PF₂ = 2a = 10 units
-                </div>
-
-                <p>
-                    This example demonstrates how the foci and
-                    the shape of an ellipse can be determined
-                    mathematically.
+                    The ellipsoidal reflector uses the
+                    reflective property of an ellipse to
+                    direct the waves towards the second
+                    focal region, F₂.
                 </p>
 
             </div>
 
 
-            <div class="math-dark-card">
+            <div class="eswl-step">
 
-                <h3>6. The tangent equation at a reflection point</h3>
-
-                <p>
-                    If P(x₁, y₁) lies on the ellipse, the tangent
-                    at P is:
-                </p>
-
-                <div class="dark-formula">
-                    xx₁/a² + yy₁/b² = 1
+                <div class="number">
+                    STEP 04
                 </div>
 
+                <h3>
+                    Concentrating energy near the target
+                </h3>
+
                 <p>
-                    A normal direction at P is given by:
+                    The target, such as a kidney stone,
+                    is positioned near the second focal
+                    region. The concentrated shock wave
+                    energy can help fragment the stone
+                    into smaller pieces.
                 </p>
 
-                <div class="dark-formula">
-                    n = (x₁/a², y₁/b²)
+            </div>
+
+        </div>
+
+
+        <div class="eswl-note">
+
+            <strong>Important scientific note:</strong>
+
+            Not every ESWL machine uses an ellipsoidal reflector.
+            Different machines use different methods of generating
+            and focusing shock waves. The ellipse is an important
+            example of how geometry can be applied in certain
+            medical systems. The diagram on this page illustrates
+            the idealised geometric principle, not a complete
+            medical device design.
+
+        </div>
+
+
+        <!-- =====================================================
+             ESWL MATHEMATICS
+        ===================================================== -->
+
+        <div class="app-section-heading" style="margin-top:70px;">
+
+            <div class="eyebrow">
+                04 — THE MATHEMATICS OF ESWL
+            </div>
+
+            <h2>
+                Where do the equations come in?
+            </h2>
+
+            <p>
+                The same equations used to study ellipses in
+                coordinate geometry can describe the idealised
+                reflector and the positions of its two foci.
+            </p>
+
+        </div>
+
+
+        <div class="math-dark-card">
+
+            <h3>
+                1. Equation of the elliptical reflector
+            </h3>
+
+            <p>
+                Suppose the reflector is modelled as an ellipse
+                centred at the origin, with its major axis
+                along the x-axis.
+            </p>
+
+            <div class="dark-formula">
+                x²/a² + y²/b² = 1
+            </div>
+
+            <p>
+                Here, a is the semi-major axis and b is the
+                semi-minor axis. The equation describes the
+                idealised elliptical shape.
+            </p>
+
+        </div>
+
+
+        <div class="math-dark-card">
+
+            <h3>
+                2. Finding the two focal points
+            </h3>
+
+            <p>
+                The distance between the centre and either
+                focus is calculated using the relationship:
+            </p>
+
+            <div class="dark-formula">
+                c² = a² − b²
+            </div>
+
+            <p>
+                The two foci are therefore located at:
+            </p>
+
+            <div class="dark-formula">
+                F₁ = (−c, 0)
+                &nbsp;&nbsp;&nbsp;
+                F₂ = (c, 0)
+            </div>
+
+            <p>
+                In the idealised ESWL model, the source is
+                associated with one focal position and the
+                target with the other.
+            </p>
+
+        </div>
+
+
+        <div class="math-dark-card">
+
+            <h3>
+                3. Constant sum of focal distances
+            </h3>
+
+            <p>
+                Every point P on the elliptical reflector
+                satisfies the constant-sum property:
+            </p>
+
+            <div class="dark-formula">
+                PF₁ + PF₂ = 2a
+            </div>
+
+            <p>
+                This property is what gives the ellipse
+                its distinctive relationship between
+                the two foci.
+            </p>
+
+        </div>
+
+
+        <div class="math-dark-card">
+
+            <h3>
+                4. Law of reflection
+            </h3>
+
+            <p>
+                When a wave reflects from a surface, its
+                angle of incidence equals its angle of
+                reflection, measured from the normal.
+            </p>
+
+            <div class="dark-formula">
+                θᵢ = θᵣ
+            </div>
+
+            <p>
+                For an ideal elliptical reflector, the
+                normal at the reflection point has the
+                special direction needed to direct a ray
+                from one focus towards the other.
+            </p>
+
+        </div>
+
+
+        <div class="math-dark-card">
+
+            <h3>
+                5. A worked mathematical example
+            </h3>
+
+            <p>
+                Consider an idealised ellipse with:
+            </p>
+
+            <div class="dark-formula">
+                a = 5 units
+                &nbsp;&nbsp;
+                b = 3 units
+            </div>
+
+            <p>
+                First, calculate the distance from the
+                centre to either focus.
+            </p>
+
+            <div class="dark-formula">
+                c² = a² − b²
+                <br>
+                c² = 5² − 3²
+                <br>
+                c² = 25 − 9
+                <br>
+                c² = 16
+                <br>
+                c = 4
+            </div>
+
+            <p>
+                Therefore, the two foci are:
+            </p>
+
+            <div class="dark-formula">
+                F₁ = (−4, 0)
+                <br>
+                F₂ = (4, 0)
+            </div>
+
+            <p>
+                The equation of the ellipse is:
+            </p>
+
+            <div class="dark-formula">
+                x²/25 + y²/9 = 1
+            </div>
+
+            <p>
+                The sum of the distances from any point on
+                this ellipse to its two foci is:
+            </p>
+
+            <div class="dark-formula">
+                PF₁ + PF₂ = 2a = 10 units
+            </div>
+
+            <p>
+                This example demonstrates how the foci and
+                the shape of an ellipse can be determined
+                mathematically.
+            </p>
+
+        </div>
+
+
+        <div class="math-dark-card">
+
+            <h3>
+                6. The tangent equation at a reflection point
+            </h3>
+
+            <p>
+                If P(x₁, y₁) lies on the ellipse, the tangent
+                at P is:
+            </p>
+
+            <div class="dark-formula">
+                xx₁/a² + yy₁/b² = 1
+            </div>
+
+            <p>
+                A normal direction at P is given by:
+            </p>
+
+            <div class="dark-formula">
+                n = (x₁/a², y₁/b²)
+            </div>
+
+            <p>
+                The normal is perpendicular to the tangent.
+                It provides the reference direction for
+                measuring the incident and reflected angles.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     OTHER CONIC APPLICATIONS
+========================================================= -->
+
+<section class="app-section">
+
+    <div class="app-container">
+
+        <div class="app-section-heading">
+
+            <div class="eyebrow">
+                05 — BEYOND THE ELLIPSE
+            </div>
+
+            <h2>
+                Where else do we find conic sections?
+            </h2>
+
+            <p>
+                Ellipses are not the only conics with useful
+                applications. Each of the four curves has
+                mathematical properties that make it useful
+                in different fields.
+            </p>
+
+        </div>
+
+
+        <div class="other-apps">
+
+
+            <!-- CIRCLE -->
+
+            <div class="other-card">
+
+                <div class="conic-symbol">
+                    ○
                 </div>
 
+                <h3>
+                    Circle
+                </h3>
+
                 <p>
-                    The normal is perpendicular to the tangent.
-                    It provides the reference direction for
-                    measuring the incident and reflected angles.
+                    A circle is formed by all points in a plane
+                    that are at a fixed distance from a centre.
+                    Its constant radius makes it useful in
+                    rotating systems and circular structures.
                 </p>
+
+                <p>
+                    <strong>Real-life applications:</strong>
+                    Wheels, gears, clock faces, circular tracks
+                    and rotating machinery.
+                </p>
+
+                <div class="app-formula">
+                    (x − h)² + (y − k)² = r²
+
+                    <small>
+                        Equation of a circle with centre (h, k)
+                        and radius r.
+                    </small>
+                </div>
+
+                <span class="application-tag">
+                    ENGINEERING & DESIGN
+                </span>
+
+            </div>
+
+
+            <!-- PARABOLA -->
+
+            <div class="other-card">
+
+                <div class="conic-symbol">
+                    ∪
+                </div>
+
+                <h3>
+                    Parabola
+                </h3>
+
+                <p>
+                    A parabola has a focus and a directrix.
+                    Its reflective property allows rays
+                    travelling parallel to its axis to
+                    reflect through its focus.
+                </p>
+
+                <p>
+                    <strong>Real-life applications:</strong>
+                    Reflector antennas, satellite dishes,
+                    headlights and some solar concentrators.
+                </p>
+
+                <div class="app-formula">
+                    y² = 4ax
+
+                    <small>
+                        Standard equation of a parabola
+                        opening towards the positive x-axis.
+                    </small>
+                </div>
+
+                <span class="application-tag">
+                    COMMUNICATION & OPTICS
+                </span>
+
+            </div>
+
+
+            <!-- HYPERBOLA -->
+
+            <div class="other-card">
+
+                <div class="conic-symbol">
+                    )(
+                </div>
+
+                <h3>
+                    Hyperbola
+                </h3>
+
+                <p>
+                    A hyperbola consists of two separate
+                    branches. The difference between the
+                    distances from any point on the curve
+                    to its two foci is constant.
+                </p>
+
+                <p>
+                    <strong>Real-life applications:</strong>
+                    Certain navigation and location systems,
+                    telescope designs and cooling tower profiles.
+                </p>
+
+                <div class="app-formula">
+                    x²/a² − y²/b² = 1
+
+                    <small>
+                        Standard equation of a horizontal
+                        hyperbola centred at the origin.
+                    </small>
+                </div>
+
+                <span class="application-tag">
+                    NAVIGATION & STRUCTURES
+                </span>
+
+            </div>
+
+
+            <!-- ELLIPSE -->
+
+            <div class="other-card">
+
+                <div class="conic-symbol">
+                    ⬭
+                </div>
+
+                <h3>
+                    Ellipse
+                </h3>
+
+                <p>
+                    An ellipse has two foci and a constant
+                    sum of distances from any point on the
+                    curve to those foci. Its reflective
+                    property can be used to focus waves.
+                </p>
+
+                <p>
+                    <strong>Real-life applications:</strong>
+                    Planetary orbits, whispering galleries
+                    and certain ESWL reflector systems.
+                </p>
+
+                <div class="app-formula">
+                    x²/a² + y²/b² = 1
+
+                    <small>
+                        Standard equation of an ellipse
+                        with its major axis along the x-axis.
+                    </small>
+                </div>
+
+                <span class="application-tag">
+                    ASTRONOMY & MEDICINE
+                </span>
 
             </div>
 
 
         </div>
 
-    </section>
+    </div>
+
+</section>
 
 
-    <!-- ==================================
-         OTHER CONIC APPLICATIONS
-    ================================== -->
+<!-- =========================================================
+     FOOTER
+========================================================= -->
 
-    <section class="app-section">
+<footer class="app-footer">
 
-        <div class="app-container">
+    <strong>
+        CONIC QUEST.
+    </strong>
 
-            <div class="app-section-heading">
+    <p>
+        Discover the mathematics behind the world around us.
+    </p>
 
-                <div class="eyebrow">05 — BEYOND THE ELLIPSE</div>
+    <p>
+        Every curve has a story.
+    </p>
 
-                <h2>Where else do we find conic sections?</h2>
-
-                <p>
-                    Ellipses are not the only conics with useful
-                    applications. Each of the four curves has
-                    mathematical properties that make it useful
-                    in different fields.
-                </p>
-
-            </div>
-
-
-            <div class="other-apps">
-
-
-                <!-- CIRCLE -->
-
-                <div class="other-card">
-
-                    <div class="conic-symbol">○</div>
-
-                    <h3>Circle</h3>
-
-                    <p>
-                        A circle is formed by all points in a plane
-                        that are at a fixed distance from a centre.
-                        Its constant radius makes it useful in
-                        rotating systems and circular structures.
-                    </p>
-
-                    <p>
-                        <strong>Real-life applications:</strong>
-                        Wheels, gears, clock faces, circular tracks
-                        and rotating machinery.
-                    </p>
-
-                    <div class="app-formula">
-                        (x − h)² + (y − k)² = r²
-                        <small>
-                            Equation of a circle with centre (h, k)
-                            and radius r.
-                        </small>
-                    </div>
-
-                    <span class="application-tag">ENGINEERING & DESIGN</span>
-
-                </div>
-
-
-                <!-- PARABOLA -->
-
-                <div class="other-card">
-
-                    <div class="conic-symbol">∪</div>
-
-                    <h3>Parabola</h3>
-
-                    <p>
-                        A parabola has a focus and a directrix.
-                        Its reflective property allows rays
-                        travelling parallel to its axis to
-                        reflect through its focus.
-                    </p>
-
-                    <p>
-                        <strong>Real-life applications:</strong>
-                        Reflector antennas, satellite dishes,
-                        headlights and some solar concentrators.
-                    </p>
-
-                    <div class="app-formula">
-                        y² = 4ax
-                        <small>
-                            Standard equation of a parabola
-                            opening towards the positive x-axis.
-                        </small>
-                    </div>
-
-                    <span class="application-tag">COMMUNICATION & OPTICS</span>
-
-                </div>
-
-
-                <!-- HYPERBOLA -->
-
-                <div class="other-card">
-
-                    <div class="conic-symbol">)(</div>
-
-                    <h3>Hyperbola</h3>
-
-                    <p>
-                        A hyperbola consists of two separate
-                        branches. The difference between the
-                        distances from any point on the curve
-                        to its two foci is constant.
-                    </p>
-
-                    <p>
-                        <strong>Real-life applications:</strong>
-                        Certain navigation and location systems,
-                        telescope designs and cooling tower profiles.
-                    </p>
-
-                    <div class="app-formula">
-                        x²/a² − y²/b² = 1
-                        <small>
-                            Standard equation of a horizontal
-                            hyperbola centred at the origin.
-                        </small>
-                    </div>
-
-                    <span class="application-tag">NAVIGATION & STRUCTURES</span>
-
-                </div>
-
-
-                <!-- ELLIPSE -->
-
-                <div class="other-card">
-
-                    <div class="conic-symbol">⬭</div>
-
-                    <h3>Ellipse</h3>
-
-                    <p>
-                        An ellipse has two foci and a constant
-                        sum of distances from any point on the
-                        curve to those foci. Its reflective
-                        property can be used to focus waves.
-                    </p>
-
-                    <p>
-                        <strong>Real-life applications:</strong>
-                        Planetary orbits, whispering galleries
-                        and certain ESWL reflector systems.
-                    </p>
-
-                    <div class="app-formula">
-                        x²/a² + y²/b² = 1
-                        <small>
-                            Standard equation of an ellipse
-                            with its major axis along the x-axis.
-                        </small>
-                    </div>
-
-                    <span class="application-tag">ASTRONOMY & MEDICINE</span>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ==================================
-         FOOTER
-    ================================== -->
-
-    <footer class="app-footer">
-
-        <strong>CONIC QUEST.</strong>
-
-        <p>
-            Discover the mathematics behind the world around us.
-        </p>
-
-        <p>
-            Every curve has a story.
-        </p>
-
-    </footer>
+</footer>
 
 
 </body>
