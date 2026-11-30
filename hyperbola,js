@@ -1,10 +1,11 @@
-
 /* =====================================
    CONIC QUEST - HYPERBOLA PAGE
 ===================================== */
 
 
-/* 1. HYPERBOLA PARTS */
+/* =====================================
+   1. HYPERBOLA PARTS
+===================================== */
 
 const hyperbolaDescriptions = {
 
@@ -35,7 +36,7 @@ const hyperbolaDescriptions = {
     vertices: {
         title: "Vertices",
         description:
-            "The points where the two branches are closest to the centre. For a horizontal hyperbola they are (−a, 0) and (a, 0)."
+            "The points where the two branches are closest to the centre. Their position depends on whether the hyperbola is horizontal or vertical."
     },
 
     asymptotes: {
@@ -66,59 +67,193 @@ hyperbolaButtons.forEach(button => {
 
         button.classList.add("active");
 
-        document.getElementById(
+        const descriptionBox = document.getElementById(
             "hyperbola-part-description"
-        ).innerHTML = `
-            <h3>${information.title}</h3>
-            <p>${information.description}</p>
-        `;
+        );
+
+        if (descriptionBox) {
+
+            descriptionBox.innerHTML = `
+                <h3>${information.title}</h3>
+                <p>${information.description}</p>
+            `;
+
+        }
 
     });
 
 });
 
 
-/* 2. INTERACTIVE HYPERBOLA EXPLORER */
+/* =====================================
+   2. GET INTERACTIVE ELEMENTS
+===================================== */
 
 const canvas = document.getElementById("hyperbola-canvas");
-const ctx = canvas.getContext("2d");
 
 const inputA = document.getElementById("hyperbola-a");
 const inputB = document.getElementById("hyperbola-b");
 
+const orientationInput = document.getElementById(
+    "hyperbola-orientation"
+);
+
+
+/* =====================================
+   3. UPDATE HYPERBOLA
+===================================== */
 
 function updateHyperbola() {
+
+    if (!canvas || !inputA || !inputB) {
+        console.error("Hyperbola interactive elements not found.");
+        return;
+    }
 
     const a = Number(inputA.value);
     const b = Number(inputB.value);
 
-    const c = Math.sqrt(a * a + b * b);
+    const orientation = orientationInput
+        ? orientationInput.value
+        : "horizontal";
+
+    // Hyperbola relationship:
+    // c² = a² + b²
+
+    const c = Math.sqrt(
+        a * a + b * b
+    );
+
     const eccentricity = c / a;
 
-    document.getElementById("hyperbola-a-value").textContent = a;
-    document.getElementById("hyperbola-b-value").textContent = b;
 
-    document.getElementById(
-        "hyperbola-equation"
-    ).textContent =
+    /* ---------------------------------
+       UPDATE SLIDER VALUES
+    --------------------------------- */
+
+    const aValue = document.getElementById(
+        "hyperbola-a-value"
+    );
+
+    const bValue = document.getElementById(
+        "hyperbola-b-value"
+    );
+
+    if (aValue) {
+        aValue.textContent = a;
+    }
+
+    if (bValue) {
+        bValue.textContent = b;
+    }
+
+
+    /* ---------------------------------
+       UPDATE EQUATIONS
+    --------------------------------- */
+
+    const horizontalEquation =
+        document.getElementById(
+            "hyperbola-horizontal-equation"
+        );
+
+    const verticalEquation =
+        document.getElementById(
+            "hyperbola-vertical-equation"
+        );
+
+    const activeEquation =
+        document.getElementById(
+            "hyperbola-equation"
+        );
+
+
+    const horizontalText =
         `x²/${a * a} − y²/${b * b} = 1`;
 
-    document.getElementById(
-        "hyperbola-c"
-    ).textContent = c.toFixed(2);
+    const verticalText =
+        `y²/${a * a} − x²/${b * b} = 1`;
 
-    document.getElementById(
-        "hyperbola-e"
-    ).textContent = eccentricity.toFixed(2);
 
-    drawHyperbola(a, b, c);
+    if (horizontalEquation) {
+        horizontalEquation.textContent =
+            horizontalText;
+    }
+
+    if (verticalEquation) {
+        verticalEquation.textContent =
+            verticalText;
+    }
+
+
+    // The equation displayed as the main
+    // interactive equation changes with orientation.
+
+    if (activeEquation) {
+
+        if (orientation === "vertical") {
+            activeEquation.textContent =
+                verticalText;
+        } else {
+            activeEquation.textContent =
+                horizontalText;
+        }
+
+    }
+
+
+    /* ---------------------------------
+       UPDATE c AND e
+    --------------------------------- */
+
+    const cElement =
+        document.getElementById("hyperbola-c");
+
+    const eElement =
+        document.getElementById("hyperbola-e");
+
+    if (cElement) {
+        cElement.textContent =
+            c.toFixed(2);
+    }
+
+    if (eElement) {
+        eElement.textContent =
+            eccentricity.toFixed(2);
+    }
+
+
+    /* ---------------------------------
+       DRAW GRAPH
+    --------------------------------- */
+
+    drawHyperbola(
+        a,
+        b,
+        c,
+        orientation
+    );
 
 }
 
 
-/* 3. DRAW HYPERBOLA */
+/* =====================================
+   4. DRAW HYPERBOLA
+===================================== */
 
-function drawHyperbola(a, b, c) {
+function drawHyperbola(
+    a,
+    b,
+    c,
+    orientation
+) {
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
 
     const width = canvas.width;
     const height = canvas.height;
@@ -126,184 +261,889 @@ function drawHyperbola(a, b, c) {
     const centerX = width / 2;
     const centerY = height / 2;
 
-    const scale = 22;
 
-    ctx.clearRect(0, 0, width, height);
+    /* ---------------------------------
+       CLEAR CANVAS
+    --------------------------------- */
 
-    // Grid
+    ctx.clearRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+
+    /* ---------------------------------
+       DYNAMIC SCALE
+       
+       This prevents the graph from
+       disappearing when a/b become large.
+    --------------------------------- */
+
+    const maxValue = Math.max(
+        a,
+        b,
+        c
+    );
+
+    const graphRange =
+        Math.max(
+            8,
+            maxValue + 2
+        );
+
+    const scale = Math.min(
+        width,
+        height
+    ) / (2 * graphRange);
+
+
+    /* =================================
+       GRID
+    ================================= */
 
     ctx.strokeStyle = "#D9E1E4";
     ctx.lineWidth = 1;
 
-    for (let x = 0; x <= width; x += 44) {
+    const gridSpacing =
+        Math.max(
+            scale,
+            25
+        );
+
+    for (
+        let x = centerX % gridSpacing;
+        x <= width;
+        x += gridSpacing
+    ) {
 
         ctx.beginPath();
+
         ctx.moveTo(x, 0);
         ctx.lineTo(x, height);
+
         ctx.stroke();
 
     }
 
-    for (let y = 0; y <= height; y += 44) {
+    for (
+        let y = centerY % gridSpacing;
+        y <= height;
+        y += gridSpacing
+    ) {
 
         ctx.beginPath();
+
         ctx.moveTo(0, y);
         ctx.lineTo(width, y);
+
         ctx.stroke();
 
     }
 
-    // Coordinate axes
+
+    /* =================================
+       COORDINATE AXES
+    ================================= */
 
     ctx.strokeStyle = "#172C46";
     ctx.lineWidth = 2;
 
+    // x-axis
+
     ctx.beginPath();
+
     ctx.moveTo(0, centerY);
     ctx.lineTo(width, centerY);
+
     ctx.stroke();
+
+
+    // y-axis
 
     ctx.beginPath();
+
     ctx.moveTo(centerX, 0);
     ctx.lineTo(centerX, height);
+
     ctx.stroke();
 
-    // Asymptotes
 
-    const slope = b / a;
+    /* =================================
+       ASYMPTOTES
+    ================================= */
 
     ctx.strokeStyle = "#E5A64B";
     ctx.lineWidth = 2;
-    ctx.setLineDash([6, 5]);
 
-    ctx.beginPath();
-    ctx.moveTo(0, centerY + centerX * slope);
-    ctx.lineTo(width, centerY - (width - centerX) * slope);
-    ctx.stroke();
+    ctx.setLineDash([
+        7,
+        6
+    ]);
 
-    ctx.beginPath();
-    ctx.moveTo(0, centerY - centerX * slope);
-    ctx.lineTo(width, centerY + (width - centerX) * slope);
-    ctx.stroke();
+
+    if (orientation === "horizontal") {
+
+        /*
+           x²/a² − y²/b² = 1
+
+           Asymptotes:
+
+           y = ±(b/a)x
+        */
+
+        const slope = b / a;
+
+        drawLine(
+            -graphRange,
+            -graphRange * slope,
+            graphRange,
+            graphRange * slope
+        );
+
+        drawLine(
+            -graphRange,
+            graphRange * slope,
+            graphRange,
+            -graphRange * slope
+        );
+
+    } else {
+
+        /*
+           y²/a² − x²/b² = 1
+
+           Asymptotes:
+
+           y = ±(a/b)x
+        */
+
+        const slope = a / b;
+
+        drawLine(
+            -graphRange,
+            -graphRange * slope,
+            graphRange,
+            graphRange * slope
+        );
+
+        drawLine(
+            -graphRange,
+            graphRange * slope,
+            graphRange,
+            -graphRange * slope
+        );
+
+    }
 
     ctx.setLineDash([]);
 
-    // Draw branches using the hyperbola equation
+
+    /* =================================
+       HYPERBOLA BRANCHES
+    ================================= */
 
     ctx.strokeStyle = "#C97868";
     ctx.lineWidth = 4;
 
-    [-1, 1].forEach(direction => {
 
-        ctx.beginPath();
+    if (orientation === "horizontal") {
 
-        let started = false;
+        drawHorizontalHyperbola(
+            a,
+            b,
+            graphRange
+        );
 
-        for (let y = -height / 2; y <= height / 2; y += 1) {
+    } else {
 
-            const graphY = -y / scale;
+        drawVerticalHyperbola(
+            a,
+            b,
+            graphRange
+        );
 
-            const xValue = a * Math.sqrt(
-                1 + (graphY * graphY) / (b * b)
+    }
+
+
+    /* =================================
+       VERTICES
+    ================================= */
+
+    ctx.fillStyle = "#C97868";
+
+    if (orientation === "horizontal") {
+
+        drawPoint(
+            -a,
+            0,
+            5
+        );
+
+        drawPoint(
+            a,
+            0,
+            5
+        );
+
+    } else {
+
+        drawPoint(
+            0,
+            -a,
+            5
+        );
+
+        drawPoint(
+            0,
+            a,
+            5
+        );
+
+    }
+
+
+    /* =================================
+       FOCI
+    ================================= */
+
+    ctx.fillStyle = "#398C91";
+
+    if (orientation === "horizontal") {
+
+        drawPoint(
+            -c,
+            0,
+            5
+        );
+
+        drawPoint(
+            c,
+            0,
+            5
+        );
+
+        drawLabel(
+            -c,
+            0,
+            "F1"
+        );
+
+        drawLabel(
+            c,
+            0,
+            "F2"
+        );
+
+    } else {
+
+        drawPoint(
+            0,
+            -c,
+            5
+        );
+
+        drawPoint(
+            0,
+            c,
+            5
+        );
+
+        drawLabel(
+            0,
+            -c,
+            "F1"
+        );
+
+        drawLabel(
+            0,
+            c,
+            "F2"
+        );
+
+    }
+
+
+    /* =================================
+       CENTRE
+    ================================= */
+
+    ctx.fillStyle = "#172C46";
+
+    drawPoint(
+        0,
+        0,
+        4
+    );
+
+}
+
+
+/* =====================================
+   5. DRAW HORIZONTAL HYPERBOLA
+===================================== */
+
+function drawHorizontalHyperbola(
+    a,
+    b,
+    graphRange
+) {
+
+    const ctx = canvas.getContext("2d");
+
+    /*
+       x²/a² − y²/b² = 1
+
+       Rearranged:
+
+       y = ±b√(x²/a² − 1)
+    */
+
+    const step = 0.02;
+
+
+    // Right branch
+
+    drawCurve(
+        x => {
+
+            if (x < a) {
+                return null;
+            }
+
+            return b * Math.sqrt(
+                (x * x) / (a * a) - 1
             );
 
-            const graphX = direction * xValue;
+        },
+        a,
+        graphRange,
+        step
+    );
 
-            const pixelX = centerX + graphX * scale;
-            const pixelY = centerY + y;
 
-            if (pixelX < 0 || pixelX > width) {
-                started = false;
-                continue;
+    drawCurve(
+        x => {
+
+            if (x < a) {
+                return null;
             }
 
-            if (!started) {
-                ctx.moveTo(pixelX, pixelY);
-                started = true;
-            } else {
-                ctx.lineTo(pixelX, pixelY);
+            return -b * Math.sqrt(
+                (x * x) / (a * a) - 1
+            );
+
+        },
+        a,
+        graphRange,
+        step
+    );
+
+
+    // Left branch
+
+    drawCurve(
+        x => {
+
+            if (x < a) {
+                return null;
             }
+
+            return b * Math.sqrt(
+                (x * x) / (a * a) - 1
+            );
+
+        },
+        -graphRange,
+        -a,
+        step
+    );
+
+
+    drawCurve(
+        x => {
+
+            if (x < a) {
+                return null;
+            }
+
+            return -b * Math.sqrt(
+                (x * x) / (a * a) - 1
+            );
+
+        },
+        -graphRange,
+        -a,
+        step
+    );
+
+}
+
+
+/* =====================================
+   6. DRAW VERTICAL HYPERBOLA
+===================================== */
+
+function drawVerticalHyperbola(
+    a,
+    b,
+    graphRange
+) {
+
+    const ctx = canvas.getContext("2d");
+
+    /*
+       y²/a² − x²/b² = 1
+
+       Rearranged:
+
+       x = ±b√(y²/a² − 1)
+    */
+
+
+    const step = 0.02;
+
+
+    // Upper right
+
+    drawVerticalCurve(
+        y => {
+
+            if (y < a) {
+                return null;
+            }
+
+            return b * Math.sqrt(
+                (y * y) / (a * a) - 1
+            );
+
+        },
+        a,
+        graphRange,
+        step
+    );
+
+
+    // Upper left
+
+    drawVerticalCurve(
+        y => {
+
+            if (y < a) {
+                return null;
+            }
+
+            return -b * Math.sqrt(
+                (y * y) / (a * a) - 1
+            );
+
+        },
+        a,
+        graphRange,
+        step
+    );
+
+
+    // Lower right
+
+    drawVerticalCurve(
+        y => {
+
+            if (y < a) {
+                return null;
+            }
+
+            return b * Math.sqrt(
+                (y * y) / (a * a) - 1
+            );
+
+        },
+        -graphRange,
+        -a,
+        step
+    );
+
+
+    // Lower left
+
+    drawVerticalCurve(
+        y => {
+
+            if (y < a) {
+                return null;
+            }
+
+            return -b * Math.sqrt(
+                (y * y) / (a * a) - 1
+            );
+
+        },
+        -graphRange,
+        -a,
+        step
+    );
+
+}
+
+
+/* =====================================
+   7. DRAW CURVE
+===================================== */
+
+function drawCurve(
+    equation,
+    start,
+    end,
+    step
+) {
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.beginPath();
+
+    let firstPoint = true;
+
+    const direction =
+        start <= end
+            ? 1
+            : -1;
+
+
+    for (
+        let x = start;
+
+        direction === 1
+            ? x <= end
+            : x >= end;
+
+        x += step * direction
+    ) {
+
+        const y = equation(x);
+
+        if (y === null || !Number.isFinite(y)) {
+            firstPoint = true;
+            continue;
+        }
+
+
+        const pixelX =
+            canvas.width / 2 +
+            x * getScale();
+
+        const pixelY =
+            canvas.height / 2 -
+            y * getScale();
+
+
+        if (
+            pixelX < -10 ||
+            pixelX > canvas.width + 10 ||
+            pixelY < -10 ||
+            pixelY > canvas.height + 10
+        ) {
+
+            firstPoint = true;
+            continue;
 
         }
 
-        ctx.stroke();
 
-    });
+        if (firstPoint) {
 
-    // Foci
-
-    const focusDistance = c * scale;
-
-    [centerX - focusDistance, centerX + focusDistance]
-        .forEach((focusX, index) => {
-
-            ctx.beginPath();
-
-            ctx.arc(
-                focusX,
-                centerY,
-                5,
-                0,
-                Math.PI * 2
+            ctx.moveTo(
+                pixelX,
+                pixelY
             );
 
-            ctx.fillStyle = "#398C91";
-            ctx.fill();
+            firstPoint = false;
 
-            ctx.fillStyle = "#172C46";
-            ctx.font = "14px Arial";
+        } else {
 
-            ctx.fillText(
-                index === 0 ? "F1" : "F2",
-                focusX - 10,
-                centerY - 12
+            ctx.lineTo(
+                pixelX,
+                pixelY
             );
 
-        });
+        }
 
-    // Vertices
+    }
 
-    [-a, a].forEach(vertex => {
+    ctx.stroke();
 
-        ctx.beginPath();
+}
 
-        ctx.arc(
-            centerX + vertex * scale,
-            centerY,
-            5,
-            0,
-            Math.PI * 2
+
+/* =====================================
+   8. DRAW VERTICAL CURVE
+===================================== */
+
+function drawVerticalCurve(
+    equation,
+    start,
+    end,
+    step
+) {
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.beginPath();
+
+    let firstPoint = true;
+
+    const direction =
+        start <= end
+            ? 1
+            : -1;
+
+
+    for (
+        let y = start;
+
+        direction === 1
+            ? y <= end
+            : y >= end;
+
+        y += step * direction
+    ) {
+
+        const x = equation(y);
+
+        if (x === null || !Number.isFinite(x)) {
+            firstPoint = true;
+            continue;
+        }
+
+
+        const pixelX =
+            canvas.width / 2 +
+            x * getScale();
+
+        const pixelY =
+            canvas.height / 2 -
+            y * getScale();
+
+
+        if (
+            pixelX < -10 ||
+            pixelX > canvas.width + 10 ||
+            pixelY < -10 ||
+            pixelY > canvas.height + 10
+        ) {
+
+            firstPoint = true;
+            continue;
+
+        }
+
+
+        if (firstPoint) {
+
+            ctx.moveTo(
+                pixelX,
+                pixelY
+            );
+
+            firstPoint = false;
+
+        } else {
+
+            ctx.lineTo(
+                pixelX,
+                pixelY
+            );
+
+        }
+
+    }
+
+    ctx.stroke();
+
+}
+
+
+/* =====================================
+   9. GRAPH SCALE
+===================================== */
+
+function getScale() {
+
+    const a =
+        Number(inputA.value);
+
+    const b =
+        Number(inputB.value);
+
+    const c =
+        Math.sqrt(
+            a * a +
+            b * b
         );
 
-        ctx.fillStyle = "#C97868";
-        ctx.fill();
+    const graphRange =
+        Math.max(
+            8,
+            a + 2,
+            b + 2,
+            c + 2
+        );
 
-    });
+    return Math.min(
+        canvas.width,
+        canvas.height
+    ) / (2 * graphRange);
 
-    // Centre
+}
+
+
+/* =====================================
+   10. DRAW POINT
+===================================== */
+
+function drawPoint(
+    x,
+    y,
+    radius
+) {
+
+    const ctx = canvas.getContext("2d");
+
+    const scale = getScale();
+
+    const pixelX =
+        canvas.width / 2 +
+        x * scale;
+
+    const pixelY =
+        canvas.height / 2 -
+        y * scale;
+
 
     ctx.beginPath();
 
     ctx.arc(
-        centerX,
-        centerY,
-        4,
+        pixelX,
+        pixelY,
+        radius,
         0,
         Math.PI * 2
     );
 
-    ctx.fillStyle = "#172C46";
     ctx.fill();
 
 }
 
 
-/* 4. SLIDER EVENTS */
+/* =====================================
+   11. DRAW LABEL
+===================================== */
 
-inputA.addEventListener("input", updateHyperbola);
-inputB.addEventListener("input", updateHyperbola);
+function drawLabel(
+    x,
+    y,
+    text
+) {
+
+    const ctx = canvas.getContext("2d");
+
+    const scale = getScale();
+
+    const pixelX =
+        canvas.width / 2 +
+        x * scale;
+
+    const pixelY =
+        canvas.height / 2 -
+        y * scale;
 
 
-/* 5. INITIALISE */
+    ctx.fillStyle = "#172C46";
+    ctx.font = "14px Arial";
+
+    ctx.fillText(
+        text,
+        pixelX + 8,
+        pixelY - 8
+    );
+
+}
+
+
+/* =====================================
+   12. DRAW LINE
+===================================== */
+
+function drawLine(
+    x1,
+    y1,
+    x2,
+    y2
+) {
+
+    const ctx = canvas.getContext("2d");
+
+    const scale = getScale();
+
+    const centerX =
+        canvas.width / 2;
+
+    const centerY =
+        canvas.height / 2;
+
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        centerX + x1 * scale,
+        centerY - y1 * scale
+    );
+
+    ctx.lineTo(
+        centerX + x2 * scale,
+        centerY - y2 * scale
+    );
+
+    ctx.stroke();
+
+}
+
+
+/* =====================================
+   13. SLIDER EVENTS
+===================================== */
+
+if (inputA) {
+    inputA.addEventListener(
+        "input",
+        updateHyperbola
+    );
+}
+
+if (inputB) {
+    inputB.addEventListener(
+        "input",
+        updateHyperbola
+    );
+}
+
+
+/* =====================================
+   14. ORIENTATION EVENT
+===================================== */
+
+if (orientationInput) {
+
+    orientationInput.addEventListener(
+        "change",
+        updateHyperbola
+    );
+
+}
+
+
+/* =====================================
+   15. INITIALISE
+===================================== */
 
 updateHyperbola();
