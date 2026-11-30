@@ -176,7 +176,7 @@ check: () => {
         instructions: [
             "Adjust a using the first slider.",
             "Adjust b using the second slider.",
-            "Observe the updated value of c.",
+            "Use the displayed formula to calculate c.",
             "Calculate c using c² = a² − b².",
             "Enter your answer to two decimal places."
         ],
@@ -827,13 +827,17 @@ function updateDesigner() {
     const a = Number(document.getElementById("designerA").value);
     const b = Number(document.getElementById("designerB").value);
 
+    // Update the slider readouts
     document.getElementById("aReadout").textContent = a;
     document.getElementById("bReadout").textContent = b;
 
-    const c = Math.sqrt(a*a - b*b);
+    // Calculate c internally for the ellipse/foci.
+    // DO NOT display the answer here.
+    const c = Math.sqrt(a * a - b * b);
 
+    // Keep the formula visible without revealing the numerical answer.
     document.getElementById("designerFormula").textContent =
-        `c = √(${a*a} − ${b*b}) = ${c.toFixed(2)}`;
+        "c² = a² − b²";
 
     const ellipse = document.getElementById("designerEllipse");
     const f1 = document.getElementById("designerF1");
@@ -841,16 +845,22 @@ function updateDesigner() {
 
     const scaleX = 17;
     const scaleY = 17;
-    const focalX = 250 + (c/a) * 135;
 
+    // Update ellipse dimensions
     ellipse.setAttribute("rx", a * scaleX);
     ellipse.setAttribute("ry", b * scaleY);
 
-    f1.setAttribute("cx", 250 - (c/a) * a * scaleX);
-    f2.setAttribute("cx", 250 + (c/a) * a * scaleX);
+    // Update focal positions
+    f1.setAttribute(
+        "cx",
+        250 - (c / a) * a * scaleX
+    );
+
+    f2.setAttribute(
+        "cx",
+        250 + (c / a) * a * scaleX
+    );
 }
-
-
 /* ==========================================
    MISSION 6 - FOCAL ALIGNMENT
 ========================================== */
