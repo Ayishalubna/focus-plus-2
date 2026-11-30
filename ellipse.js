@@ -68,12 +68,17 @@ ellipseButtons.forEach(button => {
 
         button.classList.add("active");
 
-        document.getElementById(
-            "ellipse-part-description"
-        ).innerHTML = `
-            <h3>${information.title}</h3>
-            <p>${information.description}</p>
-        `;
+        const descriptionBox =
+            document.getElementById("ellipse-part-description");
+
+        if (descriptionBox) {
+
+            descriptionBox.innerHTML = `
+                <h3>${information.title}</h3>
+                <p>${information.description}</p>
+            `;
+
+        }
 
     });
 
@@ -81,448 +86,540 @@ ellipseButtons.forEach(button => {
 
 
 /* =====================================
-   2. INTERACTIVE ELLIPSE EXPLORER
+   2. GET GRAPH ELEMENTS
 ===================================== */
 
-const canvas = document.getElementById("ellipse-canvas");
-const ctx = canvas.getContext("2d");
+const canvas =
+    document.getElementById("ellipse-canvas");
 
-const inputA = document.getElementById("ellipse-a");
-const inputB = document.getElementById("ellipse-b");
+const inputA =
+    document.getElementById("ellipse-a");
+
+const inputB =
+    document.getElementById("ellipse-b");
 
 const orientationInput =
     document.getElementById("ellipse-orientation");
 
-const horizontalEquation =
-    document.getElementById("ellipse-horizontal-equation");
 
-const verticalEquation =
-    document.getElementById("ellipse-vertical-equation");
+/*
+ * If the canvas or sliders do not exist,
+ * stop safely instead of breaking the page.
+ */
+
+if (canvas && inputA && inputB) {
+
+    const ctx = canvas.getContext("2d");
 
 
-/* =====================================
-   3. UPDATE ELLIPSE
-===================================== */
+    /* =====================================
+       3. UPDATE ELLIPSE
+    ===================================== */
 
-function updateEllipse() {
+    function updateEllipse() {
 
-    const a = Number(inputA.value);
+        const a = Number(inputA.value);
 
-    /*
-     * a = semi-major axis
-     * b = semi-minor axis
-     *
-     * Therefore b can never be larger than a.
-     */
+        /*
+         * a is always the semi-major axis.
+         * Therefore b cannot be greater than a.
+         */
 
-    inputB.max = a;
+        inputB.max = a;
 
-    if (Number(inputB.value) > a) {
-        inputB.value = a;
+        if (Number(inputB.value) > a) {
+            inputB.value = a;
+        }
+
+        const b = Number(inputB.value);
+
+        /*
+         * c² = a² - b²
+         */
+
+        const c = Math.sqrt(
+            Math.max(0, (a * a) - (b * b))
+        );
+
+        /*
+         * e = c/a
+         */
+
+        const eccentricity = c / a;
+
+
+        /* =================================
+           GET ORIENTATION
+        ================================= */
+
+        let orientation = "horizontal";
+
+        if (orientationInput) {
+            orientation = orientationInput.value;
+        }
+
+
+        /* =================================
+           UPDATE SLIDER VALUES
+        ================================= */
+
+        const aValue =
+            document.getElementById("ellipse-a-value");
+
+        const bValue =
+            document.getElementById("ellipse-b-value");
+
+        if (aValue) {
+            aValue.textContent = a;
+        }
+
+        if (bValue) {
+            bValue.textContent = b;
+        }
+
+
+        /* =================================
+           CREATE EQUATIONS
+        ================================= */
+
+        const horizontalEquation =
+            `x²/${a * a} + y²/${b * b} = 1`;
+
+        const verticalEquation =
+            `x²/${b * b} + y²/${a * a} = 1`;
+
+
+        /* =================================
+           UPDATE MAIN EQUATION
+        ================================= */
+
+        const equation =
+            document.getElementById("ellipse-equation");
+
+        if (equation) {
+
+            equation.textContent =
+                orientation === "vertical"
+                    ? verticalEquation
+                    : horizontalEquation;
+
+        }
+
+
+        /* =================================
+           UPDATE BOTH EQUATION BOXES
+        ================================= */
+
+        const horizontalEquationElement =
+            document.getElementById(
+                "ellipse-horizontal-equation"
+            );
+
+        const verticalEquationElement =
+            document.getElementById(
+                "ellipse-vertical-equation"
+            );
+
+
+        if (horizontalEquationElement) {
+
+            horizontalEquationElement.textContent =
+                horizontalEquation;
+
+        }
+
+
+        if (verticalEquationElement) {
+
+            verticalEquationElement.textContent =
+                verticalEquation;
+
+        }
+
+
+        /* =================================
+           UPDATE C
+        ================================= */
+
+        const cElement =
+            document.getElementById("ellipse-c");
+
+        if (cElement) {
+
+            cElement.textContent =
+                c.toFixed(2);
+
+        }
+
+
+        /* =================================
+           UPDATE ECCENTRICITY
+        ================================= */
+
+        const eElement =
+            document.getElementById("ellipse-e");
+
+        if (eElement) {
+
+            eElement.textContent =
+                eccentricity.toFixed(2);
+
+        }
+
+
+        /* =================================
+           DRAW GRAPH
+        ================================= */
+
+        drawEllipse(
+            a,
+            b,
+            c,
+            orientation
+        );
+
     }
 
-    const b = Number(inputB.value);
 
-    const aSquared = a * a;
-    const bSquared = b * b;
+    /* =====================================
+       4. DRAW ELLIPSE
+    ===================================== */
 
-    const c = Math.sqrt(
-        Math.max(0, aSquared - bSquared)
-    );
-
-    const eccentricity = c / a;
-
-    const orientation =
-        orientationInput
-            ? orientationInput.value
-            : "horizontal";
-
-
-    /* -----------------------------
-       UPDATE VALUE LABELS
-    ----------------------------- */
-
-    document.getElementById(
-        "ellipse-a-value"
-    ).textContent = a;
-
-    document.getElementById(
-        "ellipse-b-value"
-    ).textContent = b;
-
-
-    /* -----------------------------
-       UPDATE BOTH EQUATIONS
-    ----------------------------- */
-
-    if (horizontalEquation) {
-
-        horizontalEquation.textContent =
-            `x²/${aSquared} + y²/${bSquared} = 1`;
-
-    }
-
-    if (verticalEquation) {
-
-        verticalEquation.textContent =
-            `x²/${bSquared} + y²/${aSquared} = 1`;
-
-    }
-
-
-    /*
-     * Keep the original equation element
-     * working as well.
-     *
-     * It now shows whichever orientation
-     * is currently selected.
-     */
-
-    const activeEquation =
-        orientation === "vertical"
-            ? `x²/${bSquared} + y²/${aSquared} = 1`
-            : `x²/${aSquared} + y²/${bSquared} = 1`;
-
-    document.getElementById(
-        "ellipse-equation"
-    ).textContent = activeEquation;
-
-
-    /* -----------------------------
-       UPDATE FOCAL INFORMATION
-    ----------------------------- */
-
-    document.getElementById(
-        "ellipse-c"
-    ).textContent = c.toFixed(2);
-
-    document.getElementById(
-        "ellipse-e"
-    ).textContent = eccentricity.toFixed(2);
-
-
-    /* -----------------------------
-       DRAW GRAPH
-    ----------------------------- */
-
-    drawEllipse(
+    function drawEllipse(
         a,
         b,
         c,
         orientation
-    );
+    ) {
 
-}
+        const width = canvas.width;
+        const height = canvas.height;
 
-
-/* =====================================
-   4. DRAW THE ELLIPSE
-===================================== */
-
-function drawEllipse(
-    a,
-    b,
-    c,
-    orientation
-) {
-
-    const width = canvas.width;
-    const height = canvas.height;
-
-    const centerX = width / 2;
-    const centerY = height / 2;
-
-    const scale = 18;
-
-    ctx.clearRect(
-        0,
-        0,
-        width,
-        height
-    );
+        const centerX = width / 2;
+        const centerY = height / 2;
 
 
-    /* =================================
-       GRID
-    ================================= */
+        /*
+         * Scale the mathematical coordinates
+         * onto the canvas.
+         */
 
-    ctx.strokeStyle = "#D9E1E4";
-    ctx.lineWidth = 1;
+        const scale = 18;
 
-    for (let x = 0; x <= width; x += 36) {
+
+        /* =================================
+           CLEAR CANVAS
+        ================================= */
+
+        ctx.clearRect(
+            0,
+            0,
+            width,
+            height
+        );
+
+
+        /* =================================
+           GRID
+        ================================= */
+
+        ctx.strokeStyle = "#D9E1E4";
+        ctx.lineWidth = 1;
+
+        for (
+            let x = 0;
+            x <= width;
+            x += 36
+        ) {
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                x,
+                0
+            );
+
+            ctx.lineTo(
+                x,
+                height
+            );
+
+            ctx.stroke();
+
+        }
+
+
+        for (
+            let y = 0;
+            y <= height;
+            y += 36
+        ) {
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                0,
+                y
+            );
+
+            ctx.lineTo(
+                width,
+                y
+            );
+
+            ctx.stroke();
+
+        }
+
+
+        /* =================================
+           COORDINATE AXES
+        ================================= */
+
+        ctx.strokeStyle = "#172C46";
+        ctx.lineWidth = 2;
+
+
+        /* x-axis */
 
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
+
+        ctx.moveTo(
+            0,
+            centerY
+        );
+
+        ctx.lineTo(
+            width,
+            centerY
+        );
+
         ctx.stroke();
 
-    }
 
-    for (let y = 0; y <= height; y += 36) {
+        /* y-axis */
 
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
+
+        ctx.moveTo(
+            centerX,
+            0
+        );
+
+        ctx.lineTo(
+            centerX,
+            height
+        );
+
         ctx.stroke();
 
-    }
+
+        /* =================================
+           ELLIPSE DIMENSIONS
+        ================================= */
+
+        let radiusX;
+        let radiusY;
 
 
-    /* =================================
-       COORDINATE AXES
-    ================================= */
+        if (orientation === "vertical") {
 
-    ctx.strokeStyle = "#172C46";
-    ctx.lineWidth = 2;
+            /*
+             * Vertical:
+             *
+             * x²/b² + y²/a² = 1
+             */
 
-    // x-axis
+            radiusX = b * scale;
+            radiusY = a * scale;
 
-    ctx.beginPath();
+        } else {
 
-    ctx.moveTo(
-        0,
-        centerY
-    );
+            /*
+             * Horizontal:
+             *
+             * x²/a² + y²/b² = 1
+             */
 
-    ctx.lineTo(
-        width,
-        centerY
-    );
+            radiusX = a * scale;
+            radiusY = b * scale;
 
-    ctx.stroke();
-
-
-    // y-axis
-
-    ctx.beginPath();
-
-    ctx.moveTo(
-        centerX,
-        0
-    );
-
-    ctx.lineTo(
-        centerX,
-        height
-    );
-
-    ctx.stroke();
+        }
 
 
-    /* =================================
-       DETERMINE ELLIPSE DIMENSIONS
-    ================================= */
+        /* =================================
+           DRAW ELLIPSE
+        ================================= */
 
-    let radiusX;
-    let radiusY;
+        ctx.beginPath();
 
-    if (orientation === "vertical") {
-
-        /*
-         * Vertical ellipse:
-         *
-         * x²/b² + y²/a² = 1
-         *
-         * Horizontal radius = b
-         * Vertical radius   = a
-         */
-
-        radiusX = b * scale;
-        radiusY = a * scale;
-
-    } else {
-
-        /*
-         * Horizontal ellipse:
-         *
-         * x²/a² + y²/b² = 1
-         *
-         * Horizontal radius = a
-         * Vertical radius   = b
-         */
-
-        radiusX = a * scale;
-        radiusY = b * scale;
-
-    }
-
-
-    /* =================================
-       DRAW ELLIPSE
-    ================================= */
-
-    ctx.beginPath();
-
-    ctx.ellipse(
-        centerX,
-        centerY,
-        radiusX,
-        radiusY,
-        0,
-        0,
-        Math.PI * 2
-    );
-
-    ctx.strokeStyle = "#398C91";
-    ctx.lineWidth = 4;
-
-    ctx.stroke();
-
-
-    /* =================================
-       DRAW FOCI
-    ================================= */
-
-    const focusDistance =
-        c * scale;
-
-
-    if (orientation === "vertical") {
-
-        /*
-         * Vertical ellipse:
-         * Foci are on the y-axis.
-         */
-
-        drawFocus(
+        ctx.ellipse(
             centerX,
-            centerY - focusDistance,
-            "F₁"
+            centerY,
+            radiusX,
+            radiusY,
+            0,
+            0,
+            Math.PI * 2
         );
 
-        drawFocus(
+        ctx.strokeStyle = "#398C91";
+        ctx.lineWidth = 4;
+
+        ctx.stroke();
+
+
+        /* =================================
+           DRAW FOCI
+        ================================= */
+
+        const focusDistance =
+            c * scale;
+
+
+        if (orientation === "vertical") {
+
+            /*
+             * Vertical ellipse:
+             * foci lie on the y-axis.
+             */
+
+            drawFocus(
+                centerX,
+                centerY - focusDistance,
+                "F₁"
+            );
+
+            drawFocus(
+                centerX,
+                centerY + focusDistance,
+                "F₂"
+            );
+
+        } else {
+
+            /*
+             * Horizontal ellipse:
+             * foci lie on the x-axis.
+             */
+
+            drawFocus(
+                centerX - focusDistance,
+                centerY,
+                "F₁"
+            );
+
+            drawFocus(
+                centerX + focusDistance,
+                centerY,
+                "F₂"
+            );
+
+        }
+
+
+        /* =================================
+           DRAW CENTRE
+        ================================= */
+
+        ctx.beginPath();
+
+        ctx.arc(
             centerX,
-            centerY + focusDistance,
-            "F₂"
+            centerY,
+            4,
+            0,
+            Math.PI * 2
         );
 
-    } else {
+        ctx.fillStyle = "#172C46";
+        ctx.fill();
 
-        /*
-         * Horizontal ellipse:
-         * Foci are on the x-axis.
-         */
 
-        drawFocus(
-            centerX - focusDistance,
-            centerY,
-            "F₁"
-        );
+        /* Centre label */
 
-        drawFocus(
-            centerX + focusDistance,
-            centerY,
-            "F₂"
+        ctx.fillStyle = "#172C46";
+        ctx.font = "13px Arial";
+
+        ctx.fillText(
+            "O",
+            centerX + 8,
+            centerY + 16
         );
 
     }
 
 
-    /* =================================
-       DRAW CENTRE
-    ================================= */
+    /* =====================================
+       5. DRAW FOCUS
+    ===================================== */
 
-    ctx.beginPath();
-
-    ctx.arc(
-        centerX,
-        centerY,
-        4,
-        0,
-        Math.PI * 2
-    );
-
-    ctx.fillStyle = "#172C46";
-    ctx.fill();
-
-
-    /*
-     * Label the centre.
-     */
-
-    ctx.fillStyle = "#172C46";
-    ctx.font = "13px Arial";
-
-    ctx.fillText(
-        "O",
-        centerX + 8,
-        centerY + 16
-    );
-
-}
-
-
-/* =====================================
-   5. DRAW A FOCUS
-===================================== */
-
-function drawFocus(
-    x,
-    y,
-    label
-) {
-
-    /* Focus point */
-
-    ctx.beginPath();
-
-    ctx.arc(
+    function drawFocus(
         x,
         y,
-        5,
-        0,
-        Math.PI * 2
-    );
+        label
+    ) {
 
-    ctx.fillStyle = "#C97868";
-    ctx.fill();
+        ctx.beginPath();
 
+        ctx.arc(
+            x,
+            y,
+            5,
+            0,
+            Math.PI * 2
+        );
 
-    /* Focus label */
+        ctx.fillStyle = "#C97868";
 
-    ctx.fillStyle = "#172C46";
-    ctx.font = "14px Arial";
-
-    ctx.fillText(
-        label,
-        x + 8,
-        y - 10
-    );
-
-}
+        ctx.fill();
 
 
-/* =====================================
-   6. LISTEN FOR SLIDER CHANGES
-===================================== */
+        ctx.fillStyle = "#172C46";
+        ctx.font = "14px Arial";
 
-inputA.addEventListener(
-    "input",
-    updateEllipse
-);
+        ctx.fillText(
+            label,
+            x + 8,
+            y - 10
+        );
 
-inputB.addEventListener(
-    "input",
-    updateEllipse
-);
+    }
 
 
-/* =====================================
-   7. LISTEN FOR ORIENTATION CHANGES
-===================================== */
+    /* =====================================
+       6. SLIDER EVENTS
+    ===================================== */
 
-if (orientationInput) {
-
-    orientationInput.addEventListener(
-        "change",
+    inputA.addEventListener(
+        "input",
         updateEllipse
     );
 
+    inputB.addEventListener(
+        "input",
+        updateEllipse
+    );
+
+
+    /* =====================================
+       7. ORIENTATION EVENT
+    ===================================== */
+
+    if (orientationInput) {
+
+        orientationInput.addEventListener(
+            "change",
+            updateEllipse
+        );
+
+    }
+
+
+    /* =====================================
+       8. INITIALISE GRAPH
+    ===================================== */
+
+    updateEllipse();
+
 }
-
-
-/* =====================================
-   8. INITIALISE
-===================================== */
-
-updateEllipse();
