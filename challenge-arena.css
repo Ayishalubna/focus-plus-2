@@ -1,626 +1,1093 @@
-/* =================================
-           CHALLENGE ARENA DESIGN
-        ================================= */
-
-        .arena {
-            --arena-blue: #263F5D;
-            --arena-pale: #EAF1F8;
-            --arena-orange: #E5A64B;
-            max-width: 1180px;
-            width: 88%;
-            margin: auto;
-            padding: 45px 0 75px;
-        }
-
-        .arena-hero {
-            background:
-                radial-gradient(circle at 90% 15%, rgba(57,140,145,.3), transparent 32%),
-                radial-gradient(circle at 5% 90%, rgba(229,166,75,.2), transparent 30%),
-                var(--navy);
-            color: white;
-            border-radius: 28px;
-            padding: clamp(35px, 6vw, 65px);
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 35px;
-        }
-
-        .arena-hero h1 {
-            color: white;
-            font-size: clamp(38px, 6vw, 60px);
-            margin: 12px 0;
-        }
-
-        .arena-hero p {
-            color: #DCE5ED;
-            max-width: 620px;
-        }
-
-        .arena-eyebrow {
-            color: var(--gold);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        .arena-hero-decoration {
-            position: absolute;
-            right: 5%;
-            top: 12%;
-            width: 190px;
-            height: 190px;
-            border: 2px solid rgba(229,166,75,.4);
-            border-radius: 50%;
-            opacity: .7;
-        }
-
-        .arena-hero-decoration::before,
-        .arena-hero-decoration::after {
-            content: "";
-            position: absolute;
-            border: 2px solid rgba(57,140,145,.7);
-            border-radius: 50%;
-        }
-
-        .arena-hero-decoration::before {
-            inset: 25px -25px;
-        }
-
-        .arena-hero-decoration::after {
-            inset: 55px -55px;
-        }
-
-        /* PLAYER STATUS */
-
-        .arena-status {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            margin-bottom: 35px;
-        }
-
-        .status-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 20px 24px;
-            box-shadow: var(--shadow);
-        }
-
-        .status-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .status-card h3 {
-            font-size: 15px;
-            margin: 0;
-        }
-
-        .status-number {
-            font-size: 23px;
-            font-weight: 800;
-            color: var(--teal);
-        }
-
-        .progress-track {
-            height: 11px;
-            background: #E8EDF1;
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--teal), var(--gold));
-            border-radius: 20px;
-            transition: width .5s ease;
-        }
-
-        /* MISSION SELECTOR */
-
-        .arena-section-heading {
-            text-align: center;
-            margin: 45px 0 25px;
-        }
-
-        .arena-section-heading h2 {
-            font-size: clamp(27px, 4vw, 37px);
-            margin-bottom: 8px;
-        }
-
-        .arena-section-heading p {
-            color: var(--muted);
-        }
-
-        .mission-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 15px;
-            margin-bottom: 35px;
-        }
-
-        .mission-tile {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 17px;
-            padding: 18px 15px;
-            text-align: left;
-            cursor: pointer;
-            transition: .25s ease;
-            box-shadow: 0 5px 18px rgba(23,44,70,.04);
-            color: var(--text);
-            min-height: 145px;
-        }
-
-        .mission-tile:hover:not(:disabled) {
-            transform: translateY(-5px);
-            border-color: var(--teal);
-            box-shadow: var(--shadow);
-        }
-
-        .mission-tile:disabled {
-            cursor: not-allowed;
-            opacity: .58;
-            background: #F0F1F1;
-        }
-
-        .mission-tile.active {
-            border: 2px solid var(--teal);
-            background: #F0F8F7;
-        }
-
-        .mission-tile.completed {
-            border-top: 5px solid var(--teal);
-        }
-
-        .mission-tile.locked {
-            filter: grayscale(.5);
-        }
-
-        .mission-number {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            color: var(--teal);
-            font-size: 12px;
-            font-weight: 800;
-            margin-bottom: 12px;
-        }
-
-        .mission-icon {
-            font-size: 23px;
-        }
-
-        .mission-tile h3 {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 14px;
-            margin-bottom: 6px;
-        }
-
-        .mission-tile p {
-            color: var(--muted);
-            font-size: 11px;
-            margin: 0;
-        }
-
-        .mission-state {
-            display: inline-block;
-            margin-top: 10px;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: .7px;
-            color: var(--teal);
-        }
-
-        /* GAME PANEL */
-
-        .game-panel {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            scroll-margin-top: 25px;
-        }
-
-        .game-panel-header {
-            background: var(--navy);
-            color: white;
-            padding: 25px 30px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .game-panel-header h2 {
-            color: white;
-            font-size: clamp(23px, 4vw, 31px);
-            margin: 5px 0;
-        }
-
-        .game-panel-header p {
-            color: #DCE5ED;
-            margin: 0;
-            font-size: 13px;
-        }
-
-        .mission-xp {
-            background: var(--gold);
-            color: var(--navy);
-            padding: 9px 16px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .game-content {
-            padding: clamp(20px, 4vw, 35px);
-        }
-
-        .mission-briefing {
-            background: var(--arena-pale);
-            border-left: 5px solid var(--teal);
-            border-radius: 13px;
-            padding: 18px 20px;
-            margin-bottom: 25px;
-        }
-
-        .mission-briefing h3 {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 16px;
-            margin-bottom: 7px;
-        }
-
-        .mission-briefing p {
-            margin: 0;
-            color: var(--text);
-            font-size: 14px;
-        }
-
-        .instruction-box {
-            background: #FFF8EC;
-            border: 1px solid #F0D6A8;
-            border-radius: 13px;
-            padding: 18px 20px;
-            margin-bottom: 25px;
-        }
-
-        .instruction-box h3 {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 15px;
-            color: #94621E;
-            margin-bottom: 8px;
-        }
-
-        .instruction-box ol {
-            padding-left: 20px;
-            margin: 0;
-        }
-
-        .instruction-box li {
-            font-size: 13px;
-            margin-bottom: 5px;
-        }
-
-        .game-workspace {
-            background: #FAFBFC;
-            border: 1px solid var(--border);
-            border-radius: 17px;
-            padding: clamp(18px, 3vw, 27px);
-        }
-
-        .game-workspace h3 {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 18px;
-            margin-bottom: 12px;
-        }
-
-        .game-workspace p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .game-workspace label {
-            display: block;
-            font-weight: 700;
-            color: var(--navy);
-            font-size: 13px;
-            margin: 15px 0 7px;
-        }
-
-        .game-workspace input[type="number"],
-        .game-workspace input[type="text"],
-        .game-workspace select {
-            max-width: 420px;
-            background: white;
-        }
-
-        .game-workspace input[type="range"] {
-            max-width: 420px;
-            display: block;
-        }
-
-        .game-workspace input[type="radio"] {
-            accent-color: var(--teal);
-        }
-
-        .choice-list {
-            display: grid;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .choice-option {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 14px;
-            cursor: pointer;
-            transition: .2s;
-            color: var(--text);
-            font-size: 14px;
-        }
-
-        .choice-option:hover {
-            border-color: var(--teal);
-            background: #F0F8F7;
-        }
-
-        .choice-option input {
-            margin-top: 5px;
-        }
-
-        .game-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 23px;
-        }
-
-        .arena-button {
-            border: none;
-            border-radius: 30px;
-            padding: 12px 22px;
-            font-weight: 800;
-            font-size: 13px;
-            transition: .25s;
-        }
-
-        .arena-button:hover {
-            transform: translateY(-2px);
-        }
-
-        .check-button {
-            background: var(--teal);
-            color: white;
-        }
-
-        .check-button:hover {
-            background: var(--navy);
-        }
-
-        .hint-button {
-            background: #F5E7CF;
-            color: var(--navy);
-        }
-
-        .next-button {
-            background: var(--gold);
-            color: var(--navy);
-        }
-
-        .reset-button {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 9px 16px;
-            font-size: 11px;
-        }
-
-        .game-feedback {
-            display: none;
-            padding: 15px 18px;
-            border-radius: 12px;
-            margin-top: 18px;
-            font-size: 14px;
-        }
-
-        .game-feedback.success {
-            display: block;
-            background: #E4F3EA;
-            border: 1px solid #A8D5B8;
-            color: #245D3A;
-        }
-
-        .game-feedback.error {
-            display: block;
-            background: #FFF0E9;
-            border: 1px solid #E9B9A5;
-            color: #914B35;
-        }
-
-        .game-feedback.hint {
-            display: block;
-            background: #FFF8EC;
-            border: 1px solid #F0D6A8;
-            color: #805B24;
-        }
-
-        .game-visual {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 15px;
-            margin: 18px 0;
-            overflow: hidden;
-        }
-
-        .game-visual svg {
-            width: 100%;
-            max-height: 250px;
-        }
-
-        .equation-display {
-            background: var(--navy);
-            color: white;
-            border-radius: 12px;
-            text-align: center;
-            padding: 18px;
-            margin: 15px 0;
-            font-size: 20px;
-            font-weight: 800;
-            overflow-x: auto;
-        }
-
-        .slider-readout {
-            display: inline-block;
-            background: var(--teal-light);
-            color: var(--navy);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-weight: 800;
-            font-size: 13px;
-            margin-left: 8px;
-        }
-
-        .game-complete {
-            text-align: center;
-            padding: 35px 20px;
-        }
-
-        .game-complete .trophy {
-            font-size: 55px;
-            margin-bottom: 12px;
-        }
-
-        .game-complete h2 {
-            font-size: 30px;
-            margin-bottom: 10px;
-        }
-
-        .game-complete p {
-            color: var(--muted);
-        }
-
-        .arena-footer-note {
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 35px;
-        }
-
-        @media(max-width: 900px) {
-            .mission-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media(max-width: 600px) {
-            .arena {
-                width: 92%;
-                padding-top: 25px;
-            }
-
-            .arena-hero {
-                padding: 35px 23px;
-            }
-
-            .arena-hero-decoration {
-                opacity: .25;
-                right: -35px;
-            }
-
-            .arena-status {
-                grid-template-columns: 1fr;
-            }
-
-            .mission-grid {
-                gap: 10px;
-            }
-
-            .mission-tile {
-                padding: 14px 11px;
-                min-height: 140px;
-            }
-
-            .mission-tile h3 {
-                font-size: 12px;
-            }
-
-            .game-panel-header {
-                padding: 22px;
-            }
-
-            .game-actions {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .game-actions button {
-                width: 100%;
-            }
-        }
-
-
-/* FOCUS FINDER - coordinate and equation inputs */
-.focus-coordinate-inputs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+/* =========================================================
+   CONIC QUEST — CHALLENGE ARENA
+   ESWL TRAINING SIMULATION
+========================================================= */
+
+:root {
+    --navy: #172C46;
+    --blue: #263F5D;
+    --teal: #398C91;
+    --teal-light: #DCE8E8;
+    --gold: #E5A64B;
+    --cream: #FFF8EC;
+    --text: #263544;
+    --muted: #718092;
+    --border: #DCE3E8;
+    --white: #FFFFFF;
+    --success: #E4F3EA;
+    --success-border: #A8D5B8;
+    --error: #FFF0E9;
+    --error-border: #E9B9A5;
+
+    --shadow:
+        0 10px 35px rgba(23, 44, 70, 0.08);
 }
 
-.focus-coordinate-inputs > div {
-    min-width: 0;
+
+/* =========================================================
+   BASE
+========================================================= */
+
+* {
+    box-sizing: border-box;
 }
 
-.equation-entry {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    flex-wrap: wrap;
+body {
+    margin: 0;
+    font-family:
+        Inter,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            180deg,
+            #F5F8FA 0%,
+            #EEF3F5 100%
+        );
+
+    color: var(--text);
 }
 
-.equation-entry input {
-    width: 78px;
-    min-width: 65px;
-    text-align: center;
-    padding: 9px 6px;
-    border: 1px solid #D7E0E7;
-    border-radius: 9px;
+button,
+input {
     font: inherit;
-    font-size: 16px;
+}
+
+
+/* =========================================================
+   MAIN ARENA
+========================================================= */
+
+.arena {
+    width: min(1180px, 92%);
+    margin: auto;
+    padding: 40px 0 70px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.arena-hero {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(57, 140, 145, 0.35),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(229, 166, 75, 0.20),
+            transparent 30%
+        ),
+        var(--navy);
+
+    color: white;
+
+    border-radius: 28px;
+
+    padding:
+        clamp(35px, 6vw, 65px);
+
+    margin-bottom: 28px;
+
+    box-shadow:
+        0 18px 50px rgba(23, 44, 70, 0.18);
+}
+
+.arena-eyebrow {
+    color: var(--gold);
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.arena-hero h1 {
+    margin: 0 0 12px;
+
+    color: white;
+
+    font-size:
+        clamp(38px, 7vw, 64px);
+
+    line-height: 0.95;
+}
+
+.arena-hero p {
+    max-width: 650px;
+
+    color: #DCE5ED;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+.arena-hero-decoration {
+    position: absolute;
+
+    width: 190px;
+    height: 190px;
+
+    right: 7%;
+    top: 20%;
+
+    border:
+        2px solid rgba(229, 166, 75, 0.4);
+
+    border-radius: 50%;
+}
+
+.arena-hero-decoration::before,
+.arena-hero-decoration::after {
+    content: "";
+
+    position: absolute;
+
+    border:
+        2px solid rgba(57, 140, 145, 0.65);
+
+    border-radius: 50%;
+}
+
+.arena-hero-decoration::before {
+    inset: 25px -25px;
+}
+
+.arena-hero-decoration::after {
+    inset: 55px -55px;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.arena-status {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 40px;
+}
+
+.status-card {
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 20px 24px;
+
+    box-shadow: var(--shadow);
+}
+
+.status-top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 12px;
+}
+
+.status-card h3 {
+    margin: 0;
+
+    font-size: 14px;
+}
+
+.status-number {
+    color: var(--teal);
+
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.status-card p {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin:
+        10px 0 0;
+}
+
+.progress-track {
+    width: 100%;
+    height: 11px;
+
+    background: #E8EDF1;
+
+    border-radius: 30px;
+
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--teal),
+            var(--gold)
+        );
+
+    border-radius: inherit;
+
+    transition:
+        width 0.45s ease;
+}
+
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.arena-section-heading {
+    text-align: center;
+
+    margin:
+        35px 0 24px;
+}
+
+.arena-section-heading h2 {
+    margin-bottom: 8px;
+
+    font-size:
+        clamp(26px, 4vw, 36px);
+
     color: var(--navy);
 }
 
-.input-note {
-    font-size: 12px !important;
-    margin-top: 8px;
+.arena-section-heading p {
+    color: var(--muted);
+
+    margin: 0;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   MISSION GRID
+========================================================= */
+
+.mission-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin-bottom: 32px;
+}
+
+.mission-tile {
+    min-height: 155px;
+
+    padding: 16px;
+
+    text-align: left;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 17px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    color: var(--text);
+
+    box-shadow:
+        0 5px 18px rgba(23, 44, 70, 0.04);
+}
+
+.mission-tile:hover:not(:disabled) {
+    transform: translateY(-4px);
+
+    border-color: var(--teal);
+
+    box-shadow: var(--shadow);
+}
+
+.mission-tile:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.5;
+
+    filter: grayscale(0.5);
+}
+
+.mission-tile.active {
+    border:
+        2px solid var(--teal);
+
+    background: #F0F8F7;
+}
+
+.mission-tile.completed {
+    border-top:
+        5px solid var(--teal);
+}
+
+.mission-number {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--teal);
+
+    font-size: 10px;
+    font-weight: 900;
+
+    margin-bottom: 12px;
+}
+
+.mission-icon {
+    font-size: 22px;
+}
+
+.mission-tile h3 {
+    margin:
+        0 0 6px;
+
+    font-size: 13px;
+}
+
+.mission-tile p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    line-height: 1.45;
+}
+
+.mission-state {
+    display: inline-block;
+
+    margin-top: 12px;
+
+    color: var(--teal);
+
+    font-size: 9px;
+    font-weight: 900;
+
+    letter-spacing: 0.7px;
+}
+
+
+/* =========================================================
+   GAME PANEL
+========================================================= */
+
+.game-panel {
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+
+    scroll-margin-top: 25px;
+}
+
+.game-panel-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    padding:
+        25px 30px;
+
+    background: var(--navy);
+
+    color: white;
+}
+
+.mission-label {
+    color: var(--gold);
+
+    font-size: 10px;
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+}
+
+.game-panel-header h2 {
+    color: white;
+
+    font-size:
+        clamp(23px, 4vw, 32px);
+
+    margin:
+        6px 0;
+}
+
+.game-panel-header p {
+    color: #DCE5ED;
+
+    font-size: 13px;
+
+    margin: 0;
+}
+
+.mission-xp {
+    background: var(--gold);
+
+    color: var(--navy);
+
+    border-radius: 30px;
+
+    padding:
+        9px 16px;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    white-space: nowrap;
+}
+
+.game-content {
+    padding:
+        clamp(20px, 4vw, 35px);
+}
+
+
+/* =========================================================
+   BRIEFING
+========================================================= */
+
+.mission-briefing {
+    background: #EAF1F8;
+
+    border-left:
+        5px solid var(--teal);
+
+    border-radius: 13px;
+
+    padding:
+        18px 20px;
+
+    margin-bottom: 20px;
+}
+
+.mission-briefing h3 {
+    margin:
+        0 0 7px;
+
+    font-size: 15px;
+}
+
+.mission-briefing p {
+    margin: 0;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   INSTRUCTIONS
+========================================================= */
+
+.instruction-box {
+    background: var(--cream);
+
+    border:
+        1px solid #F0D6A8;
+
+    border-radius: 13px;
+
+    padding:
+        18px 20px;
+
+    margin-bottom: 22px;
+}
+
+.instruction-box h3 {
+    color: #94621E;
+
+    font-size: 13px;
+
+    margin:
+        0 0 8px;
+}
+
+.instruction-box ol {
+    margin: 0;
+
+    padding-left: 20px;
+}
+
+.instruction-box li {
+    font-size: 12px;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   WORKSPACE
+========================================================= */
+
+.game-workspace {
+    background: #FAFBFC;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 17px;
+
+    padding:
+        clamp(18px, 3vw, 27px);
+}
+
+.game-workspace h3 {
+    margin:
+        0 0 10px;
+
+    color: var(--navy);
+
+    font-size: 18px;
+}
+
+.game-workspace p {
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.game-workspace label {
+    display: block;
+
+    color: var(--navy);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    margin:
+        15px 0 7px;
+}
+
+.game-workspace input[type="number"],
+.game-workspace input[type="text"] {
+    width: 100%;
+    max-width: 420px;
+
+    padding:
+        11px 13px;
+
+    background: white;
+
+    border:
+        1px solid #D7E0E7;
+
+    border-radius: 9px;
+
+    color: var(--navy);
+
+    outline: none;
+}
+
+.game-workspace input:focus {
+    border-color: var(--teal);
+
+    box-shadow:
+        0 0 0 3px rgba(57, 140, 145, 0.1);
+}
+
+.game-workspace input[type="range"] {
+    width: 100%;
+    max-width: 500px;
+
+    accent-color: var(--teal);
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   CHOICES
+========================================================= */
+
+.choice-list {
+    display: grid;
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.choice-option {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.choice-option:hover {
+    border-color: var(--teal);
+
+    background: #F0F8F7;
+}
+
+.choice-option input {
+    margin-top: 4px;
+
+    accent-color: var(--teal);
+}
+
+.choice-option span {
+    font-size: 13px;
+
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   VISUALS
+========================================================= */
+
+.game-visual {
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 14px;
+
+    padding: 12px;
+
+    margin:
+        18px 0;
+
+    overflow: hidden;
+}
+
+.game-visual svg {
+    width: 100%;
+
+    height: auto;
+
+    max-height: 330px;
+
+    display: block;
+}
+
+
+/* =========================================================
+   EQUATIONS
+========================================================= */
+
+.equation-display {
+    background: var(--navy);
+
+    color: white;
+
+    border-radius: 12px;
+
+    padding:
+        16px;
+
+    margin:
+        15px 0;
+
+    text-align: center;
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    overflow-x: auto;
+}
+
+.slider-readout {
+    display: inline-block;
+
+    background: var(--teal-light);
+
+    color: var(--navy);
+
+    border-radius: 20px;
+
+    padding:
+        5px 11px;
+
+    margin-left: 7px;
+
+    font-size: 12px;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   PROCEDURE / STATUS DISPLAY
+========================================================= */
+
+.procedure-board {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 8px;
+
+    margin:
+        18px 0;
+}
+
+.procedure-step {
+    padding: 12px 9px;
+
+    text-align: center;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 10px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    color: var(--muted);
+}
+
+.procedure-step.active {
+    background: #F0F8F7;
+
+    border-color: var(--teal);
+
+    color: var(--teal);
+}
+
+.procedure-step.done {
+    background: #E4F3EA;
+
+    border-color: #A8D5B8;
+
+    color: #245D3A;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.game-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin-top: 20px;
+}
+
+.arena-button {
+    border: none;
+
+    border-radius: 30px;
+
+    padding:
+        12px 21px;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        background 0.2s;
+}
+
+.arena-button:hover {
+    transform: translateY(-2px);
+}
+
+.check-button {
+    background: var(--teal);
+
+    color: white;
+}
+
+.check-button:hover {
+    background: var(--navy);
+}
+
+.hint-button {
+    background: #F5E7CF;
+
+    color: var(--navy);
+}
+
+.next-button {
+    background: var(--gold);
+
+    color: var(--navy);
+}
+
+.reset-button {
+    background: transparent;
+
+    border:
+        1px solid var(--border);
+
+    color: var(--muted);
+
+    padding:
+        8px 15px;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   FEEDBACK
+========================================================= */
+
+.game-feedback {
+    display: none;
+
+    margin-top: 18px;
+
+    padding:
+        15px 18px;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.game-feedback.success {
+    display: block;
+
+    background: var(--success);
+
+    border:
+        1px solid var(--success-border);
+
+    color: #245D3A;
+}
+
+.game-feedback.error {
+    display: block;
+
+    background: var(--error);
+
+    border:
+        1px solid var(--error-border);
+
+    color: #914B35;
+}
+
+.game-feedback.hint {
+    display: block;
+
+    background: var(--cream);
+
+    border:
+        1px solid #F0D6A8;
+
+    color: #805B24;
+}
+
+
+/* =========================================================
+   COMPLETED SCREEN
+========================================================= */
+
+.game-complete {
+    text-align: center;
+
+    padding:
+        45px 20px;
+}
+
+.game-complete .trophy {
+    font-size: 55px;
+
+    margin-bottom: 12px;
+}
+
+.game-complete h2 {
+    color: var(--navy);
+
+    font-size: 30px;
+
+    margin:
+        0 0 10px;
+}
+
+.game-complete p {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   ALIGNMENT TARGET
+========================================================= */
+
+.target-readout {
+    text-align: center;
+
+    background: var(--teal-light);
+
+    color: var(--navy);
+
+    border-radius: 10px;
+
+    padding: 11px;
+
+    margin-top: 12px;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .mission-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .arena {
+        width: 94%;
+        padding-top: 25px;
+    }
+
+    .arena-status {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .arena-hero-decoration {
+        opacity: 0.25;
+
+        right: -50px;
+    }
+
+    .procedure-board {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
 }
 
 @media (max-width: 480px) {
-    .focus-coordinate-inputs {
-        grid-template-columns: 1fr 1fr;
+
+    .mission-grid {
+        grid-template-columns: 1fr;
     }
 
-    .equation-entry {
-        gap: 6px;
-        font-size: 16px;
+    .mission-tile {
+        min-height: 120px;
     }
 
-    .equation-entry input {
-        width: 65px;
+    .game-panel-header {
+        padding: 21px;
     }
+
+    .game-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .game-actions .arena-button {
+        width: 100%;
+    }
+
+    .arena-hero {
+        padding: 35px 23px;
+    }
+
 }
